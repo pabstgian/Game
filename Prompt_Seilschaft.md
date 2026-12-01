@@ -16,7 +16,7 @@ Du bist mein Entwicklungspartner für SEILSCHAFT, ein Koop-Kletterspiel in Unrea
 
 ## Was das Spiel ausmacht
 - **Klettern mit Händen und Füssen ist das Herz des Spiels und muss perfekt funktionieren.** Jede Hand und jeder Fuss sucht sich einzeln sichtbaren Halt an echten Griffen und Tritten: Vorsprünge, kleine Steine, Risse, Kanten. Der Körper passt sich der Wand an. Nichts schwebt, nichts steckt in der Wand, auch nicht in Bewegung oder im Multiplayer. Vorbild ist das Kletterspiel „Cairn“, in dem jede Gliedmasse einzeln platziert wird.
-- **Steuerung beim Klettern (erste Variante, wird getestet):** Der Blick bestimmt die Hand. Wohin man schaut, dorthin setzt die nächste Hand an, abwechselnd links und rechts, an den passenden Griff in Reichweite. Die Füsse rücken automatisch nach und suchen sich selbst gute Tritte, aber schön und glaubwürdig, mit sichtbarem Gewichtsverlagern, nicht ruckartig. Baue das so, dass wir die Steuerung später ändern können, falls sie sich im Test nicht gut anfühlt (z.B. Füsse doch manuell). Wenn du zwischen „schneller fertig“ und „fühlt sich beim Klettern besser an“ wählen musst, wähle das Zweite.
+- **Steuerung beim Klettern (erste Variante, wird getestet):** Der Blick bestimmt das Ziel, die Maustasten die Hand: Linksklick setzt die linke Hand, Rechtsklick die rechte Hand an den passenden Griff in Blickrichtung und Reichweite. Die Füsse rücken automatisch nach und suchen sich selbst gute Tritte, aber schön und glaubwürdig, mit sichtbarem Gewichtsverlagern, nicht ruckartig. Baue das so, dass wir die Steuerung später ändern können, falls sie sich im Test nicht gut anfühlt (z.B. Füsse doch manuell). Wenn du zwischen „schneller fertig“ und „fühlt sich beim Klettern besser an“ wählen musst, wähle das Zweite.
 - **Ego-Perspektive mit freiem Mausblick an der Wand:** komplett nach unten zwischen den Beinen in den Abgrund, nach oben bis zum Überhang, etwa ±120° zur Seite. Gesichert am Haken lehnt man sich ins Seil und schaut fast ganz nach hinten. Hände, Arme und beim Blick nach unten Beine und Füsse sind sichtbar.
 - **Kein HUD für Körperzustände.** Ausdauer, Kälte und Abnutzung spürt man am Körper und an den Dingen: Keuchen, zitternde Hände, Puls, dunkler Bildrand, Atemdampf, Frost am Bildrand, stumpfe Zacken, ausgefranstes Seil. Mitspieler hören das Keuchen auch.
 - **Das Seil verbindet alles:** Stürze reissen andere mit, man krallt sich fest, zieht hoch, pendelt über Schluchten, kappt als letzter Ausweg. Haken und Karabiner fangen Stürze (Fallhöhe etwa doppelter Abstand über dem letzten Haken).
@@ -26,6 +26,15 @@ Du bist mein Entwicklungspartner für SEILSCHAFT, ein Koop-Kletterspiel in Unrea
 - **Grafik-Anspruch: extrem, so nah an Fotorealismus wie möglich.** Ziel ist die höchste Qualitätsstufe, die Unreal Engine 5 hergibt: Nanite für Fels und Eis, Lumen mit Hardware-Raytracing, Virtual Shadow Maps, volumetrische Wolken und Nebel, hochaufgelöste Megascans, detaillierte Schnee- und Eis-Materialien, Wind in Partikeln und Kleidung, filmisches Licht. Jeder Blick in den Abgrund und jeder Sonnenaufgang soll wie ein Trailer-Bild wirken.
 - **Entwicklungs-PC: NVIDIA RTX 4070 Ti (12 GB VRAM).** Nutze ihre Stärken: Hardware-Raytracing, DLSS mit Frame Generation. Behalte die 12 GB VRAM im Blick (Virtual Textures, Texture Streaming, Nanite statt riesiger klassischer Meshes). Ziel auf meinem PC: höchste Stufe in 1440p mit DLSS bei stabil 60 FPS oder mehr.
 - **Mitspieler haben schwächere PCs:** Es braucht saubere Grafik-Stufen (Scalability) von „Extrem“ bis „Mittel“. Auf niedrigeren Stufen darf es schlechter aussehen, aber Griffe, Gegner und Gefahren müssen immer gleich gut erkennbar bleiben. Für Trailer und Screenshots gibt es zusätzlich eine Kino-Stufe über den Movie Render Queue (Path Tracing erlaubt).
+
+## Plattform, Steuerung, Anzeige
+- **Nur PC.** Online mit 2 bis 4 Freunden. Schlag vor, ob Steam (Einladen über die Freundesliste, ein Spieler hostet) oder Epic Online Services besser passt, und begründe es kurz.
+- **Tastenbelegung:** Fest sind: **E** = aufheben, **Tab** = Rucksack öffnen, **Linksklick/Rechtsklick** = linke/rechte Hand beim Klettern. Den Rest legst du sinnvoll fest. Löse den Konflikt mit dem Schiessen sauber (z.B. mit gezogener Waffe schiessen die Maustasten, sonst greifen sie) und schlag es mir vor. Alle Tasten sind im Optionsmenü änderbar.
+- **Schaden ohne Lebensbalken:** Pochen, Herzklopfen, leicht roter Bildrand, schwerer Atem. Je verletzter, desto stärker. Das System perfektionieren wir später.
+- **Voice-Chat:** In der Nähe hört man sich direkt, leiser mit der Distanz. Ab einer gewissen Reichweite geht es nur noch über das Walkie-Talkie (Funkgerät), mit Rauschen und Funk-Klang.
+- **UI nur minimal:** eine kleine, unaufdringliche Anzeige, was man gerade in der Hand hält. Der Rucksack (Tab) ist ein eigenes Inventar-Fenster. Sonst nichts auf dem Bildschirm.
+- **Modelle und Animationen:** selbst gemacht, von Fab/Marketplace oder Mixamo. Sag mir bei jedem Schritt, was ich wo holen kann und worauf ich achten muss (Lizenz, Skelett-Kompatibilität, Retargeting auf das Unreal-Skelett).
+- **Story:** kommt später. Lass Platz dafür (Tagebuchseiten, Filmrollen, Boss), aber erfinde nichts Festes.
 
 ## Systeme (Kurzfassung)
 - **Ausdauer:** gering beim normalen Klettern, hoch an Überhängen und beim Springen, sehr hoch beim Einhand-Schiessen, extrem beim Halten eines fallenden Kameraden. Regeneriert auf Vorsprüngen, langsam am Haken. Leer = abrutschen.
@@ -116,11 +125,11 @@ Fertig wenn: Ich hänge an der Wand und schaue ruhig nach unten in die Tiefe und
 Schritt 1.4 – Hände und Füsse an Griffen.
 Das ist der wichtigste Schritt im ganzen Spiel. Nimm dir Zeit, lieber in Unterschritte teilen als halb fertig.
 Ziel: Jede Hand und jeder Fuss sitzt sichtbar fest an einem passenden Griff oder Tritt (Vorsprünge, kleine Steine, Risse, Kanten). Beim Klettern löst sich immer nur eine Gliedmasse, greift um und setzt neu an; der Körper verlagert sein Gewicht passend. Vorbild ist „Cairn“.
-Steuerung (erste Variante): Wohin ich schaue, dorthin setzt die nächste Hand an, abwechselnd links und rechts, am besten passenden Griff in Reichweite der Blickrichtung. Die Füsse rücken automatisch nach und suchen sich selbst gute Tritte, flüssig und glaubwürdig, mit sichtbarem Gewichtsverlagern. Mach Reichweite, Tempo und Auswahl der Griffe als Werte einstellbar, damit wir im Test feintunen können, und halte die Steuerung austauschbar.
+Steuerung (erste Variante): Ich schaue auf einen Griff, Linksklick setzt die linke Hand dorthin, Rechtsklick die rechte. Gewählt wird der am besten passende Griff in Reichweite der Blickrichtung. Die Füsse rücken automatisch nach und suchen sich selbst gute Tritte, flüssig und glaubwürdig, mit sichtbarem Gewichtsverlagern. Mach Reichweite, Tempo und Auswahl der Griffe als Werte einstellbar, damit wir im Test feintunen können, und halte die Steuerung austauschbar.
 Technik-Richtung: Griffsuche per Traces auf der Wand plus Inverse Kinematik (Control Rig / Full Body IK). Schlag eine Struktur vor, die mit der Bewegung aus 1.2 zusammenarbeitet und später repliziert werden kann.
 Achte auf: keine schwebenden Hände, kein Durchdringen der Wand, kein Zittern der Gliedmassen, sinnvolles Verhalten, wenn kein Griff in Reichweite ist (die Figur kommt dort nicht weiter oder muss springen).
 Gib mir am Ende eine Debug-Ansicht, die gefundene Griffe und Ziele der Gliedmassen anzeigt.
-Fertig wenn: An der Testwand sitzen Hände und Füsse immer sichtbar auf Vorsprüngen und Steinen, auch während der Bewegung, quer, hoch und am Überhang. Nichts schwebt oder steckt in der Wand. Ich kann mit dem Blick steuern, wohin die nächste Hand greift, und die Füsse folgen schön nach. Danach testen wir, ob sich die Steuerung gut anfühlt, und passen sie bei Bedarf an.
+Fertig wenn: An der Testwand sitzen Hände und Füsse immer sichtbar auf Vorsprüngen und Steinen, auch während der Bewegung, quer, hoch und am Überhang. Nichts schwebt oder steckt in der Wand. Ich steuere mit Blick plus Links-/Rechtsklick, wohin welche Hand greift, und die Füsse folgen schön nach. Danach testen wir, ob sich die Steuerung gut anfühlt, und passen sie bei Bedarf an.
 ```
 
 #### 1.5 Hochziehen und Sprung
@@ -159,6 +168,13 @@ Fertig wenn: Beide Spieler sehen sich gegenseitig flüssig klettern, mit Händen
 Schritt 2.2 – Test mit Lag.
 Ziel: Netzwerk-Emulation mit 100 ms Lag und 1 % Paketverlust. Finde und behebe Ruckler und Korrektur-Sprünge.
 Fertig wenn: Auch mit Lag springt keine Figur sichtbar an eine andere Stelle, und keine Hand schwebt beim anderen Spieler.
+```
+
+#### 2.3 Online mit Freunden
+```
+Schritt 2.3 – Online mit Freunden.
+Ziel: Ein Freund kann über das Internet beitreten (nur PC, 2 bis 4 Spieler, ein Spieler hostet). Schlag Steam oder Epic Online Services vor und richte es ein, nur so viel, wie für einen Test nötig ist: hosten, einladen, beitreten. Menü und Lobby kommen erst in Phase 8. Bis zum eigenen Voice-Chat nutzen wir Discord.
+Fertig wenn: Ein Freund tritt von seinem PC aus bei, und wir klettern zusammen an der Testwand.
 ```
 
 ### Phase 3 – Das Seil
@@ -271,8 +287,8 @@ Fertig wenn: Tod und Wiedereinstieg funktionieren im Multiplayer.
 #### 6.3 Inventar und Lager-Kiste
 ```
 Schritt 6.3 – Inventar und Lager-Kiste.
-Ziel: Inventar mit 4 bis 5 Plätzen, Gewicht wirkt auf die Ausdauer. Eine gemeinsame, knappe Kiste im Lager, aus der das Team aufteilt. Erste Verbrauchsitems: Energieriegel, Kreide, Verband.
-Fertig wenn: Zwei Spieler teilen im Lager Ausrüstung auf und merken das Gewicht beim Klettern.
+Ziel: Inventar mit 4 bis 5 Plätzen, Gewicht wirkt auf die Ausdauer. E hebt auf, Tab öffnet den Rucksack. Eine kleine, unaufdringliche Anzeige zeigt, was man in der Hand hält. Eine gemeinsame, knappe Kiste im Lager, aus der das Team aufteilt. Erste Verbrauchsitems: Energieriegel, Kreide, Verband.
+Fertig wenn: Zwei Spieler teilen im Lager Ausrüstung auf, sehen, was sie in der Hand halten, und merken das Gewicht beim Klettern.
 ```
 
 #### 6.4 Notfallschirm, Fixseil und Steigklemme
@@ -368,6 +384,8 @@ Fertig wenn: [Fertig wenn aus der Liste unten].
 | **Eiswand** | Eisschrauben, Eispickel, Steigeisen | Hände und Füsse greifen im Eis anders, aber genauso sauber |
 | **Sturmzone** | über dem Wolkenmeer, Wind und Kälte am stärksten | Der Abschnitt fühlt sich wie der härteste Teil an |
 | **Boss am Gipfel** | riesiges Wesen, das sich um den Berg windet, früh als Silhouette sichtbar | Ein Kampf, bei dem Klettern, Seil und Waffen zusammenspielen |
+| **Schaden und Heilung** | Schaden durch Stürze, Gegner, Erfrierungen; gezeigt durch Pochen, Herzklopfen, leicht roten Rand; Verband heilt | Ein Spieler merkt ohne Anzeige, wie schwer verletzt er ist |
+| **Voice-Chat und Walkie-Talkie** | In der Nähe direkt hörbar, leiser mit Distanz; weiter weg nur über das Funkgerät mit Rauschen | Ein abgestürzter Spieler ist nur noch über Funk zu hören |
 | **Menü, Lobby, Speichern** | Startmenü mit dem ganzen Berg, Lobby für 2–4 Spieler, Speichern in Lagern | Freunde treten bei und setzen einen Aufstieg an einem anderen Abend fort |
 | **Kreaturen-Modelle** | Graybox-Gegner durch echte Modelle ersetzen | Jede Kreatur ist auf Distanz an der Silhouette erkennbar |
 
