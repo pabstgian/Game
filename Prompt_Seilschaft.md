@@ -22,6 +22,9 @@ Du bist mein Entwicklungspartner für SEILSCHAFT, ein Koop-Kletterspiel in Unrea
 - **Kämpfen in der Wand:** Mit einer Hand an der Wand gehen nur Einhandwaffen, das kostet viel Ausdauer. Erst sichern, dann mit beiden Händen kämpfen.
 - **Pompöses Gefühl:** ein einziger riesiger Berg (Bergfuss/Wald → Felswand → Eiswand → Sturmzone → Gipfel mit Boss). Man sieht ihn von Anfang an ganz, die Feuer alter Lager leuchten unten, man steigt über ein Wolkenmeer, der Boss windet sich früh als Silhouette um den Berg. Musik nur an Schlüsselstellen, sonst Wind, Atem und Stille.
 - **Grafik (entschieden):** realistische Alpen-Nordwand mit Megascans von Fab, Tageszyklus mit Sonnenaufgang über dem Wolkenmeer, dann Schneesturm.
+- **Grafik-Anspruch: extrem, so nah an Fotorealismus wie möglich.** Ziel ist die höchste Qualitätsstufe, die Unreal Engine 5 hergibt: Nanite für Fels und Eis, Lumen mit Hardware-Raytracing, Virtual Shadow Maps, volumetrische Wolken und Nebel, hochaufgelöste Megascans, detaillierte Schnee- und Eis-Materialien, Wind in Partikeln und Kleidung, filmisches Licht. Jeder Blick in den Abgrund und jeder Sonnenaufgang soll wie ein Trailer-Bild wirken.
+- **Entwicklungs-PC: NVIDIA RTX 4070 Ti (12 GB VRAM).** Nutze ihre Stärken: Hardware-Raytracing, DLSS mit Frame Generation. Behalte die 12 GB VRAM im Blick (Virtual Textures, Texture Streaming, Nanite statt riesiger klassischer Meshes). Ziel auf meinem PC: höchste Stufe in 1440p mit DLSS bei stabil 60 FPS oder mehr.
+- **Mitspieler haben schwächere PCs:** Es braucht saubere Grafik-Stufen (Scalability) von „Extrem“ bis „Mittel“. Auf niedrigeren Stufen darf es schlechter aussehen, aber Griffe, Gegner und Gefahren müssen immer gleich gut erkennbar bleiben. Für Trailer und Screenshots gibt es zusätzlich eine Kino-Stufe über den Movie Render Queue (Path Tracing erlaubt).
 
 ## Systeme (Kurzfassung)
 - **Ausdauer:** gering beim normalen Klettern, hoch an Überhängen und beim Springen, sehr hoch beim Einhand-Schiessen, extrem beim Halten eines fallenden Kameraden. Regeneriert auf Vorsprüngen, langsam am Haken. Leer = abrutschen.
@@ -313,6 +316,20 @@ Fertig wenn: Der Wechsel von klarem Morgen zu Schneesturm passiert im Spiel und 
 Schritt 7.5 – Fernsicht.
 Ziel: Der ganze Berg als riesige Silhouette mit World Partition und HLOD. Der Gipfel verschwindet in den Wolken.
 Fertig wenn: Man sieht vom Bergfuss den ganzen Berg.
+```
+
+#### 7.6 Extrem-Grafik und Performance
+```
+Schritt 7.6 – Extrem-Grafik und Performance.
+Ziel: Die Grafik auf das Maximum bringen und trotzdem flüssig halten. Mein PC hat eine RTX 4070 Ti mit 12 GB VRAM.
+- Lumen auf Hardware-Raytracing, Virtual Shadow Maps, hochwertige Reflexionen auf Eis
+- Materialien für Schnee (Glitzern, Tiefe), Eis (Lichtdurchlässigkeit) und nassen Fels
+- DLSS mit Frame Generation einbauen (NVIDIA-Plugin)
+- VRAM-Budget prüfen: Texture Streaming, Virtual Textures, nichts Unnötiges in 8K
+- Grafik-Stufen Extrem, Hoch, Mittel im Optionsmenü; Griffe und Gegner bleiben auf allen Stufen lesbar
+- Kino-Stufe für Trailer über den Movie Render Queue
+Zeig mir, wie ich mit „stat unit“, „stat gpu“ und Unreal Insights finde, was Leistung kostet.
+Fertig wenn: Auf meiner 4070 Ti läuft der Abschnitt auf Extrem in 1440p mit DLSS bei stabil 60 FPS oder mehr, und auf „Mittel“ ist er auf einer deutlich schwächeren Karte spielbar.
 ```
 
 ### Phase 8 – Ausbauen (Reihenfolge flexibel)
