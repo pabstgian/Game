@@ -93,7 +93,7 @@ Du bist mein Entwicklungspartner für SEILSCHAFT, ein Koop-Kletterspiel in Unrea
 - **Kein Tutorial.** Klettern soll sich selbstverständlich anfühlen. Beim ersten Mal zeigt das Spiel kurz die Tasten an: z.B. wenn man das erste Mal an die Wand läuft, das erste Mal einen Haken oder eine Waffe in der Hand hat.
 - **Spielerzahl:** gebaut für 2 bis 4 Spieler. Ich muss aber auch allein testen können: allein ohne Seil, sonst alles gleich.
 - **Anpassung an die Spielerzahl:** Mit mehr Spielern machen Gegner etwas mehr Schaden, haben etwas mehr Leben, und es kommen ein klein wenig mehr Gegner.
-- **Schwierigkeitsstufen:** Einsteiger, Normal und Expedition (schwer). Respawn in den Lagern gibt es auf allen Stufen. Auf Expedition sinkt die Ausdauer schneller und die Monster sind stärker. Weitere Stellschrauben folgen.
+- **Schwierigkeitsstufen:** Einsteiger, Normal und Expedition (schwer). Respawn in den Lagern gibt es auf allen Stufen. Auf Expedition zusätzlich: Ausdauer sinkt schneller, Monster sind stärker, weniger Haken und Vorräte in der Lager-Kiste, härteres Wetter (schneller auskühlen, Stürme öfter und länger), brüchigerer Fels (mehr Griffe brechen weg), schlauere Gegner (greifen abgestimmt an, warten, bis jemand ungesichert ist), kürzere Funk-Reichweite (das Team muss enger zusammenbleiben). Weitere Stellschrauben folgen eventuell.
 - **Veröffentlichung:** vorerst nur für mich und meine Freunde. Kein Steam-Release geplant.
 - **Optionsmenü:** Grafikstufen (High-End, aber herunterstellbar), Tastenbelegung, Lautstärke für Musik, Effekte und Stimmen, Sichtfeld, Untertitel, Kamerawackeln aus, Bewegungsunschärfe aus. Keine optionalen Anzeigen für Ausdauer, Kälte oder Schaden.
 - **Testen:** ich allein und regelmässig mit meinen Kollegen.
@@ -788,7 +788,7 @@ Fertig wenn: Kollegen treten bei, und wir setzen einen Aufstieg vom letzten Lage
 #### 15.2 Schwierigkeitsstufen
 ```
 Schritt 15.2 – Schwierigkeitsstufen.
-Ziel: Einsteiger, Normal, Expedition. Respawn in den Lagern auf allen Stufen. Auf Expedition sinkt die Ausdauer schneller und die Monster sind stärker. Weitere Stellschrauben nach meiner Auswahl.
+Ziel: Einsteiger, Normal, Expedition. Respawn in den Lagern auf allen Stufen. Auf Expedition: Ausdauer sinkt schneller, Monster stärker, weniger Haken und Vorräte in der Lager-Kiste, härteres Wetter, brüchigerer Fels, schlauere Gegner (abgestimmte Angriffe, warten auf ungesicherte Spieler), kürzere Funk-Reichweite. Alle Stellschrauben als Werte pro Stufe einstellbar.
 Fertig wenn: Die drei Stufen fühlen sich klar unterschiedlich an.
 ```
 
