@@ -21,7 +21,7 @@ Du bist mein Entwicklungspartner für SEILSCHAFT, ein Koop-Kletterspiel in Unrea
 - **Kein HUD für Körperzustände.** Ausdauer, Kälte und Abnutzung spürt man am Körper und an den Dingen: Keuchen, zitternde Hände, Puls, dunkler Bildrand, Atemdampf, Frost am Bildrand, stumpfe Zacken, ausgefranstes Seil. Mitspieler hören das Keuchen auch.
 - **Das Seil verbindet alles:** Stürze reissen andere mit, man krallt sich fest, zieht hoch, pendelt über Schluchten, kappt als letzter Ausweg. Haken und Karabiner fangen Stürze (Fallhöhe etwa doppelter Abstand über dem letzten Haken).
 - **Kämpfen in der Wand:** Mit einer Hand an der Wand gehen nur Einhandwaffen, das kostet viel Ausdauer. Erst sichern, dann mit beiden Händen kämpfen.
-- **Pompöses Gefühl:** ein einziger riesiger Berg (Bergfuss/Wald → Felswand → Eiswand → Sturmzone → Gipfel mit Boss). Man sieht ihn von Anfang an ganz, die Feuer alter Lager leuchten unten, man steigt über ein Wolkenmeer, der Boss windet sich früh als Silhouette um den Berg. Musik nur an Schlüsselstellen, sonst Wind, Atem und Stille.
+- **Pompöses Gefühl:** ein einziger riesiger Berg (Bergfuss/Wald → Felswand → Eiswand → Sturmzone → Gipfel mit Endkampf). Man sieht ihn von Anfang an ganz, die Feuer alter Lager leuchten unten, man steigt über ein Wolkenmeer, ein riesiges Wesen windet sich früh als Silhouette um den Berg (seine Rolle ist noch offen). Musik nur an Schlüsselstellen, sonst Wind, Atem und Stille.
 - **Grafik (entschieden):** realistische Alpen-Nordwand mit Megascans von Fab, Tageszyklus mit Sonnenaufgang über dem Wolkenmeer, dann Schneesturm.
 - **Grafik-Anspruch: extrem, so nah an Fotorealismus wie möglich.** Ziel ist die höchste Qualitätsstufe, die Unreal Engine 5 hergibt: Nanite für Fels und Eis, Lumen mit Hardware-Raytracing, Virtual Shadow Maps, volumetrische Wolken und Nebel, hochaufgelöste Megascans, detaillierte Schnee- und Eis-Materialien, Wind in Partikeln und Kleidung, filmisches Licht. Jeder Blick in den Abgrund und jeder Sonnenaufgang soll wie ein Trailer-Bild wirken.
 - **Entwicklungs-PC: NVIDIA RTX 4070 Ti (12 GB VRAM).** Nutze ihre Stärken: Hardware-Raytracing, DLSS mit Frame Generation. Behalte die 12 GB VRAM im Blick (Virtual Textures, Texture Streaming, Nanite statt riesiger klassischer Meshes). Ziel auf meinem PC: höchste Stufe in 1440p mit DLSS bei stabil 60 FPS oder mehr.
@@ -38,7 +38,23 @@ Du bist mein Entwicklungspartner für SEILSCHAFT, ein Koop-Kletterspiel in Unrea
   - **Anfang:** Vor 40 Jahren verschwand eine Expedition in der Nordwand. Jetzt empfängt die Funkstation im Tal einen schwachen Hilferuf aus der Sturmzone, mit dem Namen eines Expeditionsmitglieds. Das Team bricht auf, um ihn zu retten.
   - **Mitte:** Er meldet sich ab und zu über das Walkie-Talkie, kennt die Wand und gibt Tipps. Seine Stimme wird immer seltsamer, manchmal führt er das Team in ein Nest. Tagebuchseiten erzählen den Aufstieg der Expedition. In der Sturmzone findet man sein leeres Biwak voller Kratzspuren und Federn.
   - **Wendung:** Das letzte Tagebuch: „Wir waren oben. Wir haben es geschafft.“ Die Expedition starb erst beim Abstieg im Sturm, die Kreaturen schleppten ihn ins Nest.
-  - **Gipfel:** Dort steckt die alte Fahne der Expedition. Daneben wartet er, halb Mensch, halb Kreatur, beim Boss. Das Ende ist noch offen (er hilft im Bosskampf und stürzt ab / dunkles Ende / Entscheidung, ihn mitzunehmen).
+  - **Die böse Stimme:** Schon in den Tagebüchern taucht eine fremde, böse Stimme auf, die er „hört“. Das ist die Kreatur, die ihn langsam übernimmt.
+  - **Gipfel:** Sonnenaufgang über dem Wolkenmeer, die alte Fahne der Expedition steckt im Schnee. Daneben er, halb Mensch, halb Kreatur, noch fast er selbst. Während das Team ihn retten will, übernimmt die Kreatur die Kontrolle, und er wird zum Endgegner.
+  - **Endkampf gegen ihn (Verwandlung in Stufen):** Am Anfang ist er fast noch er selbst, nur fremdgesteuert. Die böse Stimme redet immer mehr durch ihn. Je mehr Treffer er einsteckt, desto böser und mächtiger wird er. Seine Angriffe:
+    - Er schlägt die Haken des Teams aus. Wer gesichert schiessen will, muss neu sichern.
+    - Er greift das Seil an, hängt sich daran und zerrt. Wen er erwischt, muss sich festkrallen, während die anderen schiessen.
+    - Er ruft seine Sturzflieger heran.
+    - Er löst Lawinen und Beben aus. Das Team muss sich festhalten oder unter einen Überhang retten.
+    - Falsche Stimmen über Funk: Er imitiert die Stimmen von Mitspielern („Komm hier rüber!“) und lockt einzelne Spieler weg.
+  - **Wie man ihn bekämpft:** Schiessen, aber gut nur gesichert. Mit der Harpune kann man ihn an den Fels nageln, sodass er sich kurz nicht bewegen kann; dann ist er verwundbar.
+  - **Er kommt kurz zu sich:** Zwischendurch gewinnt er für ein paar Sekunden die Kontrolle zurück und schreit verzweifelt. Es gibt dafür etwa 5 Voicelines, erste Entwürfe:
+    1. „Hilf mir!“
+    2. „Ich verliere die Kontrolle!“
+    3. „Sie ist in meinem Kopf, lasst mich nicht allein!“
+    4. „Das bin nicht ich … bitte!“
+    5. „Ich will nach Hause.“
+  - **Ende (offen für Teil 2):** Er wird nicht besiegt. Fast tot ruft er die Sturzflieger, sie packen ihn, heben ihn hoch und tragen ihn in die Wolken davon, Richtung eines zweiten Bergs, der kurz in der Ferne auftaucht. Das Team überlebt knapp am letzten, schon verbogenen Haken. Epilog: Das Team steckt seine Fahne neben die alte, das Walkie-Talkie rauscht, und ein neues Signal kommt vom anderen Berg. Daran schliesst Teil 2 an.
+  - **Noch offen:** Rolle des riesigen Wesens, das sich als Silhouette um den Berg windet (z.B. die Quelle der bösen Stimme, oder es fällt weg). Keine Flügel für ihn, kein Wegschlagen von Ausrüstung, kein Angriff aus der Sonne.
   - Seine Stimme hört man nur über Funk; in Nestern liegen Dinge von ihm. Filmrollen sind noch offen. Erfinde darüber hinaus nichts Festes.
 
 ## Systeme (Kurzfassung)
@@ -47,7 +63,7 @@ Du bist mein Entwicklungspartner für SEILSCHAFT, ein Koop-Kletterspiel in Unrea
 - **Harpune:** Waffe und Werkzeug. Zwei Schüsse spannen eine Leine von max. 30 m: Seilrutsche, Quergang, Brücke, Pendelpunkt, Gegner von der Wand ziehen. Trägt max. 2 Spieler, hält nur in Fels, Seilnager können sie kappen.
 - **Nach einem Sturz:** Notfallschirm (einmalig), seltener Gleitschirm. Fixseile (2–3 Rollen à 50 m pro Abschnitt) plus Steigklemme bringen Abgestürzte schnell zurück. Tod = Respawn im letzten Biwak-Lager.
 - **Waffen** (erfundene Namen, keine echten Marken): Pistole (einhändig, 17 Schuss), Revolver (6 Schuss, Rückstoss kostet Ausdauer, Nachladen nur gesichert), Sturmgewehr und Scharfschützengewehr (zweihändig, nur gesichert oder auf Vorsprung; beim Scharfschützengewehr kostet Atem anhalten Ausdauer, Rückstoss schwingt ins Seil), Messer (immer dabei, kein Inventarplatz, Nahkampf und Seil kappen), Harpune, Signalpistole.
-- **Gegner:** Sturzflieger (packen Spieler und reissen sie von der Wand), Felskrabbler (stossen weg, zerstören Griffe), Seilnager (greifen Seile und Leinen an), Nester (spawnen Gegner, sammeln Glänzendes), Boss am Gipfel. Umwelt: Steinschlag, Eisbrüche, Windböen mit Warnsignal, Lawinen.
+- **Gegner:** Sturzflieger (packen Spieler und reissen sie von der Wand), Felskrabbler (stossen weg, zerstören Griffe), Seilnager (greifen Seile und Leinen an), Nester (spawnen Gegner, sammeln Glänzendes), Endgegner am Gipfel: der übernommene Überlebende (siehe Story). Umwelt: Steinschlag, Eisbrüche, Windböen mit Warnsignal, Lawinen.
 - **Items:** Inventar 4–5 Plätze, Gewicht kostet Ausdauer. Woher: Lager-Kiste (Team teilt auf, Rollen entstehen), verschollene Expedition (erfrorene Bergsteiger mit Rucksäcken, Tagebuchseiten, Filmrollen = Story, Funde immer am selben Ort), Biwakschachteln, riskante Funde abseits der Route, Nester, Weitergeben (am Seil sicher und langsam, Zuwerfen schnell, daneben = verloren).
 - **Verbrauchsitems:** Energieriegel, Kreide, Verband, Thermoskanne mit Tee (3 Portionen, wärmt, kann Mitspielern gegeben werden). **Ausrüstung:** Steigeisen, Stirnlampe, Fernglas, Funkgerät, Daunenjacke, Handschuhe, Schneebrille. **Selten:** Gleitschirm.
 - **Kälte:** wird mit Höhe, Nacht, Wind, Sturm, Schatten und Nässe stärker. Steife Finger = schneller Ausdauerverlust und unruhiges Zielen, zu lange kalt = Erfrierungen. Wärmen: Lagerfeuer, Biwakschachtel, Sonne, Tee, Jacke und Handschuhe.
@@ -388,7 +404,7 @@ Fertig wenn: [Fertig wenn aus der Liste unten].
 | **Umweltgefahren** | Steinschlag, Eisbrüche, Lawinen | Jede Gefahr hat ein Warnsignal, und man kann reagieren |
 | **Eiswand** | Eisschrauben, Eispickel, Steigeisen | Hände und Füsse greifen im Eis anders, aber genauso sauber |
 | **Sturmzone** | über dem Wolkenmeer, Wind und Kälte am stärksten | Der Abschnitt fühlt sich wie der härteste Teil an |
-| **Boss am Gipfel** | riesiges Wesen, das sich um den Berg windet, früh als Silhouette sichtbar | Ein Kampf, bei dem Klettern, Seil und Waffen zusammenspielen |
+| **Endkampf am Gipfel** | der Überlebende, von der Kreatur übernommen, wie in der Story beschrieben: Verwandlung in Stufen, böse Stimme, Haken ausschlagen, Seil angreifen, Sturzflieger rufen, Lawinen und Beben, falsche Funkstimmen, Harpune nagelt ihn fest, kurze Momente, in denen er zu sich kommt (5 Voicelines), Flucht mit den Sturzfliegern | Ein Kampf, bei dem Klettern, Seil, Sichern und Waffen zusammenspielen, und am Ende entkommt er knapp |
 | **Schaden und Heilung** | Schaden durch Stürze, Gegner, Erfrierungen; gezeigt durch Pochen, Herzklopfen, leicht roten Rand; Verband heilt | Ein Spieler merkt ohne Anzeige, wie schwer verletzt er ist |
 | **Voice-Chat und Walkie-Talkie** | In der Nähe direkt hörbar, leiser mit Distanz; weiter weg nur über das Funkgerät mit Rauschen | Ein abgestürzter Spieler ist nur noch über Funk zu hören |
 | **Menü, Lobby, Speichern** | Startmenü mit dem ganzen Berg, Lobby für 2–4 Spieler, Speichern in Lagern | Freunde treten bei und setzen einen Aufstieg an einem anderen Abend fort |
