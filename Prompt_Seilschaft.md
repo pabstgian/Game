@@ -34,7 +34,12 @@ Du bist mein Entwicklungspartner für SEILSCHAFT, ein Koop-Kletterspiel in Unrea
 - **Voice-Chat:** In der Nähe hört man sich direkt, leiser mit der Distanz. Ab einer gewissen Reichweite geht es nur noch über das Walkie-Talkie (Funkgerät), mit Rauschen und Funk-Klang.
 - **UI nur minimal:** eine kleine, unaufdringliche Anzeige, was man gerade in der Hand hält. Der Rucksack (Tab) ist ein eigenes Inventar-Fenster. Sonst nichts auf dem Bildschirm.
 - **Modelle und Animationen:** selbst gemacht, von Fab/Marketplace oder Mixamo. Sag mir bei jedem Schritt, was ich wo holen kann und worauf ich achten muss (Lizenz, Skelett-Kompatibilität, Retargeting auf das Unreal-Skelett).
-- **Story:** kommt später. Lass Platz dafür (Tagebuchseiten, Filmrollen, Boss), aber erfinde nichts Festes.
+- **Story (Entwurf „Der Überlebende“, Details folgen):**
+  - **Anfang:** Vor 40 Jahren verschwand eine Expedition in der Nordwand. Jetzt empfängt die Funkstation im Tal einen schwachen Hilferuf aus der Sturmzone, mit dem Namen eines Expeditionsmitglieds. Das Team bricht auf, um ihn zu retten.
+  - **Mitte:** Er meldet sich ab und zu über das Walkie-Talkie, kennt die Wand und gibt Tipps. Seine Stimme wird immer seltsamer, manchmal führt er das Team in ein Nest. Tagebuchseiten erzählen den Aufstieg der Expedition. In der Sturmzone findet man sein leeres Biwak voller Kratzspuren und Federn.
+  - **Wendung:** Das letzte Tagebuch: „Wir waren oben. Wir haben es geschafft.“ Die Expedition starb erst beim Abstieg im Sturm, die Kreaturen schleppten ihn ins Nest.
+  - **Gipfel:** Dort steckt die alte Fahne der Expedition. Daneben wartet er, halb Mensch, halb Kreatur, beim Boss. Das Ende ist noch offen (er hilft im Bosskampf und stürzt ab / dunkles Ende / Entscheidung, ihn mitzunehmen).
+  - Seine Stimme hört man nur über Funk; in Nestern liegen Dinge von ihm. Filmrollen sind noch offen. Erfinde darüber hinaus nichts Festes.
 
 ## Systeme (Kurzfassung)
 - **Ausdauer:** gering beim normalen Klettern, hoch an Überhängen und beim Springen, sehr hoch beim Einhand-Schiessen, extrem beim Halten eines fallenden Kameraden. Regeneriert auf Vorsprüngen, langsam am Haken. Leer = abrutschen.
