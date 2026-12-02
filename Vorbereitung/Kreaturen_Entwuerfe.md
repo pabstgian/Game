@@ -6,15 +6,16 @@ Pro Kreatur gibt es 2–3 Richtungen und meine Empfehlung **(E)**. Am Ende stehe
 
 ---
 
-## Die Substanz (was alle verbindet)
+## Die Substanz (was alle verbindet) – entschieden: violette Infektion
 
-Man soll bei jeder Kreatur und bei Elias sofort sehen: Das ist dasselbe Zeug.
+Alle Kreaturen und Elias sind von derselben Substanz befallen. Man soll sofort sehen: Das ist eine Krankheit, nichts Natürliches.
 
-- **A Flechten-Wucherung:** wächst wie Flechten und Moos über Haut, Federn und Panzer, in feinen Verästelungen. Wirkt alt und langsam, passt zum Fels.
-- **B Raureif-Kristalle (E):** wächst wie Eiskristalle und Raureif, scharfkantig, mit leichtem inneren Schimmern. Passt zu Kälte, Gipfel und zur Stimme, die sagt, „niemand muss frieren“. Im Licht von Lumen sieht das sehr gut aus.
-- **C Pech/Harz:** zähflüssig, glänzend, tropft. Passt zum Nest-Harz, wirkt aber eher wie Horror als wie Alpen.
-
-Gemeinsames Merkmal, egal welche Richtung: Die Substanz **pulsiert ganz langsam**, wenn die böse Stimme spricht. So kann man sie auch im Spiel „hören und sehen“.
+- **Farbe:** ein krankes, unnatürliches **Violett**, das sich klar von Fels, Schnee und Eis abhebt
+- **Wie es aussieht:** wie eine Infektion, die sich ausbreitet: violette Adern unter Haut und Fell, wuchernde, leicht glänzende Geschwulste, an manchen Stellen harte, kristallartige Auswüchse, wo die Infektion schon alt ist
+- **Es pulsiert langsam** und leuchtet schwach, vor allem wenn die böse Stimme spricht oder die Kreatur angreift. Im Dunkeln (Höhle, Nacht, Sturm) sieht man die Infizierten dadurch von weitem.
+- **Wo es sitzt:** meist an einer Stelle angefangen (Biss, Wunde) und von dort ausgebreitet. So wie bei Elias an der Schulter.
+- **Nicht:** Eis oder Raureif. Eis und Schnee gehören zum Berg, nicht zur Infektion. Infizierte Tiere können natürlich trotzdem Schnee im Fell haben.
+- **Spielerisch nützlich:** Violett heisst immer Gefahr. Auch auf niedrigen Grafikstufen erkennt man so jeden Gegner.
 
 ---
 
@@ -35,7 +36,7 @@ Aufgabe im Spiel: kreist, schreit, stürzt herab, packt Spieler und reisst sie v
 
 Aufgabe: kommen aus Spalten, stossen Spieler weg, zerstören Griffe.
 
-- **A Falscher Griff (E):** flaches, krebsartiges Wesen, dessen Panzer exakt wie Fels aussieht. Es sitzt in der Wand und **tarnt sich als Griff**. Greift man danach, bewegt es sich. Das macht es sofort unvergesslich und passt perfekt zum Klettersystem. Aufmerksame Spieler erkennen kleine Unterschiede, etwa feine Kristalle der Substanz.
+- **A Falscher Griff (E):** flaches, krebsartiges Wesen, dessen Panzer exakt wie Fels aussieht. Es sitzt in der Wand und **tarnt sich als Griff**. Greift man danach, bewegt es sich. Das macht es sofort unvergesslich und passt perfekt zum Klettersystem. Aufmerksame Spieler erkennen kleine Unterschiede, etwa feine violette Adern im „Fels“.
 - **B Tatzelwurm:** nach der Alpensage ein kurzbeiniger Wurm mit Katzenkopf, der in Felsspalten lebt. Schlängelt sich aus Rissen, faucht, beisst. Starker Bezug zu den Alpen.
 - **C Steinspinne:** langbeinig, krabbelt schnell über Überhänge. Sehr bedrohlich, aber Spinnen schrecken manche Spieler stark ab.
 
@@ -66,7 +67,7 @@ Aufgabe: klein, greifen gezielt Seile, Fixseile und gespannte Leinen an.
 | Ankunft | Erschöpfter Bergsteiger, zerrissene Jacke, nur die Schulter ist von der Substanz überwuchert |
 | 1 | Die Substanz kriecht den Arm hinunter, die Hand wird zur Kralle. Stimme meist noch seine eigene. |
 | 2 | Rücken und zweite Schulter befallen, Haltung wird gebückt und tierhaft, bewegt sich ruckartig |
-| 3 | Beine verändert, klettert wie ein Felskrabbler, Federn oder Kristalle am Rücken |
+| 3 | Beine verändert, klettert wie ein Felskrabbler, violette Wucherungen und Federn am Rücken |
 | 4 | Deutlich grösser (etwa 1,5-fach), Brustkorb aufgerissen von Wucherungen, die Stimme ist fast nur noch die böse |
 | 5 | Riesig (etwa doppelt), kaum noch Mensch. Nur das Gesicht ist noch teilweise erkennbar, damit die „zu sich kommen“-Momente wirken |
 
@@ -83,25 +84,26 @@ Wichtig: **Das Gesicht bleibt am längsten menschlich**, sonst funktionieren sei
 
 ---
 
-## Prompts für Bild-KIs (Konzeptbilder)
+## Prompts für Bild-KIs (Runde 2, violette Infektion)
 
-Englisch funktioniert bei den meisten Bild-KIs besser.
+Englisch funktioniert bei den meisten Bild-KIs besser. Jeder Prompt endet mit „no text, no logos“, damit keine kaputte Schrift oder Marken im Bild sind.
 
-**Sturzflieger (A):**
-> Concept art of a fictional giant bird of prey creature for a realistic alpine survival game, wings almost twice as long as normal with an extra hooked claw on each wing joint, two strong almost human grasping hands instead of feet, frost-like crystal growths spreading over its feathers, diving down a steep rock and ice north face, photorealistic, dramatic mountain light, full body side view, neutral grey background
+**Sturzflieger:**
+> Concept art of a fictional monstrous bird of prey for a realistic alpine survival game, NOT a normal eagle: wings unnaturally long, almost twice the normal span, with an extra hooked claw at each wing joint for gripping rock, instead of bird feet two strong, almost human grasping hands with long fingers, infected by a sickly purple disease: glowing violet veins under the skin, purple glistening growths bursting through the feathers on its neck and chest, aggressive, diving at a climber on a vertical rock face, photorealistic, overcast mountain light, full body, no harness, no saddle, no text, no logos
 
-**Felskrabbler (A):**
-> Concept art of a flat crab-like fictional creature whose shell looks exactly like granite rock, camouflaged as a handhold on a vertical alpine cliff, tiny frost crystal growths in the cracks of its shell, a climber's hand reaching for it, photorealistic, close-up, overcast light
+**Felskrabbler:**
+> Concept art of a fictional creature that is NOT a real crab: a flat, many-legged creature whose shell is real rock texture with lichen, perfectly camouflaged as a handhold on a vertical alpine granite cliff, only thin pulsing purple veins in the cracks of its shell give it away, a climber's chalky hand about to grab it, photorealistic close-up, cold grey light, no text, no logos
 
-**Tatzelwurm-Variante (Felskrabbler B):**
-> Concept art inspired by the alpine legend of the Tatzelwurm: a short-legged serpentine creature with a cat-like head emerging from a crack in a rock face, frost crystal growths on its back, aggressive, photorealistic, realistic alpine environment
+**Tatzelwurm:**
+> Concept art inspired by the alpine legend of the Tatzelwurm: a short-legged serpentine creature with a cat-like head and long fangs lunging out of a crack in a steep rock face, infected by a purple disease: violet veins and glistening purple growths along its spine, aggressive, photorealistic, cold alpine environment, no text, no logos
 
-**Seilnager (A):**
-> Concept art of a fictional creature resembling an alpine marmot but wrong: no eyes, too many metallic shiny teeth, gnawing through a climbing rope on a cliff, small group, frost crystal growths in its fur, unsettling, photorealistic
+**Seilnager:**
+> Concept art of a small group of fictional creatures resembling alpine marmots but wrong: no eyes, too many metallic teeth, gnawing through a climbing rope on a cliff, infected by a purple disease: violet veins under thin fur, purple swollen growths on their backs that glow faintly, unsettling, photorealistic, dusk light, no text, no logos
 
-**Elias Stufe 1 und 5:**
-> Character concept sheet of an exhausted mountaineer in a torn red-orange down jacket, his left shoulder overgrown with frost-like crystal growths spreading down the arm, the hand turning into a claw, face still human and desperate, realistic, full body front view
+**Elias Stufe 1:**
+> Character concept sheet of a 31-year-old exhausted male mountaineer, short stubble, in a torn red-orange down jacket, his left shoulder infected by a sickly purple disease: glowing violet veins spreading from the shoulder down the arm, purple glistening growths bursting through the torn jacket, the left hand turning into a claw, face still fully human, desperate and frightened, front view and side view, realistic painting style, neutral background, no text, no logos
 
-> The same mountaineer fully transformed into a huge creature twice human size, crystal and feather growths over the whole body, only part of his human face still visible, standing on a snowy summit next to an old torn expedition flag, sunrise over a sea of clouds, photorealistic, dramatic
+**Elias Stufe 5:**
+> The same 31-year-old mountaineer almost completely transformed into a huge monstrous creature about twice human size, body covered in purple infected growths, violet glowing veins and dark feathers, hunched and powerful, but part of his young human face is still visible and looks sad and lost, standing on a snowy summit next to an old, torn, plain red expedition flag without any writing, dark storm clouds gathering over a sea of clouds, photorealistic, dramatic, no text, no logos
 
-Bei den Prompts sind Farben (Jacke, Licht) nur Platzhalter. Die richtigen Farben legen wir später fest.
+Die Farbe Violett ist entschieden. Die übrigen Farben (Jacke, Licht) sind weiter nur Platzhalter.
