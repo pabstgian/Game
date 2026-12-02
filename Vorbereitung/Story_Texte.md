@@ -1,4 +1,4 @@
-# SEILSCHAFT – Story-Texte (Entwurf 2)
+# SEILSCHAFT – Story-Texte (Entwurf 3)
 
 Alles hier ist ein Entwurf und kann frei geändert werden. Namen sind erfunden.
 
@@ -13,7 +13,7 @@ Die Story soll sich natürlich anfühlen: am Anfang warm und persönlich, durchg
 | **Intro und unten** | Wärme, Hoffnung, schlechtes Gewissen | Elias ist ein Freund, kein Fremder. Er macht Witze, erinnert sich an Dinge mit dem Team und bedankt sich. Man will ihn wirklich retten. |
 | **Durchgehend** | Geheimnis | Kleine Dinge, die nicht stimmen können: Sein Akku hält seit 5 Monaten. Es gibt frische Kreidespuren, die nach oben führen. Nachts hört man am Grat leises Singen. Er weiss Dinge, die er nicht wissen kann. |
 | **Mitte** | Unbehagen | Er widerspricht sich, vergisst Dinge und sagt Sätze aus Kälins Tagebuch, ohne es zu merken. Seine Tipps führen manchmal in Nester. |
-| **Oben** | Grusel | Die zweite Stimme bricht mitten im Satz aus ihm heraus, ganz ruhig. Elias erschrickt selbst darüber. Manchmal spricht nur noch sie. |
+| **Oben** | Grusel | Seine Stimme bricht mitten im Satz ab oder verwandelt sich fliessend in die böse Stimme, die dann weiterredet. Elias erschrickt selbst darüber. Ganz oben bleibt von ihm nur noch ein Wort am Satzanfang. |
 | **Gipfel** | Horror und Tragik | Man sieht ihn endlich, und er ist noch er selbst. Dann verliert man ihn vor den eigenen Augen. |
 
 **Werkzeuge für das geheimnisvolle Gefühl**
@@ -82,46 +82,69 @@ Die Tasse kann später eine kleine Rolle spielen: Man findet sie im Rucksack und
 
 ## 3. Funksprüche von Elias
 
-Seine Stimme verändert sich von unten nach oben. **[NEST]** bedeutet, dass dieser Tipp das Team in ein Nest führt. *Kursiv* steht, wie es klingen soll.
+### Die Regel: Seine Stimme kippt mitten im Satz
 
-### Unten (warm, erschöpft, wie der alte Elias)
+Es gibt nie zwei getrennte Sprecher. **Jeder Funkspruch beginnt als Elias.**
+- **Unten** spricht nur er, warm und normal.
+- **Je höher**, desto öfter passiert mitten im Satz etwas:
+  - Seine Stimme **bricht ab** (Stocken, Rauschen, ein Wort fehlt), und er fängt sich wieder.
+  - Oder sie **verwandelt sich fliessend** in die böse Stimme: tiefer, langsamer, ruhig, fast freundlich. Diese redet dann weiter, oft wirres oder unheimliches Zeug, das nicht mehr zum Satz passt.
+- **Ganz oben** kippt fast jeder Satz, und das Stück Elias am Anfang wird immer kürzer, bis nur noch ein Wort von ihm übrig ist.
+- Manchmal **bricht Elias zurück durch**, erschrocken über das, was „er“ gerade gesagt hat.
+
+**Schreibweise unten:** *[bricht ab]* = Stocken oder Rauschen, *[kippt]* = ab hier spricht die böse Stimme weiter, *[Elias bricht durch]* = Elias ist kurz zurück.
+
+**Technik-Idee:** Denselben Satz einmal als Elias und einmal als böse Stimme aufnehmen (gleicher Sprecher, anders gesprochen) und im Spiel mitten im Wort überblenden, dazu Tonhöhe und Klangfarbe verschieben (MetaSounds). So klingt es, als würde sich die Stimme selbst verwandeln.
+
+**[NEST]** heisst: Dieser Tipp führt das Team in ein Nest.
+
+---
+
+### Höhe 1 – Unten (nur Elias: warm, erschöpft, wie früher)
 1. „Ich seh eure Lampen. Weisst du, wie das von hier oben aussieht? Wie Glühwürmchen.“
 2. „Bleibt rechts vom Wasserfall. Links ist der Fels faul. Da bin ich im Juli fast abgeschmiert.“
 3. „Habt ihr Kaffee dabei? … War ein Witz. Halb.“
 4. „Die Vögel kommen von oben, ohne Geräusch. Wenn ihr den Schatten seht, ist es schon fast zu spät.“
 5. „Kälins Haken stecken noch überall. Vierzig Jahre alt. Hängt euch bloss nicht dran.“
-6. „Ich muss Akku sparen. … Komisch eigentlich, dass er überhaupt noch hält.“ *(geheimnisvoll, er merkt es selbst)*
+6. „Ich muss Akku sparen. … Komisch eigentlich, dass er überhaupt noch hält.“
 7. „Danke. Ehrlich. Dass ihr kommt.“
 
+### Höhe 2 – Untere Mitte (erste Aussetzer, er fängt sich)
+1. „Bleibt auf dem Band, dann kommt ihr gut zum – *[bricht ab, Rauschen]* … sorry. Zum Pfeiler. Bleibt auf dem Band.“
+2. „Ich hab gesehen, wie einer von euch gerutscht ist. Alles gut?“ *(Pause)* „Warte. Von hier kann ich euch gar nicht sehen.“
+3. „Hanna hatte recht mit dem Singen. Wer ist – *[bricht ab]* … Hanna. Meine Grossmutter. Natürlich. Ich bin nur müde.“
+4. „Durch die Rinne links, die ist si– *[ein Knacken, die Silbe klingt einen Moment viel zu tief]* –cher. Ganz sicher.“ **[NEST]**
+5. „Meine Schulter tut nicht mehr weh. Das sollte mich beruhigen, oder?“
+
+### Höhe 3 – Obere Mitte (die Stimme kippt kurz, er merkt es)
+1. „Unter dem Überhang ist eine Höhle, da drin ist es wa– *[kippt]* –arm, so warm, kommt hinein, kommt alle hinein, da drin ist Platz für alle …“ *[Elias bricht durch, erschrocken]* „Was? Nein, ich … vergesst das.“ **[NEST]**
+2. „Ich hab Kälins Tagebuch gelesen. Er schreibt immer wieder: Wir kehren nicht – *[kippt]* – um. Wir kehren nicht um. Niemand kehrt um. Niemand ist je umgekehrt.“ *[Rauschen]*
+3. „Ihr müsst euch nicht beeilen, ich halte schon – *[kippt]* – durch, wir halten alles durch, Kälte ist nur ein Wort, ein kleines Wort …“
+4. „Wie geht's euch? Habt ihr gegessen? Ihr müsst essen, sonst – *[bricht ab]* … sonst friert ihr. Esst was.“
+
+### Höhe 4 – Oben (kippt früher, die Stimme redet weiter)
+1. „Kommt höher, ich wart– *[kippt]* –wir warten. Wir warten schon so lange. Vierzig Jahre sind nichts. Vierzig Jahre sind ein Atemzug.“
+2. „Ihr müsst nicht frie– *[kippt]* –ren, niemand muss frieren, Hanna friert nicht mehr, Beat friert nicht mehr, sie singen jetzt …“ *[Elias bricht durch, panisch]* „Das war nicht ich! Das war nicht ich!“
+3. „Ich bin – *[kippt]* – Elias schläft gerade. Soll ich ihm etwas ausrichten?“
+4. „Ihr seid zu langsam. Schneidet das – *[kippt]* – Seil, dann seid ihr schneller, leichter, frei, so frei …“ *[Elias bricht durch, schreiend]* „NEIN! Nicht schneiden! Hört nicht auf –“ *[Funk tot]*
+
+### Höhe 5 – Kurz vor dem Gipfel (nur noch ein Wort von ihm)
+1. „Hil– *[kippt]* –f euch selbst. Klettert. Klettert. Das Singen ist gleich da.“
+2. „Ba– *[kippt]* –sis. Basis. Basis, hier Seilschaft eins. Seilschaft eins. Seilschaft. Seil. Schaft.“
+3. „Ich – *[kippt, dann nur noch Singen über Funk, dieselbe Melodie wie nachts am Grat]*“
+
+---
+
 ### In den Lagern (längere Gespräche, ruhiger Moment am Feuer)
-- **Lager 1:** „Ihr habt Feuer? Ich kann's fast riechen. Erzählt mir was von unten. Irgendwas. Ist es schon Winter? … Dezember? Nein. Das kann nicht sein. Es war doch gerade noch Juli.“
-- **Lager 2:** „Ich hab Grossmutters Expedition gefunden. Kälins Tagebuch. Lest es. Sie waren so nah dran. Fast wie ich.“
-- **Lager 3:** „Nachts hör ich oben am Grat jemanden singen. Es ist schön. Das ist doch komisch, oder? Dass ich es schön finde.“
-- **Lager 4 (letztes):** „Ihr müsst euch beeilen. Ich weiss nicht, wie lange ich noch … ich bin.“ *(Pause)* „Kommt zum Gipfel. Wir warten.“ *(das „wir“ fällt einfach so, er korrigiert es nicht)*
+- **Lager 1 (nur Elias):** „Ihr habt Feuer? Ich kann's fast riechen. Erzählt mir was von unten. Irgendwas. Ist es schon Winter? … Dezember? Nein. Das kann nicht sein. Es war doch gerade noch Juli.“
+- **Lager 2 (nur Elias):** „Ich hab Grossmutters Expedition gefunden. Kälins Tagebuch. Lest es. Sie waren so nah dran. Fast wie ich.“
+- **Lager 3 (bricht kurz ab):** „Nachts hör ich oben am Grat jemanden singen. Es ist – *[bricht ab]* … schön. Das ist doch komisch, oder? Dass ich es schön finde.“
+- **Lager 4 (kippt am Ende):** „Ihr müsst euch beeilen. Ich weiss nicht, wie lange ich noch … ich bin. Kommt zum Gipfel. Ich wart– *[kippt]* –wir warten. Bringt das Feuer mit. Wir mögen es, wenn es ausgeht.“
 
-### Mitte (Unbehagen: Widersprüche, Vergessen, fremde Sätze)
-1. „Durch die Rinne links, die ist sicher. Ganz sicher.“ **[NEST]**
-2. „Ich hab gesehen, wie einer von euch gerutscht ist. Alles gut?“ *(Pause)* „Warte. Nein. Von hier kann ich euch gar nicht sehen.“
-3. „Hanna hatte recht mit dem Singen.“ *(Pause)* „Wer ist Hanna?“ *(lange Stille)* „Sorry. Ich bin müde. Hanna ist … meine Grossmutter. Natürlich.“
-4. *(flach, wie vorgelesen)* „Wir kehren nicht um.“ *(Pause)* „Was hab ich gerade gesagt?“ *(Dieser Satz steht so in Kälins Tagebuch.)*
-5. „Unter dem Überhang ist eine Höhle. Da drin ist es warm.“ **[NEST]**
-6. „Meine Schulter tut nicht mehr weh. Das sollte mich beruhigen, oder?“
-
-### Oben (Grusel: Die Stimme bricht durch)
-1. „Kommt höher, ich wart– *(zweite Stimme, ruhig, gleichzeitig)* –wir warten.“
-2. „Ihr müsst nicht frieren. Niemand muss frieren.“ *(Pause, Elias panisch)* „Das hab ich nicht gesagt. Das war nicht ich!“
-3. *(nur die zweite Stimme, ganz ruhig, freundlich)* „Elias schläft gerade. Soll ich ihm etwas ausrichten?“
-4. „Schneidet das Seil. Dann seid ihr schneller.“ *(sofort Elias, schreiend)* „NEIN! Nicht schneiden! Hört nicht auf –“ *(Funk bricht ab)*
-5. *(Elias redet normal, darunter flüstert die zweite Stimme etwas anderes, kaum verständlich)*
-6. *(nur Singen über Funk, dieselbe Melodie wie am Grat)*
-
-### Zufällig (kurze Fetzen, werden nach oben häufiger)
-1. *(nur Atmen)*
-2. „… Basis? …“
-3. „… zu kalt …“
-4. *(leises Lachen, man weiss nicht, wessen)*
-5. „… ich seh euch …“
-6. „… nicht hinunterschauen …“
+### Zufällig (kurze Fetzen, kippen je nach Höhe)
+- **Unten:** *(nur Atmen)* / „… Basis? …“ / „… nicht hinunterschauen …“
+- **Mitte:** „… zu ka– *[bricht ab]* …“ / *(Lachen, das als Elias beginnt und mitten drin tiefer wird)*
+- **Oben:** „… zu kal– *[kippt]* –t, so schön kalt …“ / „… ich seh eu– *[kippt]* –ch, ich seh euch alle …“
 
 ---
 
