@@ -13,7 +13,7 @@ Die Story soll sich natürlich anfühlen: am Anfang warm und persönlich, durchg
 | **Intro und unten** | Wärme, Hoffnung, schlechtes Gewissen | Elias ist ein Freund, kein Fremder. Er macht Witze, erinnert sich an Dinge mit dem Team und bedankt sich. Man will ihn wirklich retten. |
 | **Durchgehend** | Geheimnis | Kleine Dinge, die nicht stimmen können: Sein Akku hält seit 5 Monaten. Es gibt frische Kreidespuren, die nach oben führen. Nachts hört man am Grat leises Singen. Er weiss Dinge, die er nicht wissen kann. |
 | **Mitte** | Unbehagen | Er widerspricht sich, vergisst Dinge und sagt Sätze aus Kälins Tagebuch, ohne es zu merken. Seine Tipps führen manchmal in Nester. |
-| **Oben** | Grusel | Seine Stimme bricht mitten im Satz ab oder verwandelt sich fliessend in die böse Stimme, die dann weiterredet. Elias erschrickt selbst darüber. Ganz oben bleibt von ihm nur noch ein Wort am Satzanfang. |
+| **Oben** | Grusel | Seine Stimme bricht mitten im Satz ab oder verwandelt sich fliessend in die böse Stimme, die dann weiterredet. Elias erschrickt selbst darüber. Ganz oben bleibt von ihm meist nur noch ein Wort am Satzanfang, manchmal noch ein halber Satz. |
 | **Gipfel** | Horror und Tragik | Man sieht ihn endlich, und er ist noch er selbst. Dann verliert man ihn vor den eigenen Augen. |
 
 **Werkzeuge für das geheimnisvolle Gefühl**
@@ -89,7 +89,7 @@ Es gibt nie zwei getrennte Sprecher. **Jeder Funkspruch beginnt als Elias.**
 - **Je höher**, desto öfter passiert mitten im Satz etwas:
   - Seine Stimme **bricht ab** (Stocken, Rauschen, ein Wort fehlt), und er fängt sich wieder.
   - Oder sie **verwandelt sich fliessend** in die böse Stimme: tiefer, langsamer, ruhig, fast freundlich. Diese redet dann weiter, oft wirres oder unheimliches Zeug, das nicht mehr zum Satz passt.
-- **Ganz oben** kippt fast jeder Satz, und das Stück Elias am Anfang wird immer kürzer, bis nur noch ein Wort von ihm übrig ist.
+- **Ganz oben** kippt fast jeder Satz, und das Stück Elias am Anfang wird meistens immer kürzer, oft bleibt nur noch ein Wort von ihm übrig. **Aber nicht immer:** Auch in den höchsten Stufen kann er manchmal noch einen halben oder ganzen Satz sagen, bevor die Stimme kippt. Das macht es unberechenbar.
 - Manchmal **bricht Elias zurück durch**, erschrocken über das, was „er“ gerade gesagt hat.
 
 **Schreibweise unten:** *[bricht ab]* = Stocken oder Rauschen, *[kippt]* = ab hier spricht die böse Stimme weiter, *[Elias bricht durch]* = Elias ist kurz zurück.
@@ -125,13 +125,16 @@ Es gibt nie zwei getrennte Sprecher. **Jeder Funkspruch beginnt als Elias.**
 ### Höhe 4 – Oben (kippt früher, die Stimme redet weiter)
 1. „Kommt höher, ich wart– *[kippt]* –wir warten. Wir warten schon so lange. Vierzig Jahre sind nichts. Vierzig Jahre sind ein Atemzug.“
 2. „Ihr müsst nicht frie– *[kippt]* –ren, niemand muss frieren, Hanna friert nicht mehr, Beat friert nicht mehr, sie singen jetzt …“ *[Elias bricht durch, panisch]* „Das war nicht ich! Das war nicht ich!“
-3. „Ich bin – *[kippt]* – Elias schläft gerade. Soll ich ihm etwas ausrichten?“
+3. „Ich bin – *[kippt]* – bald bei euch. Kommt hoch. Kommt alle hoch. Wir holen euch sowieso.“ *[Elias bricht durch, verwirrt]* „Was … was war das? Was hab ich gerade gesagt?“
+   - Variante ohne Rückkehr (endet wie Höhe 5): „Ich bin – *[kippt]* – nicht mehr allein. Wir sind viele. Und bald seid ihr es auch.“ *[Rauschen]*
+   - Weitere mögliche Drohungen nach dem Kippen: „Euer Seil gehört uns.“ / „Jeder Haken, den ihr schlagt, bringt euch näher.“ / „Die Kälte wartet auf euch.“
 4. „Ihr seid zu langsam. Schneidet das – *[kippt]* – Seil, dann seid ihr schneller, leichter, frei, so frei …“ *[Elias bricht durch, schreiend]* „NEIN! Nicht schneiden! Hört nicht auf –“ *[Funk tot]*
 
-### Höhe 5 – Kurz vor dem Gipfel (nur noch ein Wort von ihm)
+### Höhe 5 – Kurz vor dem Gipfel (meist nur noch ein Wort von ihm, manchmal mehr)
 1. „Hil– *[kippt]* –f euch selbst. Klettert. Klettert. Das Singen ist gleich da.“
 2. „Ba– *[kippt]* –sis. Basis. Basis, hier Seilschaft eins. Seilschaft eins. Seilschaft. Seil. Schaft.“
 3. „Ich – *[kippt, dann nur noch Singen über Funk, dieselbe Melodie wie nachts am Grat]*“
+4. „Ich weiss nicht mehr, wie lange ich noch – *[kippt]* – … wie lange ihr noch atmet. Kommt.“ *(Hier sagt er noch einen halben Satz, bevor es kippt.)*
 
 ---
 
