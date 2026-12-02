@@ -26,33 +26,35 @@ Für Schritt 1.6: Nutze Vorbereitung/Werte/DT_Ausdauer.csv als DataTable (Anleit
 
 ---
 
-## Prompt 2 – Laptop: Pinnwände und Konzeptbilder per Python
+## Prompt 2 – Laptop: Pinnwände in PureRef (PC-Steuerung erlaubt)
 
-In eine lokale Session auf dem Laptop einfügen, im Ordner, in dem das Repo liegt:
+In eine lokale Session auf dem Laptop einfügen (Claude-App mit Computer-Steuerung):
 
 ```
-Arbeite nur mit Python-Skripten. Steuere weder Maus, Tastatur noch Browser-Fenster.
+Erstelle mir in PureRef Pinnwände aus den Referenzbildern. Du darfst dafür meinen PC steuern (Maus, Tastatur, Fenster).
 
-TEIL A – Pinnwände aus den Referenzbildern
-1. Hol den neuesten Stand des Repos pabstgian/Game (git pull). Die Bilder liegen in Referenzbilder/ (Ordner Fels, Gipfel, Eis, Sturm, Wald, Expedition).
-2. Prüfe, ob es eine Python-Bibliothek gibt, die PureRef-Dateien (.pur) schreiben kann (z.B. auf GitHub nach "PureRef format python" suchen). Nimm sie nur, wenn sie gepflegt wirkt und mit der aktuellen PureRef-Version funktioniert.
-   - Wenn ja: Erstelle pro Ordner eine .pur-Datei (Fels.pur, Gipfel.pur, ...) mit allen Bildern, sauber im Raster angeordnet. Ich öffne danach eine davon in PureRef und sage dir, ob es klappt.
-   - Wenn nein oder wenn es nicht klappt: Erstelle mit Pillow pro Ordner eine grosse Übersichts-Collage als PNG (Raster, unter jedem Bild der Dateiname klein). Diese kann ich in PureRef hineinziehen. Sag mir dann, dass ich die Ordner zusätzlich von Hand hineinziehen kann (alle Bilder markieren, in PureRef ziehen, Rechtsklick > Arrange > Optimal).
-3. Speichere alles unter Referenzbilder/Pinnwaende/. Keine Datei über 25 MB; wenn nötig Bilder verkleinern.
+Vorbereitung
+1. Hol den neuesten Stand des Repos pabstgian/Game (Branch ccr-6b5cba73-4t0icb) per git pull. Die Bilder liegen in Referenzbilder/: Fels, Gipfel, Eis, Sturm, Wald, Expedition und, falls vorhanden, Kreaturen.
+2. Prüfe, ob PureRef installiert ist. Wenn nicht, sag es mir, ich installiere es selbst von pureref.com.
 
-TEIL B – Erste Konzeptbilder der Kreaturen mit Gemini (per API, nicht über die Webseite)
-1. Nutze die offizielle Gemini API mit dem Python-SDK google-genai. Schau in der aktuellen Google-Doku nach, welches Gemini-Modell Bilder erzeugt, und nimm das aktuelle.
-2. Den API-Schlüssel hole ich selbst in Microsoft Edge auf aistudio.google.com. Sag mir genau, wie ich ihn als Umgebungsvariable GEMINI_API_KEY setze. Schreib den Schlüssel nie in eine Datei im Repo und gib ihn nie aus.
-3. Nimm die Bild-Prompts aus Vorbereitung/Kreaturen_Entwuerfe.md (Abschnitt "Prompts für Bild-KIs"): Sturzflieger, Felskrabbler, Tatzelwurm-Variante, Seilnager, Elias Stufe 1 und Elias Stufe 5.
-4. Erzeuge pro Prompt 3 Varianten. Wenn die API nur ein Bild pro Anfrage liefert, mach 3 Anfragen. Warte zwischen Anfragen kurz, damit du nicht ins Limit läufst; wenn ein Limit oder Kosten auftauchen, stopp und frag mich.
-5. Speichere unter Referenzbilder/Kreaturen/<Name>/variante_1.png usw. und lege daneben eine prompt.txt mit dem verwendeten Prompt und dem Modellnamen.
-6. Erstelle danach (wie in Teil A) auch eine Pinnwand bzw. Collage "Kreaturen".
+Pro Ordner eine Pinnwand
+3. Versuche zuerst den schnellen Weg: PureRef mit allen Bildern des Ordners als Argumente starten (PureRef.exe bild1.jpg bild2.jpg ...). Wenn das nicht geht, nimm den Weg über die Oberfläche:
+   - PureRef öffnen (leere Pinnwand)
+   - im Explorer den Ordner öffnen, alle Bilder markieren (nur .jpg/.png, keine QUELLEN.md) und in das PureRef-Fenster ziehen
+4. Alles markieren (Ctrl+A), Rechtsklick > Arrange > Optimal.
+5. Oben links eine Textnotiz mit dem Ordnernamen hinzufügen (Rechtsklick > Text), z.B. "FELS".
+6. Speichern als Referenzbilder/Pinnwaende/<Ordner>.pur (z.B. Fels.pur).
+7. Für den nächsten Ordner eine neue, leere Pinnwand öffnen und wiederholen.
 
-ZUM SCHLUSS
-- Committe und pushe alles neue im Repo (Branch ccr-6b5cba73-4t0icb), Commit-Nachricht auf Deutsch.
-- Gib mir eine kurze Zusammenfassung: was erstellt wurde, was nicht ging und warum.
+Regeln
+- Nur PureRef, den Explorer und das Terminal benutzen. Keine anderen Programme, keine Browser-Logins, nichts löschen.
+- Wenn ein Dialog auftaucht, den du nicht verstehst, stopp und frag mich.
+- Keine .pur-Datei über 25 MB. Wenn eine grösser wird, sag es mir, dann teilen wir sie auf.
+
+Zum Schluss
+- Prüf, dass jede .pur-Datei sich wieder öffnen lässt.
+- Committe und pushe Referenzbilder/Pinnwaende/ ins Repo (Commit-Nachricht auf Deutsch).
+- Gib mir eine kurze Zusammenfassung.
 ```
 
-### Warum per API und nicht über die Gemini-Webseite in Edge?
-
-Ein Skript, das die Webseite in Edge fernsteuert, ist fehleranfällig. Es bricht bei jeder Änderung der Seite, und automatisierte Zugriffe auf die Weboberfläche verstossen meist gegen die Nutzungsbedingungen. Die API ist der offizielle Weg dafür. In Edge holst du nur einmal den Schlüssel. Ob die Bilderzeugung über die API für dich kostenlos ist, hängt vom aktuellen Angebot von Google ab. Die Session soll darum stoppen und nachfragen, sobald Kosten entstehen.
+Die Konzeptbilder der Kreaturen erstellt die Cloud-Session und legt sie unter `Referenzbilder/Kreaturen/` ab. Sind sie schon im Repo, baut dieser Prompt die Pinnwand „Kreaturen“ gleich mit.
