@@ -1,0 +1,15 @@
+Name,Aktion,VerbrauchProSekunde,KostenEinmalig,Beschreibung
+Klettern_Bewegen,Normales Klettern in Bewegung,2.0,0,Gering: man kann lange klettern
+Klettern_Haengen,Still an der Wand haengen (ohne Vorsprung),0.8,0,Auch Stillhalten kostet etwas
+Griff_Umsetzen,Eine Hand an neuen Griff setzen,0,1.5,Pro Klick (links oder rechts)
+Ueberhang,Klettern oder Haengen am Ueberhang,6.0,0,Hoch: Ueberhaenge muss man zuegig klettern
+Sprung,Sprung zum angeschauten Griff,0,15,Einmalig beim Absprung
+Hochziehen,Auf einen Vorsprung hochziehen,0,10,Einmalig
+Einhand_Schiessen,Mit einer Hand halten und schiessen,10.0,0,Sehr hoch: laeuft solange die Waffe gezogen ist
+Festkrallen,Fallenden Kameraden halten / festkrallen,25.0,0,Extrem: haelt man nur wenige Sekunden
+Haken_Einschlagen,Haken mit dem Hammer einschlagen,3.0,0,Waehrend der 1-2 Sekunden Einschlagen
+Steigklemme,Am Fixseil mit Steigklemme hochsteigen,1.0,0,Gering
+Hochziehen_Kamerad,Haengenden Kameraden am Seil hochziehen,8.0,0,Hoch
+Erholung_Vorsprung,Auf einem Vorsprung stehen oder sitzen,-15.0,0,Negativ = Erholung
+Erholung_Haken,Gesichert an einem Haken haengen,-4.0,0,Langsame Erholung
+Erholung_Boden,Auf flachem Boden / im Lager,-25.0,0,Schnelle Erholung
