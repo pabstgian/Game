@@ -12,11 +12,11 @@ Grundlage: **eine riesige Nordwand** (Variante A), ergänzt um **die Höhle** un
 | Teil | Höhe | Was dort ist | Lager |
 |---|---|---|---|
 | **Wald und Schlucht** | 1'200 – 1'600 m | Station, Waldrand, Geröll, Einstieg durch eine enge Schlucht, Steinschlag | Start |
-| **Untere Wand** | 1'600 – 2'300 m | Fels, Pfeiler, Gesteinsbänder als natürliche Quergänge, feucht, Flechten. Erste Leiche (Gisler). | **Lager 1** auf einem breiten Band |
-| **Die Höhle** | 2'300 – 2'500 m | Ein Spalt führt quer durch den Berg: dunkel, Stirnlampe, die grossen Nester. Story-Fund noch offen (Beat Imhof?). | – |
+| **Untere Wand** | 1'600 – 2'300 m | Fels, Pfeiler, Gesteinsbänder als natürliche Quergänge, feucht, Flechten. Früh: Peter Gisler, abgestürzt und zwischen Felsen eingeklemmt. | **Lager 1** auf einem breiten Band |
+| **Die Höhle** | 2'300 – 2'500 m | Ein Spalt führt quer durch den Berg: dunkel, Stirnlampe, die grossen Nester. Keine Leiche. | – |
 | **Wolkendecke** | 2'500 – 2'800 m | Dichter Nebel, Sicht nur wenige Meter, Geräusche gedämpft, das Singen wird lauter. Dann der Durchbruch ins Sonnenlicht. | – |
-| **Gletscherterrasse** | 2'800 – 3'100 m | Erster Blick aufs Wolkenmeer. Schnee, Spalten, Séracs, Laufpassagen. Biwakschachtel mit Hanna (und Kälin). | **Lager 2** |
-| **Eiswand** | 3'100 – 3'700 m | Steiles Eis, Steigeisen, Eisschrauben, Eisbrüche, Schneeblindheit | **Lager 3** am oberen Ende |
+| **Gletscherterrasse** | 2'800 – 3'100 m | Erster Blick aufs Wolkenmeer. Schnee, Spalten, Séracs, Laufpassagen. Das völlig zerfetzte Zelt der Expedition mit Hanna und Kälin. | **Lager 2** |
+| **Eiswand** | 3'100 – 3'700 m | Steiles Eis, Steigeisen, Eisschrauben, Eisbrüche, Schneeblindheit. Oben in einer kleinen Eis- und Felshöhle: Beat Imhof, halb verwandelt, in einem Nest. | **Lager 3** am oberen Ende |
 | **Sturmzone** | 3'700 – 4'200 m | Eisige Stürme, Nacht, extreme Kälte, kaum Rastplätze, Seilnager. Elias' leeres Biwak. | **Lager 4**, letzter Schutz |
 | **Gipfelgrat** | 4'200 – 4'350 m | Wechten, Sonnenaufgang, alte Fahne, Endkampf | Gipfel |
 
@@ -70,6 +70,5 @@ So spürt man ohne Anzeige, dass es ernster wird. Und ganz oben, wo die Markieru
 
 ## Noch offen
 
-- Story-Details (Beat in der Höhle? Kälin bei Hanna?), folgt
 - genaue Lage von Gegnern, Nestern, Funden und Funksprüchen
 - Name des Bergs

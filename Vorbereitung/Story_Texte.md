@@ -164,9 +164,24 @@ Geschrieben von Walter Kälin. Die Seiten sind über den Berg verteilt und werde
 7. **9. August.** „Eiswand. Beat hat Fieber, seine Hand ist schwarz und … anders. Er sagt, sie tue nicht weh.“
 8. **10. August.** „Wir waren oben. Wir haben es geschafft. Hanna hat die Fahne gesetzt. Für einen Moment war alles still. Kein Singen.“
 9. **10. August, abends.** „Sturm beim Abstieg. Beat ist nicht mehr bei uns. Er ist nach oben geklettert, nicht nach unten. Er hat gelacht.“
-10. **11. August** *(zittrige Schrift)*: „Hanna und ich in der Schachtel. Es ist so kalt. Die Stimme sagt, wir müssten nicht frieren. Sie sagt, wir könnten bleiben. Hanna hört schon zu.“
+10. **11. August** *(zittrige Schrift)*: „Hanna und ich im Zelt. Der Sturm reisst daran. Es ist so kalt. Die Stimme sagt, wir müssten nicht frieren. Sie sagt, wir könnten bleiben. Hanna hört schon zu.“
 
-Seite 8 ist die Wendung. Seite 10 liegt bei Hanna in der Biwakschachtel.
+Seite 8 ist die Wendung. Seite 10 liegt bei Hanna und Kälin im zerstörten Zelt.
+
+---
+
+## 4b. Wo man die Expedition findet
+
+Die Funde folgen der Reihenfolge der Geschichte von unten nach oben:
+
+| Fund | Wo | Wie es aussieht |
+|---|---|---|
+| **Peter Gisler** | Früh, relativ weit unten in der unteren Wand | Abgestürzt, zwischen Felsen eingeklemmt, das durchgebissene Seilende hängt noch an ihm. Erster Schock: Hier stimmt etwas nicht. |
+| **Hanna Rüegg und Walter Kälin** | Gletscherterrasse, kurz nach dem Wolkendurchbruch | Ihr Zelt, nach 40 Jahren völlig zerfetzt und halb im Eis. Die beiden liegen nebeneinander. Über Hannas Schultern liegt eine moderne Jacke: die von Elias. Hier liegt Kälins letzte Tagebuchseite. |
+| **Beat Imhof** | Relativ weit oben, aber nicht zu spät: obere Eiswand, vor der Sturmzone, in einer kleinen Eis- und Felshöhle | Liegt in einem Nest, halb Mensch, halb Kreatur, von der Substanz überwuchert, eine Hand ist eine Kralle. Zerfetzte Bergsteigerjacke aus den 80ern, im Kragen eingenäht: „B. Imhof“. Die Spieler erkennen den Beat aus dem Tagebuch und ahnen, was hier oben mit Menschen passiert, ohne dass verraten wird, was mit Elias ist. |
+| **Elias' Biwak** | Sturmzone | Leer, Kratzspuren, Federn, seine letzte Notiz „Nicht kommen“. |
+
+Die grosse Höhle unter den Wolken hat keine Leiche, nur die grossen Nester.
 
 ---
 
@@ -175,8 +190,8 @@ Seite 8 ist die Wendung. Seite 10 liegt bei Hanna in der Biwakschachtel.
 Kurz, in sein Notizbuch gekritzelt, vorgelesen mit seiner Stimme. Anfangs klingt sie normal, später müde.
 
 1. **„Tag 1.** Endlich drin. Ich folge Kälins Route. Wenn Grossmutter hier irgendwo ist, finde ich sie. Und dann bring ich sie runter.“
-2. **„Tag 4.** Erste Leiche. Gisler, laut Ausweis. Sein Seil war nicht gerissen. Es war durchgebissen.“
-3. **„Tag 9.** Die Schachtel aus Kälins Tagebuch. Darin: Grossmutter. Sie sieht friedlich aus. Ich hab ihr meine Jacke über die Schultern gelegt. Dumm, ich weiss. Ich konnte nicht anders.“
+2. **„Tag 4.** Erste Leiche. Gisler, laut Ausweis. Abgestürzt, zwischen den Felsen eingeklemmt. Sein Seil war nicht gerissen. Es war durchgebissen.“
+3. **„Tag 9.** Ihr Zelt. Oder das, was davon übrig ist. Darin: Grossmutter und Kälin, nebeneinander. Sie sieht friedlich aus. Ich hab ihr meine Jacke über die Schultern gelegt. Dumm, ich weiss. Ich konnte nicht anders.“
 4. **„Tag 11.** Ein Vogel hat mich an der Schulter erwischt. Die Wunde heilt nicht. Sie wird hart. Und kalt.“
 5. **„Tag 14.** Ich höre es jetzt auch. Kälin hatte recht. Es sind Wörter. Sie sind freundlich.“
 6. **„Tag ?** Ich war oben. Neben ihrer Fahne. Ich bin nicht mehr runtergekommen. Die Stimme sagt, jemand wird kommen. Ich soll sie rufen.“

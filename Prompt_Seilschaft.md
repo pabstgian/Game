@@ -691,7 +691,7 @@ Fertig wenn: Alle Seiten sind platziert und erzählen beim Aufstieg die Geschich
 #### 12.4 Die Expedition in der Wand
 ```
 Schritt 12.4 – Spuren der Expedition.
-Ziel: erfrorene Bergsteiger der alten Expedition, ihre Rucksäcke, alte Haken und Seile, sein leeres Biwak mit Kratzspuren und Federn. Funde immer am selben Ort.
+Ziel: die Funde der alten Expedition und von Elias, immer am selben Ort, siehe Vorbereitung/Story_Texte.md (Abschnitt „Wo man die Expedition findet“): Peter Gisler früh und weit unten, abgestürzt und zwischen Felsen eingeklemmt; Hanna und Kälin in ihrem völlig zerfetzten Zelt auf der Gletscherterrasse, mit Elias' Jacke über Hannas Schultern; Beat Imhof weiter oben (obere Eiswand) in einer kleinen Höhle, halb verwandelt, in einem Nest; Elias' leeres Biwak in der Sturmzone. Dazu Rucksäcke, alte Haken und Seile von 1986.
 Fertig wenn: Man erkennt beim Aufstieg die Spur der Expedition und seine Spur.
 ```
 
