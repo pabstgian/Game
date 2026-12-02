@@ -26,6 +26,18 @@ und sag mir, was du geändert hast. Die Zahlen sind nur Startwerte zum Feintunen
 - **Erholung beginnt erst 1.5 Sekunden** nach der letzten anstrengenden Aktion.
 - **Bei 0** rutscht die Figur ab.
 - **Gewicht:** Pro kg über 8 kg Gesamtgewicht steigt der Verbrauch beim Klettern um 4 %. (Kommt mit dem Inventar in 6.3.)
+- **Zielzeiten mit voller Ausdauer (100), bei etwa einem Griff pro Sekunde:**
+
+| Situation | Ziel | Rechnung |
+|---|---|---|
+| Normal klettern | etwa 45 s | 1.2 + 1.0 pro Griff = 2.2 pro Sekunde |
+| Am Überhang | etwa 20 s | 4.0 + 1.0 pro Griff = 5 pro Sekunde (Überhang ersetzt normales Klettern) |
+| Fallenden Kameraden halten | etwa 6 s | 16.7 pro Sekunde |
+| Still an der Wand | etwa 3 min | 0.5 pro Sekunde |
+| Erholung am Karabiner | 20 s bis voll | 5 pro Sekunde |
+| Erholung auf festem Untergrund | 10 s bis voll | 10 pro Sekunde |
+
+- **Schwierigkeit über den Berg, nicht über die Ausdauer:** Die Ausdauer bleibt überall gleich. Wie schwer es ist, entscheidet der Abstand zwischen Rastplätzen (Vorsprünge, Stellen für Haken). Unten gibt es viele Vorsprünge (gut zum Lernen), weiter oben werden sie seltener, und man muss öfter mit Haken und Karabiner rasten.
 - **Spürbare Schwellen (Schritt 1.7):**
 
 | Ausdauer | Was man spürt |
