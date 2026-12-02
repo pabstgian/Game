@@ -78,11 +78,11 @@ Du bist mein Entwicklungspartner für SEILSCHAFT, ein Koop-Kletterspiel in Unrea
 - **Kälte:** wird mit Höhe, Nacht, Wind, Sturm, Schatten und Nässe stärker. Steife Finger = schneller Ausdauerverlust und unruhiges Zielen, zu lange kalt = Erfrierungen. Wärmen: Lagerfeuer, Biwakschachtel, Sonne, Tee, Jacke und Handschuhe.
 - **Schneeblindheit:** Sonne auf Schnee und Eis überstrahlt das Bild. Die Schneebrille hilft, macht aber nachts und in Höhlen dunkler.
 - **Abnutzung:** Steigeisen, Messer, Seil und Waffen nutzen sich sichtbar ab (rutschen, kappen langsamer, reissen eher, Ladehemmungen). Repariert wird nur im Lager, z.B. mit dem Schleifstein. Man findet auch kaputte Ausrüstung und Waffen, die man erst reparieren muss.
-- **Herstellen im Lager:** Krabbler-Panzer → Steinschlagschutz, Flieger-Federn → wärmere Jacke, Flieger-Krallen → bessere Steigeisen, Seilnager-Fell → Seilschutz. Teile wiegen und belegen Platz.
+- **Herstellen im Lager:** Krabbler-Panzer → Steinschlagschutz, Flieger-Federn → wärmere Jacke, Flieger-Krallen → bessere Steigeisen, Seilnager-Fell → Seilschutz, Altmetall (aus Funden der Expedition und kaputter Ausrüstung) → neue Haken. Teile wiegen und belegen Platz.
 - **Nicht im Spiel:** Portaledge, Spezialmunition.
 
 ## Weitere Entscheidungen
-- **Der Berg:** sehr lang und riesig. Die Zahl von 5 Abschnitten ist nur provisorisch; wichtiger ist, dass alles natürlich ineinanderfliesst. Unten ist es einfacher, nach oben wird es immer schwieriger. Es gibt viele mögliche Routen: oft eine offene Wand mit freier Wahl, manchmal Abzweigungen, manchmal Stellen, an denen man nur läuft oder wenig klettert. Mehrere Dinge können gleichzeitig passieren (z.B. Wetterumschwung während eines Angriffs). Die genaue Aufteilung schlägst du vor.
+- **Der Berg:** sehr lang und riesig. Die Zahl von 5 Abschnitten ist nur provisorisch; wichtiger ist, dass alles natürlich ineinanderfliesst. Unten ist es einfacher, nach oben wird es immer schwieriger. **Rastplätze:** Schon unten eher wenige, damit man sich nicht an ständige Pausen gewöhnt. Das Spiel soll von Anfang an relativ schwierig sein. Nach oben werden natürliche Rastplätze noch seltener. Vorsprünge und Überhänge müssen natürlich aussehen und zum Berg gehören (Gesteinsbänder, Absätze, Risse), nie wie hingestellte Plattformen. Wo es keinen Vorsprung gibt, rastet man selbst: Haken in Risse und Lücken schlagen und sich mit dem Karabiner einhängen, oder sich an einem selbst befestigten Fixseil einhängen. Haken sind knapp und können im Lager hergestellt werden. Es gibt viele mögliche Routen: oft eine offene Wand mit freier Wahl, manchmal Abzweigungen, manchmal Stellen, an denen man nur läuft oder wenig klettert. Mehrere Dinge können gleichzeitig passieren (z.B. Wetterumschwung während eines Angriffs). Die genaue Aufteilung schlägst du vor.
 - **Lager:** etwa 3 bis 5 Biwak-Lager über den ganzen Berg verteilt, dazwischen Biwakschachteln. Genaue Zahl und Lage schlägst du vor.
 - **Kreaturen:** keine echten Tiere, sondern aggressive Fantasiewesen, inspiriert von Alpensagen oder frei erfunden, eventuell selbst in Blender modelliert. Für die ersten Prototypen entscheidest du das Aussehen. Alle Kreaturen sind von derselben Substanz befallen, die auch ihn verwandelt; deshalb kann er sie im Endkampf rufen.
 - **Sein Modell:** Du entscheidest. Möglich ist ein MetaHuman als Basis mit Kreaturen-Teilen in Schichten pro Stufe; wenn das schlecht aussieht, bauen wir es selbst in Blender.
@@ -504,7 +504,7 @@ Fertig wenn: Ein stumpfes Steigeisen rutscht, und nach dem Schleifen im Lager gr
 #### 8.13 Herstellen im Lager
 ```
 Schritt 8.13 – Herstellen im Lager.
-Ziel: Aus Kreaturen-Teilen im Lager Ausrüstung bauen: Krabbler-Panzer → Steinschlagschutz, Flieger-Federn → wärmere Jacke, Flieger-Krallen → bessere Steigeisen, Seilnager-Fell → Seilschutz. Teile wiegen und belegen Platz. Die Teile selbst kommen in Phase 9 von den Gegnern; bis dahin Test-Teile.
+Ziel: Aus Kreaturen-Teilen im Lager Ausrüstung bauen: Krabbler-Panzer → Steinschlagschutz, Flieger-Federn → wärmere Jacke, Flieger-Krallen → bessere Steigeisen, Seilnager-Fell → Seilschutz, Altmetall → neue Haken (Haken sind knapp, das ist wichtig für die Rastplätze). Teile wiegen und belegen Platz. Die Teile selbst kommen in Phase 9 von den Gegnern und aus Funden; bis dahin Test-Teile.
 Fertig wenn: Ich trage ein Teil ins Lager und stelle daraus etwas her, das spürbar wirkt.
 ```
 
@@ -617,7 +617,8 @@ Fertig wenn: Zwei Testrunden an derselben Stelle fühlen sich unterschiedlich, a
 #### 11.1 Plan des Bergs
 ```
 Schritt 11.1 – Plan des ganzen Bergs.
-Ziel: Hilf mir, den Berg zu planen, bevor wir bauen. Er soll riesig sein und lange dauern, ohne harte Zonen-Grenzen; Wald, Fels, Eis, Sturm und Gipfel fliessen ineinander, mit Merkmalen je nach Höhe. Unten leichter, oben schwerer.
+Ziel: Hilf mir, den Berg zu planen, bevor wir bauen. Er soll riesig sein und lange dauern, ohne harte Zonen-Grenzen; Wald, Fels, Eis, Sturm und Gipfel fliessen ineinander, mit Merkmalen je nach Höhe. Unten leichter, oben schwerer, aber schon unten relativ schwierig.
+Rastplätze: schon unten eher wenige, oben noch seltener. Alle Vorsprünge und Überhänge müssen natürlich zum Berg gehören. Plane bewusst Stellen, an denen man nur mit Haken (in Rissen und Lücken) und Karabiner oder an einem Fixseil rasten kann.
 Plane: grobes Höhenprofil, wo sich was ändert, 3 bis 5 Lager, Biwakschachteln, Routen (meist offene Wand mit freier Wahl, Abzweigungen, Laufpassagen), wo Gegner, Nester, Funde der Expedition, sein Biwak und riskante Funde liegen, welche Ausrüstung wo wichtig wird. Gib mir realistische Grössen und Spielzeiten, und wie wir es mit World Partition aufteilen.
 Fertig wenn: Ein Plan (Skizze plus Liste) liegt vor, und ich bin damit einverstanden.
 ```

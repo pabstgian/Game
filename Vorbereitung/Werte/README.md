@@ -37,7 +37,8 @@ und sag mir, was du geändert hast. Die Zahlen sind nur Startwerte zum Feintunen
 | Erholung am Karabiner | 20 s bis voll | 5 pro Sekunde |
 | Erholung auf festem Untergrund | 10 s bis voll | 10 pro Sekunde |
 
-- **Schwierigkeit über den Berg, nicht über die Ausdauer:** Die Ausdauer bleibt überall gleich. Wie schwer es ist, entscheidet der Abstand zwischen Rastplätzen (Vorsprünge, Stellen für Haken). Unten gibt es viele Vorsprünge (gut zum Lernen), weiter oben werden sie seltener, und man muss öfter mit Haken und Karabiner rasten.
+- **Schwierigkeit über den Berg, nicht über die Ausdauer:** Die Ausdauer bleibt überall gleich. Wie schwer es ist, entscheidet der Abstand zwischen Rastplätzen. Schon unten eher wenige, damit man sich nicht an ständige Pausen gewöhnt. Das Spiel soll von Anfang an relativ schwierig sein. Nach oben werden natürliche Rastplätze noch seltener. Vorsprünge und Überhänge müssen natürlich aussehen und zum Berg gehören (Gesteinsbänder, Absätze, Risse), nie wie hingestellte Plattformen. Wo es keinen Vorsprung gibt, rastet man selbst: Haken in Risse und Lücken schlagen und sich mit dem Karabiner einhängen, oder sich an einem selbst befestigten Fixseil einhängen. Haken sind knapp und können im Lager hergestellt werden.
+- **Erholung am Karabiner (5 pro Sekunde)** gilt auch, wenn man sich an einem Fixseil einhängt.
 - **Spürbare Schwellen (Schritt 1.7):**
 
 | Ausdauer | Was man spürt |
