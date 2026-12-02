@@ -10,6 +10,6 @@ Festkrallen,Fallenden Kameraden halten / festkrallen,25.0,0,Extrem: haelt man nu
 Haken_Einschlagen,Haken mit dem Hammer einschlagen,3.0,0,Waehrend der 1-2 Sekunden Einschlagen
 Steigklemme,Am Fixseil mit Steigklemme hochsteigen,1.0,0,Gering
 Hochziehen_Kamerad,Haengenden Kameraden am Seil hochziehen,8.0,0,Hoch
-Erholung_Vorsprung,Auf einem Vorsprung stehen oder sitzen,-15.0,0,Negativ = Erholung
-Erholung_Karabiner,Am Karabiner eingehaengt (gesichert am Haken),-10.0,0,Gute Erholung: lohnt sich zu sichern
-Erholung_Boden,Auf flachem Boden / im Lager,-25.0,0,Schnelle Erholung
+Erholung_Vorsprung,Auf einem Vorsprung stehen oder sitzen,-10.0,0,Negativ = Erholung
+Erholung_Karabiner,Am Karabiner eingehaengt (gesichert am Haken),-5.0,0,Halb so schnell wie auf festem Boden
+Erholung_Boden,Auf flachem Boden / im Lager,-10.0,0,Normale Erholung auf festem Untergrund
