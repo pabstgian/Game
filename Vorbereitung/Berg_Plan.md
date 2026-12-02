@@ -71,4 +71,4 @@ So spürt man ohne Anzeige, dass es ernster wird. Und ganz oben, wo die Markieru
 ## Noch offen
 
 - genaue Lage von Gegnern, Nestern, Funden und Funksprüchen
-- Name des Bergs
+- Name des Bergs: Vorschläge Singhorn, Flüsterhorn, Nebelzahn, Grimmhorn, Schattenstock, Kaltwandhorn, Stillhorn, Totengrat, Frostzahn, Sängerhorn (per Websuche keine echten Berge mit diesen Namen gefunden; vor dem Festlegen noch auf swisstopo prüfen)
