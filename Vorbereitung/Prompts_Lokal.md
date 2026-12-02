@@ -58,3 +58,23 @@ Zum Schluss
 ```
 
 Die Konzeptbilder der Kreaturen erstellt die Cloud-Session und legt sie unter `Referenzbilder/Kreaturen/` ab. Sind sie schon im Repo, baut dieser Prompt die Pinnwand „Kreaturen“ gleich mit.
+
+---
+
+## Prompt 3 – Laptop: Konzeptbilder mit Gemini über den Browser von Claude
+
+In die Claude-Desktop-App auf dem Laptop einfügen. Am besten nutzt du den eingebauten Browser der App, alternativ Claude in Chrome:
+
+```
+Erstelle mit Gemini (gemini.google.com) erste Konzeptbilder für die Kreaturen meines Spiels. Benutze dafür den Browser (eingebauter Browser der App oder Claude in Chrome).
+
+1. Öffne gemini.google.com. Falls ich nicht angemeldet bin, warte, bis ich mich selbst anmelde. Gib nie selbst Passwörter ein.
+2. Hol den neuesten Stand des Repos pabstgian/Game (git pull). Die Bild-Prompts stehen in Vorbereitung/Kreaturen_Entwuerfe.md im Abschnitt "Prompts für Bild-KIs": Sturzflieger, Felskrabbler, Tatzelwurm-Variante, Seilnager, Elias Stufe 1, Elias Stufe 5.
+3. Für jeden Prompt: in einem neuen Chat eingeben, auf das Bild warten, das Bild herunterladen. Danach im selben Chat "Mach noch eine Variante mit anderer Pose und anderem Licht" schreiben und auch diese herunterladen. Also 2 Bilder pro Kreatur.
+4. Arbeite in normalem Tempo, ein Prompt nach dem anderen. Wenn Gemini ein Limit meldet oder etwas verweigert, stopp und sag es mir.
+5. Verschiebe die Bilder nach Referenzbilder/Kreaturen/<Name>/ (z.B. Sturzflieger/variante_1.png) und lege daneben eine prompt.txt mit dem Prompt.
+6. Committe und pushe ins Repo (Branch ccr-6b5cba73-4t0icb, Commit-Nachricht auf Deutsch).
+7. Gib mir eine kurze Zusammenfassung und zeig mir die Bilder.
+```
+
+Danach kann Prompt 2 die Pinnwand „Kreaturen“ aus diesen Bildern bauen.
