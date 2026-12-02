@@ -83,3 +83,7 @@ Diese Sounds passen selbst aufgenommen am besten, und die Rechte gehören dir:
 2. Pro Sound 10–20 Varianten aufnehmen, damit es sich im Spiel nicht wiederholt.
 3. Als WAV aufnehmen, mit Abstand zur Übersteuerung (etwa -12 dB).
 4. In Audacity (gratis) Rauschen entfernen, Stille wegschneiden, normalisieren.
+
+---
+
+Heruntergeladene Sounds und Lizenzen: siehe [`Sounds/LIZENZEN.md`](../Sounds/LIZENZEN.md).
