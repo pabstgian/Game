@@ -27,6 +27,7 @@ run_test() {
 }
 
 run_test weapon_test "$VALUES_DIR" Waffen/WeaponLogic.cpp Waffen/Tests/WeaponLogicTest.cpp "$CSV_ROWS"
+run_test inventory_test "$VALUES_DIR" Inventar/InventoryLogic.cpp Inventar/Tests/InventoryLogicTest.cpp "$CSV_ROWS"
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."

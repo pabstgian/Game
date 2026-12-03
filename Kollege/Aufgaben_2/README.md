@@ -7,6 +7,8 @@ Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_2.md`. Gleicher Aufbau wie `
 |---|---|---|
 | `Waffen/WeaponLogic.h` / `.cpp` | Atem anhalten, Schiessen, Nachladen, Ladehemmung | 5.1, 5.2, 8.12 |
 | `Waffen/Tests/WeaponLogicTest.cpp` | Tests zu den Waffen, mit den echten Werten aus `DT_Waffen.csv` | |
+| `Inventar/InventoryLogic.h` / `.cpp` | Gesamtgewicht, Ausdauer-Faktor, Plätze | 6.3 |
+| `Inventar/Tests/InventoryLogicTest.cpp` | Tests zum Inventar, teils mit echten Waffen aus `DT_Waffen.csv` | |
 | `Tests/WeaponTable.h` | Test-Hilfe: liest `DT_Waffen.csv` | |
 | `run_tests.sh` | Baut und startet alle Tests | |
 
@@ -34,6 +36,8 @@ Windows mit Visual Studio (in der „Developer Command Prompt“, im Ordner `Kol
 mkdir build
 cl /std:c++17 /EHsc /W4 /utf-8 Waffen\WeaponLogic.cpp Waffen\Tests\WeaponLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\weapon_test.exe /Fobuild\
 build\weapon_test.exe ..\..\Vorbereitung\Werte
+cl /std:c++17 /EHsc /W4 /utf-8 Inventar\InventoryLogic.cpp Inventar\Tests\InventoryLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\inventory_test.exe /Fobuild\
+build\inventory_test.exe ..\..\Vorbereitung\Werte
 ```
 
 Die Tests bekommen den Ordner mit den CSV-Dateien als Argument. Ohne Argument suchen sie
