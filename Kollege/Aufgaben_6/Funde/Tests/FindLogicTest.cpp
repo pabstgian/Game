@@ -347,6 +347,62 @@ namespace
         test::Check(c, allEmpty, "Zweiter Durchgang: alle 10 Funde leer (auch kein zweites kaputtes Steigeisen aus F06)");
     }
 
+    // ---- Ablauf im Koop (Beispiel aus FindLogic.h) -----------------------------
+
+    // Was das Team insgesamt bekommen hat
+    struct HandedOut
+    {
+        std::vector<FoundItem> items;
+        std::vector<std::string> textKeys;
+    };
+
+    // Zweiter Teil des Ablaufs aus FindLogic.h: eintragen und nur bei true verteilen. Gibt MarkFindOpened zurück.
+    bool MarkAndHandOut(const FindResult& result, std::set<std::string>& opened, const FindRow& find, HandedOut& team)
+    {
+        if (!MarkFindOpened(opened, find))
+        {
+            return false;
+        }
+        team.items.insert(team.items.end(), result.items.begin(), result.items.end());
+        if (!result.textKey.empty())
+        {
+            team.textKeys.push_back(result.textKey);
+        }
+        return true;
+    }
+
+    void TestCoopFlow(test::Counter& c, const Tables& t, const FindRow& f06)
+    {
+        std::set<std::string> opened;
+        HandedOut team;
+        const FindResult playerA = OpenFind(f06, opened, t.wear, t.weaponNames);
+        const FindResult playerB = OpenFind(f06, opened, t.wear, t.weaponNames);
+        const bool markedA = MarkAndHandOut(playerA, opened, f06, team);
+        const bool markedB = MarkAndHandOut(playerB, opened, f06, team);
+        const FindResult playerC = OpenFind(f06, opened, t.wear, t.weaponNames);
+        const bool markedC = MarkAndHandOut(playerC, opened, f06, team);
+
+        std::size_t crampons = 0;
+        for (const FoundItem& found : team.items)
+        {
+            if (found.item == "Steigeisen")
+            {
+                ++crampons;
+            }
+        }
+        test::Check(c, playerA.firstTime && playerB.firstTime && markedA && !markedB && IsEmpty(playerC) && !markedC,
+                    "Zwei Spieler öffnen F06 gleichzeitig (beide OpenFind vor dem Merken): beide Ergebnisse voll, "
+                    "MarkFindOpened nur beim ersten true; ein dritter danach: leer, false",
+                    "A " + Describe(playerA) + " | B " + Describe(playerB) + " | C " + Describe(playerC));
+        test::Check(c, team.items.size() == 3 && crampons == 1 &&
+                           IsBroken(team.items[1], "Steigeisen", 1, kBrokenStartInCsv) &&
+                           team.textKeys == std::vector<std::string>{"TAGEBUCH_10"},
+                    "Ablauf aus FindLogic.h (nur bei true verteilen): das Team bekommt F06 genau einmal "
+                    "(3 Items, 1 kaputtes Steigeisen, TAGEBUCH_10 einmal)",
+                    std::to_string(team.items.size()) + " Items, " + std::to_string(crampons) + " Steigeisen, " +
+                        std::to_string(team.textKeys.size()) + " Texte");
+    }
+
     // ---- Kaputte Funde mit eigenen Abnutzungszeilen ----------------------------
 
     void TestSyntheticWear(test::Counter& c)
@@ -557,6 +613,8 @@ int main(int argc, char** argv)
         TestBroken(counter, t, *f04, *f06);
         std::cout << "\n== Funde: Ganzer Aufstieg ==\n";
         TestWholeClimb(counter, t);
+        std::cout << "\n== Funde: Ablauf im Koop (Beispiel aus FindLogic.h) ==\n";
+        TestCoopFlow(counter, t, *f06);
     }
 
     std::cout << "\n== Funde: Kaputte Funde mit eigenen Abnutzungszeilen ==\n";

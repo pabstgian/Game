@@ -11,11 +11,21 @@
 // (Kollege/Aufgaben_4/Abnutzung/WearLogic.h). Was mit einer Tagebuchseite (TextKey) passiert, regelt der
 // Story-Fortschritt (Kollege/Claude_1), nicht diese Datei: der TextKey wird nur mitgeliefert.
 //
-// Ablauf im Spiel (ein Spieler öffnet den Fund, der Server entscheidet für das ganze Team):
+// Ablauf im Spiel (ein Spieler öffnet den Fund, der Server entscheidet für das ganze Team; openedByTeam ist die
+// eine Liste des Teams auf dem Server, nicht eine pro Spieler):
 //   const FindResult result = OpenFind(find, openedByTeam, wearRows, weaponNames);
-//   MarkFindOpened(openedByTeam, find);   // danach ist der Fund für das Team leer
+//   if (MarkFindOpened(openedByTeam, find))   // true nur für die Öffnung, die den Fund neu einträgt
+//   {
+//       // result.items und result.textKey an das Team verteilen
+//   }
+//   // false: der Fund war schon offen (oder hat keinen Namen), es wird nichts verteilt
+// Die Beute nur verteilen, wenn MarkFindOpened true liefert. Dann bekommt das Team sie genau einmal, auch wenn zwei
+// Spieler den Fund gleichzeitig öffnen und beide OpenFind vor dem ersten MarkFindOpened aufrufen (z.B. weil das
+// Merken erst am Ende einer Durchsuchen-Animation kommt): beide Ergebnisse sind dann voll, aber nur ein
+// MarkFindOpened liefert true.
 #pragma once
 
+#include "../../Seil_Haken/CsvRows.h"
 #include "../../Aufgaben_4/Abnutzung/WearLogic.h"
 
 #include <set>
@@ -24,13 +34,20 @@
 
 // ---- Einstellbare Werte (Startwerte, Übergabe 6) ---------------------------
 
-constexpr int kFindContentSlots = 3;                 // Inhalt1 bis Inhalt3 in DT_Funde.csv
 constexpr int kMinFoundAmount = 1;                   // kleinere Mengen (0 oder negativ) fallen weg
 constexpr float kNormalFoundWear = kNewWear;         // Abnutzung eines normalen (nicht kaputten) Items: neu, 0
 constexpr const char* kWeaponWearRowName = "Waffe";  // Zeile in DT_Abnutzung.csv für Waffen ohne eigene Zeile
 
-static_assert(kFindContentSlots > 0, "Funde: ein Fund braucht mindestens einen Inhalt-Platz");
 static_assert(kMinFoundAmount > 0, "Funde: ein Item im Fund muss mindestens 1 Stück haben");
+
+// ---- Aufbau von DT_Funde.csv (fest, nicht einstellbar) ---------------------
+
+// Inhalt-Plätze pro Fund: Inhalt1 bis Inhalt3 in DT_Funde.csv. Nicht einstellbar, fest an die drei Felderpaare
+// item1/amount1 bis item3/amount3 von FindRow (CsvRows.h) gebunden. Mehr oder weniger Plätze gehen nur, wenn
+// FindRow, ParseFindRow und Contents() in FindLogic.cpp mitgeändert werden.
+constexpr int kFindContentSlots = 3;
+
+static_assert(kFindContentSlots == 3, "Funde: FindRow hat genau Inhalt1 bis Inhalt3 (nicht einstellbar)");
 
 // ---- Typen -----------------------------------------------------------------
 
@@ -64,14 +81,15 @@ struct FindResult {
 //  - Nicht kaputter Fund: alle Items normal (broken false, wear kNormalFoundWear = 0).
 //  - Leerer find.name: der Fund gilt als ungültig, liefert nie etwas (firstTime false, keine Items, textKey leer),
 //    damit ein Fund ohne Namen nicht beliebig oft geplündert werden kann (MarkFindOpened kann ihn nicht merken).
-// Alle Namen werden genau verglichen (Gross-/Kleinschreibung und Leerzeichen zählen). openedByTeam bleibt unverändert:
-// danach MarkFindOpened aufrufen.
+// Alle Namen werden genau verglichen (Gross-/Kleinschreibung und Leerzeichen zählen). openedByTeam bleibt
+// unverändert: danach MarkFindOpened aufrufen und die Items nur verteilen, wenn es true liefert (siehe Ablauf oben).
 FindResult OpenFind(const FindRow& find, const std::set<std::string>& openedByTeam,
                     const std::vector<WearRow>& wearRows, const std::vector<std::string>& weaponNames = {});
 
 // Merkt sich, dass das Team den Fund geöffnet hat (trägt find.name in openedByTeam ein).
 // Liefert true, wenn der Fund neu eingetragen wurde, false, wenn er schon drin war oder find.name leer ist
-// (dann bleibt openedByTeam unverändert). So kann der Server zwei gleichzeitige Öffnungen auseinanderhalten.
+// (dann bleibt openedByTeam unverändert). So kann der Server zwei gleichzeitige Öffnungen auseinanderhalten: nur die
+// Öffnung, für die MarkFindOpened true liefert, verteilt die Beute aus OpenFind (siehe Ablauf oben).
 bool MarkFindOpened(std::set<std::string>& openedByTeam, const FindRow& find);
 
 // Hat das Team den Fund schon geöffnet (find.name steht in openedByTeam)? Leerer find.name: false
