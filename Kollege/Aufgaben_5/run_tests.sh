@@ -7,6 +7,7 @@ cd "$(dirname "$0")" || exit 1
 CXX="${CXX:-g++}"
 CXXFLAGS="-std=c++17 -Wall -Wextra -pedantic"
 VALUES_DIR="../../Vorbereitung/Werte"
+TEXTS_DIR="../../Vorbereitung/Texte"
 CSV_ROWS="../Seil_Haken/CsvRows.cpp"
 PITON_LOGIC="../Seil_Haken/PitonLogic.cpp"
 WEAR_LOGIC="../Aufgaben_4/Abnutzung/WearLogic.cpp"
@@ -34,6 +35,7 @@ run_test fixed_rope_test "$VALUES_DIR" Fixseil_Respawn/FixedRopeLogic.cpp Fixsei
 run_test respawn_test "" Fixseil_Respawn/RespawnLogic.cpp Fixseil_Respawn/Tests/RespawnLogicTest.cpp
 run_test line_test "$VALUES_DIR" Leine/LineLogic.cpp Leine/Tests/LineLogicTest.cpp "$CSV_ROWS"
 run_test enemy_test "$VALUES_DIR" Gegner/EnemyLogic.cpp Gegner/Tests/EnemyLogicTest.cpp "$DIFFICULTY_LOGIC" "$CSV_ROWS"
+run_test boss_test "$VALUES_DIR $TEXTS_DIR" Endkampf/BossLogic.cpp Endkampf/Tests/BossLogicTest.cpp "$DIFFICULTY_LOGIC" "$CSV_ROWS"
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."

@@ -16,7 +16,10 @@ Teil A (Haken-Korrekturen) steckt in den bestehenden Dateien von `Kollege/Seil_H
 | `Leine/Tests/LineLogicTest.cpp` | Tests, Reichweite der Harpune aus `DT_Waffen.csv` | |
 | `Gegner/EnemyLogic.h` / `.cpp` | Gegner: Skalierung, Zustandsautomaten (Sturzflieger, Felskrabbler, Seilnager, Nest), Seil-Schaden, Beute | 9.1 bis 9.5 |
 | `Gegner/Tests/EnemyLogicTest.cpp` | Tests mit `DT_Gegner.csv`, Beutenamen gegen `DT_Items.csv` | |
+| `Endkampf/BossLogic.h` / `.cpp` | Endkampf: Stufen, Treffer, Unverwundbarkeit, Voicelines, Festnageln, Flucht, Angriffe, Grösse | 13.1 bis 13.4 |
+| `Endkampf/Tests/BossLogicTest.cpp` | Tests, Treffer pro Stufe aus `DT_Spielerzahl.csv`, Voicelines gegen `Strings_DE.csv` | |
 | `Tests/Tables.h` | Test-Hilfe: liest weitere Werte-Tabellen (baut auf `Aufgaben_4/Tests/Tables.h` auf) | |
+| `Tests/StringKeys.h` | Test-Hilfe: liest alle Keys aus `Vorbereitung/Texte/Strings_DE.csv` | |
 | `run_tests.sh` | Baut und startet alle Tests | |
 | `Rueckmeldung.md` | Rückmeldung an Gian: Commits, Tests, angepasste alte Tests, Annahmen, offene Fragen | |
 
@@ -49,6 +52,12 @@ arbeiten. Pro Gegner ein Zustand (`DiverState`, `CrawlerState`, `GnawerState`, `
 Abstände in den Inputs: negativ heisst „keiner da“ (`kNone`). Seil-Schaden: `ropeDamageThisTick` pro Seil
 zusammenzählen und `RopeSnaps` fragen. Beute: `RollLoot(zeile, zufall1, zufall2)`.
 
+**Endkampf:** Start mit `BossState{}` (Stufe 1). `hitsPerStage = BossHitsPerStage(zeileSpielerzahl)` einmal zu
+Beginn. Pro Treffer `BossOnHit`, pro Tick `BossTick`, Harpune trifft: `BossPinned`. Das Spiel reagiert auf
+Änderungen: `stage` steigt → Aufschrei und Verwandlung (`BossScale`), `CurrentVoicelineKey` wird nicht leer →
+Voiceline abspielen, `fled` → Flucht mit den Sturzfliegern. Angreifen nur bei `BossCanAttack`, Auswahl aus
+`AvailableAttacks(stage)`, Abklingzeiten mal `AttackCooldownFactor(stage)`.
+
 ## Tests starten
 
 Linux, macOS oder Windows mit MSYS2 / Git Bash, im Ordner `Kollege/Aufgaben_5`:
@@ -77,7 +86,10 @@ cl /std:c++17 /EHsc /W4 /utf-8 Leine\LineLogic.cpp Leine\Tests\LineLogicTest.cpp
 build\line_test.exe ..\..\Vorbereitung\Werte
 cl /std:c++17 /EHsc /W4 /utf-8 Gegner\EnemyLogic.cpp Gegner\Tests\EnemyLogicTest.cpp ..\Aufgaben_3\Schwierigkeit\DifficultyLogic.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\enemy_test.exe /Fobuild\
 build\enemy_test.exe ..\..\Vorbereitung\Werte
+cl /std:c++17 /EHsc /W4 /utf-8 Endkampf\BossLogic.cpp Endkampf\Tests\BossLogicTest.cpp ..\Aufgaben_3\Schwierigkeit\DifficultyLogic.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\boss_test.exe /Fobuild\
+build\boss_test.exe ..\..\Vorbereitung\Werte ..\..\Vorbereitung\Texte
 ```
 
-Die Tests bekommen den Ordner mit den CSV-Dateien als Argument (`respawn_test` braucht keinen). Ohne Argument suchen sie
-`../../Vorbereitung/Werte`, also passend, wenn man sie aus `Kollege/Aufgaben_5` startet.
+Die Tests bekommen den Ordner mit den CSV-Dateien als Argument (`respawn_test` braucht keinen, `boss_test` zusätzlich
+den Ordner mit `Strings_DE.csv`). Ohne Argument suchen sie `../../Vorbereitung/Werte` und `../../Vorbereitung/Texte`,
+also passend, wenn man sie aus `Kollege/Aufgaben_5` startet.
