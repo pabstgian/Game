@@ -323,3 +323,25 @@ std::optional<WearRow> ParseWearRow(const std::vector<std::string>& header, cons
     }
     return out;
 }
+
+std::optional<RecipeRow> ParseRecipeRow(const std::vector<std::string>& header, const std::string& line)
+{
+    namespace col = csv_columns;
+    const Row row(header, SplitCsvLine(line));
+    RecipeRow out{};
+
+    const bool ok = row.Valid() &&
+                    row.Text(col::kName, out.name) &&
+                    row.Text(col::kIngredient1, out.ingredient1) &&
+                    row.Number(col::kAmount1, out.amount1) &&
+                    row.Text(col::kIngredient2, out.ingredient2) &&
+                    row.Number(col::kAmount2, out.amount2) &&
+                    row.Text(col::kResult, out.result) &&
+                    row.Text(col::kDescription, out.description);
+
+    if (!ok)
+    {
+        return std::nullopt;
+    }
+    return out;
+}

@@ -1,0 +1,6 @@
+Name,Zutat1,Menge1,Zutat2,Menge2,Ergebnis,Beschreibung
+Steinschlagschutz,Krabbler-Panzer,2,,0,Steinschlagschutz,"Helm oder Schulterplatte, weniger Schaden durch Steinschlag"
+Federjacke,Flieger-Federn,4,Daunenjacke,1,Federjacke,Waermer bei gleichem Gewicht (Jacken-Faktor 0.45)
+Bessere Steigeisen,Flieger-Krallen,2,Steigeisen,1,Bessere Steigeisen,Greifen im Eis fester
+Seilschutz,Seilnager-Fell,3,,0,Seilschutz,Seil haelt Bissen laenger stand
+Haken,Altmetall,2,,0,Haken,Neuer Kletterhaken (Haken sind knapp)
