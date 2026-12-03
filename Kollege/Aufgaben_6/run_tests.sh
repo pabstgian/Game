@@ -37,6 +37,7 @@ run_test natural_hazard_test "$VALUES_DIR" Naturgefahren/NaturalHazardLogic.cpp 
 run_test find_test "$VALUES_DIR $TEXTS_DIR" Funde/FindLogic.cpp Funde/Tests/FindLogicTest.cpp "$WEAR_LOGIC" "$UNREAL_STRINGS" "$CSV_ROWS"
 run_test camp_test "$VALUES_DIR" Lager/CampLogic.cpp Lager/Tests/CampLogicTest.cpp "$CRAFTING_LOGIC" "$DIFFICULTY_LOGIC" "$CSV_ROWS"
 run_test glider_test "$VALUES_DIR" Gleitschirm/GliderLogic.cpp Gleitschirm/Tests/GliderLogicTest.cpp "$CSV_ROWS"
+run_test rope_order_test "" Seilreihenfolge/RopeOrderLogic.cpp Seilreihenfolge/Tests/RopeOrderLogicTest.cpp "$PITON_LOGIC"
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."
