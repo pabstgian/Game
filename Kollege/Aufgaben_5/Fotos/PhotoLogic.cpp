@@ -58,7 +58,8 @@ std::vector<PhotoEvent> SelectPhotos(const std::vector<PhotoEvent>& events, int 
         {
             break;
         }
-        if (perType[candidate.type] >= kMaxPhotosPerType)
+        const int typeLimit = candidate.type == kPhotoCampReached ? kMaxCampPhotos : kMaxPhotosPerType;
+        if (perType[candidate.type] >= typeLimit)
         {
             continue;
         }

@@ -11,7 +11,8 @@
 // ---- Einstellbare Werte (Startwerte, Übergabe 5) ---------------------------
 
 constexpr int kMaxAutoPhotos = 24;           // pro Aufstieg
-constexpr int kMaxPhotosPerType = 3;         // höchstens 3 vom gleichen Ereignis
+constexpr int kMaxPhotosPerType = 3;         // höchstens 3 vom gleichen Ereignis (ausser Lager)
+constexpr int kMaxCampPhotos = 4;            // Lager-Fotos: jedes Lager (1 bis 4) einmal (Entscheid nach Übergabe 5)
 constexpr float kMinPhotoSpacingS = 30.0f;   // Mindestabstand zwischen zwei Fotos ...
 constexpr int kAlwaysKeepScore = 90;         // ... ausser das Foto hat 90 Punkte oder mehr
 constexpr float kLastSecondStamina = 10.0f;  // Rettung in letzter Sekunde: mit unter 10 Ausdauer gehalten
@@ -58,7 +59,7 @@ PhotoEvent MakePhotoEvent(const std::string& type, float time);
 bool IsLastSecondRescue(float staminaLeft);
 
 // Auswahl für den Abspann: höchstens maxCount Fotos, die mit den meisten Punkten (bei gleichen Punkten das frühere).
-// Höchstens 3 vom gleichen Typ. Ein Foto unter 90 Punkten braucht mindestens 30 s Abstand zu allen schon gewählten
+// Höchstens 3 vom gleichen Typ, Lager-Fotos (kPhotoCampReached) bis zu 4: das Spiel meldet jedes Lager einmal. Ein Foto unter 90 Punkten braucht mindestens 30 s Abstand zu allen schon gewählten
 // Fotos, eines mit 90 oder mehr nicht. Ergebnis nach Zeit sortiert. Ereignisse mit NaN oder unendlicher Zeit fallen weg.
 // maxCount <= 0: leer.
 std::vector<PhotoEvent> SelectPhotos(const std::vector<PhotoEvent>& events, int maxCount = kMaxAutoPhotos);

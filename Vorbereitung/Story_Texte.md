@@ -146,7 +146,7 @@ Es gibt nie zwei getrennte Sprecher. **Jeder Funkspruch beginnt als Elias.**
 
 ### Zufällig (kurze Fetzen, kippen je nach Höhe)
 - **Unten:** *(nur Atmen)* / „… Basis? …“ / „… nicht hinunterschauen …“
-- **Mitte:** „… zu ka– *[bricht ab]* …“ / *(Lachen, das als Elias beginnt und mitten drin tiefer wird)*
+- **Mitte:** „… zu ka– *[bricht ab]* …“ / „… hört ihr das Singen? … nein. Nichts. Vergesst es …“ / „… bleibt zusammen, immer zusam–men …“ *(kippt mitten im Wort)* / *(Lachen, das als Elias beginnt und mitten drin tiefer wird)*
 - **Oben:** „… zu kal– *[kippt]* –t, so schön kalt …“ / „… ich seh eu– *[kippt]* –ch, ich seh euch alle …“
 
 ---

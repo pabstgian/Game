@@ -83,7 +83,7 @@ namespace
                 lowestKept = std::min(lowestKept, p.score);
             }
             // 9 Typen × 3 = 27 möglich, die 3 schlechtesten (Lager, 40) fallen weg
-            test::Check(c, lowestKept >= 50 && MaxPerType(photos) <= 3, "Die mit den meisten Punkten bleiben (Lager fällt weg)",
+            test::Check(c, lowestKept >= 50 && MaxPerType(photos) <= 4, "Die mit den meisten Punkten bleiben (Lager fällt weg)",
                         Describe(photos));
         }
         {
@@ -93,8 +93,8 @@ namespace
                 events.push_back(MakePhotoEvent(kPhotoCampReached, 1000.0f * static_cast<float>(i)));
             }
             const std::vector<PhotoEvent> photos = SelectPhotos(events);
-            test::Check(c, photos.size() == 3, "5 Lager-Fotos: höchstens 3", Describe(photos));
-            test::Check(c, photos.size() == 3 && photos[0].time == 0.0f && photos[2].time == 2000.0f,
+            test::Check(c, photos.size() == 4, "5 Lager-Fotos: höchstens 4 (jedes Lager einmal)", Describe(photos));
+            test::Check(c, photos.size() == 4 && photos[0].time == 0.0f && photos[3].time == 3000.0f,
                         "Gleiche Punkte: die früheren bleiben");
         }
         {

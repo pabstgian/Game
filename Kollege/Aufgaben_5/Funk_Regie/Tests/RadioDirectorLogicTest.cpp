@@ -180,10 +180,11 @@ namespace
         test::Check(c, StartsWith(RandomLine(1, "", keys, 0.3f), "FUNK_ZUFALL_UNTEN_") &&
                            StartsWith(RandomLine(2, "", keys, 0.9f), "FUNK_ZUFALL_UNTEN_"),
                     "Höhe 1 und 2: UNTEN");
-        test::Check(c, RandomLine(3, "", keys, 0.5f) == "FUNK_ZUFALL_MITTE_01", "Höhe 3: MITTE");
+        test::Check(c, StartsWith(RandomLine(3, "", keys, 0.5f), "FUNK_ZUFALL_MITTE_"), "Höhe 3: MITTE");
         test::Check(c, StartsWith(RandomLine(4, "", keys, 0.5f), "FUNK_ZUFALL_OBEN_"), "Höhe 4: OBEN");
-        test::Check(c, RandomLine(3, "FUNK_ZUFALL_MITTE_01", keys, 0.5f).empty(),
-                    "MITTE hat nur einen Satz: war er der letzte, kommt nichts");
+        test::Check(c, RandomLine(3, "FUNK_ZUFALL_MITTE_01", keys, 0.0f) == "FUNK_ZUFALL_MITTE_02" &&
+                           RandomLine(3, "FUNK_ZUFALL_MITTE_01", keys, 0.99f) == "FUNK_ZUFALL_MITTE_03",
+                    "MITTE hat 3 Sätze: nach MITTE_01 kommen MITTE_02 oder MITTE_03");
         test::Check(c, RandomLine(1, "", keys, 0.0f) == "FUNK_ZUFALL_UNTEN_01" && RandomLine(1, "", keys, 0.99f) == "FUNK_ZUFALL_UNTEN_02" &&
                            RandomLine(1, "", keys, 1.0f) == "FUNK_ZUFALL_UNTEN_02" && RandomLine(1, "", keys, kNaN) == "FUNK_ZUFALL_UNTEN_01",
                     "Zufall 0 → erster, 0.99 und 1.0 → letzter, NaN → erster");
