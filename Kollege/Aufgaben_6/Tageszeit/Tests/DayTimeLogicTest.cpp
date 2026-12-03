@@ -157,6 +157,36 @@ namespace
         }
         test::Check(c, test::Near(now, kStartTimeH, kOneMinuteH),
                     "60 Bilder pro Sekunde, ein ganzer Spieltag: höchstens 1 Spielminute daneben", ToString(now));
+
+        // Empfohlener Weg (Hinweis im Header): echte Sekunden seit dem Stellen der Uhr in double zählen
+        double secondsSinceSet = 0.0;
+        for (int step = 0; step < static_cast<int>(kRealSecondsPerGameDay) * kFramesPerSecond; ++step)
+        {
+            secondsSinceSet += static_cast<double>(frame);
+            now = AdvanceTime(kStartTimeH, static_cast<float>(secondsSinceSet));
+        }
+        test::Check(c, test::Near(now, kStartTimeH, 0.001f * kOneMinuteH),
+                    "Zähler in double, 60 Bilder pro Sekunde, ein ganzer Spieltag: unter 0.001 Spielminuten daneben",
+                    ToString(now));
+
+        // Sehr kleine Schritte pro Aufruf (Hinweis im Header, z.B. Zeitlupe)
+        const float lost = AdvanceTime(16.0f, 1e-4f);
+        const float stillLost = AdvanceTime(20.0f, 1.4e-4f);
+        const float rounded = AdvanceTime(20.0f, 1.5e-4f);
+        test::Check(c, lost == 16.0f && stillLost == 20.0f && rounded == std::nextafter(20.0f, kHoursPerDay),
+                    "Ab 16:00 bleibt die Uhr bei 0.0001 s und 0.00014 s stehen, 0.00015 s gibt 0.0000019 h statt 0.000001 h",
+                    ToString(lost) + " / " + ToString(stillLost) + " / " + ToString(rounded));
+        const float tinyStep = 1e-4f;
+        double tinySeconds = 0.0;
+        float tinyNow = 20.0f;
+        for (int step = 0; step < 10000; ++step)
+        {
+            tinySeconds += static_cast<double>(tinyStep);
+            tinyNow = AdvanceTime(20.0f, static_cast<float>(tinySeconds));
+        }
+        test::Check(c, test::Near(tinyNow - 20.0f, kGameHoursPerRealSecond, 1e-5f),
+                    "Zähler in double: 10000 Schritte zu 0.0001 s ab 20:00 ergeben 1 s = 24 Spielsekunden",
+                    ToString(tinyNow));
     }
 
     void TestSun(test::Counter& c)

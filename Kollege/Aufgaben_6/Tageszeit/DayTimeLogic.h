@@ -5,8 +5,10 @@
 // Reines C++17 ohne Unreal-Abhängigkeit. Alle Funktionen sind ohne Zustand: das Spiel hält die Uhrzeit selbst und gibt
 // sie jedes Mal mit.
 //
-// Uhrzeit immer in Stunden als Kommazahl, 0 bis unter 24 (13.5 = 13:30). Jede Funktion normiert ihre Eingabe zuerst
-// mit NormalizeHours (25 → 1, −1 → 23, NaN und ±unendlich → 0). Der Sturm (Wetter-Regie) verdrängt nur die Sonne,
+// Uhrzeit immer in Stunden als Kommazahl, 0 bis unter 24 (13.5 = 13:30). Jede Funktion, die eine Uhrzeit nimmt,
+// normiert sie zuerst mit NormalizeHours (25 → 1, −1 → 23, NaN und ±unendlich → 0). Dauern werden nicht normiert
+// (realSeconds bei AdvanceTime, gameHours bei GameHoursToRealSeconds: 25 h ergeben 3750 s, nicht 150 s; negative
+// Dauern zählen als 0). SkipToMorning braucht die Uhrzeit nicht. Der Sturm (Wetter-Regie) verdrängt nur die Sonne,
 // die Uhr läuft weiter. Die Sonnenhöhe ist auch die Quelle für die Schneeblindheit (Kollege/Claude_1).
 #pragma once
 
@@ -71,9 +73,15 @@ float NormalizeHours(float hours);
 // Das gilt nur für realSeconds unter 3600 (weniger als ein Spieltag); grössere Schritte können ganze Tage überspringen.
 // Grosse realSeconds sind genau (gerechnet wird in double, 3600 s ergeben genau wieder dieselbe Uhrzeit).
 // Hinweis float: das Ergebnis wird pro Aufruf auf float gerundet. Wer jedes Bild einen kleinen Schritt macht, sammelt
-// diese Rundung auf: über einen ganzen Spieltag etwa 0.1 Spielminuten bei 60 Bildern pro Sekunde, 3 bei 120 und 11 bei
-// 240 (unter 1 %). Genau bleibt es, wenn das Spiel die echten Sekunden seit dem letzten Stellen der Uhr (Start, Rasten,
-// Gipfel) zählt und jedes Bild AdvanceTime(gestellteUhrzeit, sekundenSeitdem) aufruft.
+// diese Rundung auf: über einen ganzen Spieltag etwa 2 Spielminuten bei 30 Bildern pro Sekunde, 0.1 bei 60, 3 bei 120
+// und 11 bei 240 (unter 1 %), bei 1000 aber 78 (5 %). Sehr kleine Schritte (z.B. in Zeitlupe) gehen so ab 16:00 ganz
+// verloren: bis etwa 0.00014 s (1/7000 s) pro Aufruf bleibt die Uhr stehen, knapp darüber läuft sie fast doppelt so
+// schnell (von 08:00 bis 16:00 liegt die Grenze bei etwa 1/14000 s, davor noch tiefer).
+// Genau bleibt es, wenn das Spiel die echten Sekunden seit dem letzten Stellen der Uhr (Start, Rasten, Gipfel) in double
+// zählt (z.B. GetWorld()->GetTimeSeconds() minus Zeitpunkt des Stellens, in UE5 double), erst beim Aufruf in float
+// wandelt und jedes Bild AdvanceTime(gestellteUhrzeit, static_cast<float>(sekundenSeitdem)) aufruft: über einen
+// Spieltag unter 0.001 Spielminuten daneben, auch bei kleinen Schritten. Ein float-Zähler sammelt selbst Rundung auf
+// (60 Bilder pro Sekunde: etwa 1 Spielminute pro Spieltag, 144: etwa 8).
 float AdvanceTime(float hours, float realSeconds);
 
 // Sonnenhöhe in Grad über dem Horizont: für 06:00 <= t <= 20:00 (beide Grenzen inklusiv) 40 × sin(π × (t − 6) / 14),
@@ -90,6 +98,11 @@ DayPhase PhaseAt(float hours);
 // Scheint die Sonne? Nur ohne Sturm und wenn SunElevationDeg(hours) > 0, also nicht um genau 06:00 und 20:00,
 // aber schon um 06:01. Im Sturm nie. NaN und ±unendlich: false.
 bool SunVisible(float hours, bool storm);
+
+// Für die Kälte (ColdInputs in Kollege/Aufgaben_3/Kaelte/ColdLogic.h) nur ein Vorschlag, entscheiden muss Gian:
+//   night = (PhaseAt(t) == DayPhase::Night), inSun = SunVisible(t, storm) && !shade
+// (storm und shade wie in ColdInputs: Sturm, Spieler im Schatten). Damit zählen Morgengrauen und Abend nicht als
+// Nacht, und von 05:30 bis 06:00 und von 20:00 bis 20:30 gibt es weder Nachtkälte noch Sonnenwärme.
 
 // Darf die Gruppe im Lager bis zum Morgen rasten? Die Spieler sind die Einträge von alive (true = lebt),
 // atCamp[i] = Spieler i ist im Lager. true, wenn mindestens ein Spieler lebt und jeder Lebende im Lager ist.
