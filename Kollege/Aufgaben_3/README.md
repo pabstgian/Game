@@ -17,6 +17,7 @@ Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_3.md`. Gleicher Aufbau wie `
 | `Texte/Tests/UnrealStringsTest.cpp` | Tests zur Umwandlung und zu `FormatCsvLine`, Vergleich der beiden echten Dateien | |
 | `Tests/ValueTables.h` | Test-Hilfe: liest die Werte-Tabellen | |
 | `run_tests.sh` | Baut und startet alle Tests | |
+| `Rueckmeldung.md` | Rückmeldung an Gian: Commits, Tests, Annahmen, offene Fragen | |
 
 Neue Werte-Tabellen: `Vorbereitung/Werte/DT_Schwierigkeit.csv` und `DT_Spielerzahl.csv`. Neue Textliste für Unreal: `Vorbereitung/Texte/Strings_DE_Unreal.csv`.
 Die Structs `DifficultyRow` und `PlayerCountRow` und ihre Parser stehen in `Kollege/Seil_Haken/CsvRows.h`,
