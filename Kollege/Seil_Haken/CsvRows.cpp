@@ -345,3 +345,26 @@ std::optional<RecipeRow> ParseRecipeRow(const std::vector<std::string>& header, 
     }
     return out;
 }
+
+std::optional<ItemRow> ParseItemRow(const std::vector<std::string>& header, const std::string& line)
+{
+    namespace col = csv_columns;
+    const Row row(header, SplitCsvLine(line));
+    ItemRow out{};
+
+    const bool ok = row.Valid() &&
+                    row.Text(col::kName, out.name) &&
+                    row.Text(col::kDisplayName, out.displayName) &&
+                    row.Number(col::kWeight, out.weight) &&
+                    row.Number(col::kInventorySlots, out.inventorySlots) &&
+                    row.Number(col::kPerSlot, out.perSlot) &&
+                    row.Text(col::kEffect, out.effect) &&
+                    row.Number(col::kValue, out.value) &&
+                    row.Text(col::kDescription, out.description);
+
+    if (!ok)
+    {
+        return std::nullopt;
+    }
+    return out;
+}

@@ -15,7 +15,7 @@ namespace
     constexpr const char* kDefaultValuesDir = "../../Vorbereitung/Werte";
 
     // Reihenfolge und Namen aus Übergabe 4, Abschnitt 4
-    const std::vector<std::string> kExpectedOrder{"Steinschlagschutz", "Federjacke", "Bessere Steigeisen", "Seilschutz",
+    const std::vector<std::string> kExpectedOrder{"Steinschlagschutz", "Federjacke", "BessereSteigeisen", "Seilschutz",
                                                   "Haken"};
 
     // Item-Namen aus der Übergabe
@@ -197,6 +197,58 @@ namespace
     }
 }
 
+namespace
+{
+    void TestItems(test::Counter& c, const std::string& dir, const std::vector<RecipeRow>& recipes)
+    {
+        int bad = 0;
+        const std::vector<ItemRow> items = test::LoadItems(dir, bad);
+        test::Check(c, !items.empty() && bad == 0, "DT_Items.csv gelesen", std::to_string(items.size()) + " Items");
+
+        bool allKnown = true;
+        std::string missing;
+        for (const RecipeRow& r : recipes)
+        {
+            for (const std::string& name : {r.ingredient1, r.ingredient2, r.result})
+            {
+                if (!name.empty() && !test::FindByName(items, name))
+                {
+                    allKnown = false;
+                    missing += name + " ";
+                }
+            }
+        }
+        test::Check(c, allKnown, "Jede Zutat und jedes Ergebnis der Rezepte steht in DT_Items.csv", missing);
+
+        bool noSpaces = true;
+        for (const ItemRow& item : items)
+        {
+            noSpaces = noSpaces && item.name.find(' ') == std::string::npos;
+        }
+        for (const RecipeRow& r : recipes)
+        {
+            noSpaces = noSpaces && r.name.find(' ') == std::string::npos;
+        }
+        test::Check(c, noSpaces, "Keine Leerzeichen in Row Names (Items und Rezepte)");
+
+        const ItemRow* better = test::FindByName(items, "BessereSteigeisen");
+        test::Check(c, better && better->displayName == "Bessere Steigeisen", "BessereSteigeisen: Anzeigename mit Leerzeichen");
+
+        const ItemRow* feathers = test::FindByName(items, "Flieger-Federn");
+        const ItemRow* jacket = test::FindByName(items, "Federjacke");
+        if (feathers && jacket)
+        {
+            test::Check(c, SlotsForStack(*feathers, 8) == 1 && SlotsForStack(*feathers, 9) == 2,
+                        "Flieger-Federn: 8 Stück 1 Platz, 9 Stück 2 Plätze");
+            test::Check(c, SlotsForStack(*jacket, 1) == 0, "Federjacke wird getragen: 0 Plätze");
+            test::Check(c, SlotsForStack(*feathers, 0) == 0, "0 Stück: 0 Plätze");
+        }
+        test::Check(c, ChooseCraftTarget(3, 4, 1) == CraftTarget::Backpack, "Rucksack 3/4, Ergebnis 1 Platz: Rucksack");
+        test::Check(c, ChooseCraftTarget(4, 4, 1) == CraftTarget::CampCrate, "Rucksack voll: Lager-Kiste");
+        test::Check(c, ChooseCraftTarget(4, 4, 0) == CraftTarget::Backpack, "Getragenes Ergebnis (0 Plätze): immer Rucksack");
+    }
+}
+
 int main(int argc, char** argv)
 {
     const std::string dir = argc > 1 ? argv[1] : kDefaultValuesDir;
@@ -222,5 +274,7 @@ int main(int argc, char** argv)
     TestAllStatus(counter, recipes);
     std::cout << "\n== Herstellen: Craft ==\n";
     TestCraft(counter, *jacket, *piton);
+    std::cout << "\n== Herstellen: Items, Plätze und Ziel ==\n";
+    TestItems(counter, dir, recipes);
     return test::Finish(counter, "CraftingLogic");
 }

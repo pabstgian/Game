@@ -23,6 +23,7 @@ constexpr float kOneHandCatchFactor = 0.7f;     // hängt, eine Hand frei
 constexpr float kNoHandCatchFactor = 0.0f;      // krallt sich fest
 constexpr float kThrowUpCatchFactor = 0.8f;     // Fänger höher als Werfer
 constexpr float kStormCatchFactor = 0.7f;
+constexpr float kThrowFromHangingFactor = 0.8f; // Werfer hängt an der Wand: Wurf ungenauer
 
 static_assert(kSureCatchDistanceM < kMaxThrowDistanceM, "Weitergeben: sichere Fang-Distanz muss unter der Wurfweite liegen");
 
@@ -43,5 +44,8 @@ float RopeTransferTime(float distanceM);
 // Fang-Chance 0..1 beim Zuwerfen:
 //   0.95 bis 2 m, dann linear bis 0.30 bei 10 m, über 10 m: 0
 //   mal Hände (beide 1.0, eine 0.7, keine 0), mal 0.8 nach oben, mal 0.7 im Sturm
+//   mal 0.8, wenn der Werfer hängt (Werfen aus dem Hängen ist erlaubt, aber ungenauer)
+// Fangen geht nur mit der Taste E: catchPressed = false gibt immer 0 (das Item fällt).
 // Negative Abstände zählen als 0, NaN gibt 0. Unbekannter Hands-Wert: 0.
-float CatchChance(float distanceM, bool throwingUp, Hands receiverHands, bool storm);
+float CatchChance(float distanceM, bool throwingUp, Hands receiverHands, bool storm,
+                  bool throwerHanging = false, bool catchPressed = true);

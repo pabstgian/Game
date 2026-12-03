@@ -48,14 +48,16 @@ float RopeTransferTime(float distanceM)
     return distance / kRopeTransferSpeedMps;
 }
 
-float CatchChance(float distanceM, bool throwingUp, Hands receiverHands, bool storm)
+float CatchChance(float distanceM, bool throwingUp, Hands receiverHands, bool storm,
+                  bool throwerHanging, bool catchPressed)
 {
-    if (std::isnan(distanceM))
+    if (!catchPressed || std::isnan(distanceM))
     {
         return 0.0f;
     }
     float chance = DistanceChance(distanceM) * HandsFactor(receiverHands);
     chance *= throwingUp ? kThrowUpCatchFactor : 1.0f;
     chance *= storm ? kStormCatchFactor : 1.0f;
+    chance *= throwerHanging ? kThrowFromHangingFactor : 1.0f;
     return chance;
 }

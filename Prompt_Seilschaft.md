@@ -29,7 +29,7 @@ Du bist mein Entwicklungspartner für SEILSCHAFT, ein Koop-Kletterspiel in Unrea
 
 ## Plattform, Steuerung, Anzeige
 - **Nur PC.** Online mit 2 bis 4 Freunden. Schlag vor, ob Steam (Einladen über die Freundesliste, ein Spieler hostet) oder Epic Online Services besser passt, und begründe es kurz.
-- **Tastenbelegung:** Fest sind: **E** = aufheben, **Tab** = Rucksack öffnen, **Linksklick/Rechtsklick** = linke/rechte Hand beim Klettern. Den Rest legst du sinnvoll fest. Löse den Konflikt mit dem Schiessen sauber (z.B. mit gezogener Waffe schiessen die Maustasten, sonst greifen sie) und schlag es mir vor. Alle Tasten sind im Optionsmenü änderbar.
+- **Tastenbelegung:** Fest sind: **E** = aufheben und fangen, **Tab** = Rucksack öffnen, **Linksklick/Rechtsklick** = linke/rechte Hand beim Klettern. Den Rest legst du sinnvoll fest. Löse den Konflikt mit dem Schiessen sauber (z.B. mit gezogener Waffe schiessen die Maustasten, sonst greifen sie) und schlag es mir vor. Alle Tasten sind im Optionsmenü änderbar.
 - **Schaden ohne Lebensbalken:** Pochen, Herzklopfen, leicht roter Bildrand, schwerer Atem. Je verletzter, desto stärker. Das System perfektionieren wir später.
 - **Voice-Chat:** In der Nähe hört man sich direkt, leiser mit der Distanz. Ab einer gewissen Reichweite geht es nur noch über das Walkie-Talkie (Funkgerät), mit Rauschen und Funk-Klang.
 - **UI nur minimal:** eine kleine, unaufdringliche Anzeige, was man gerade in der Hand hält. Der Rucksack (Tab) ist ein eigenes Inventar-Fenster. Sonst nichts auf dem Bildschirm.
@@ -490,7 +490,7 @@ Fertig wenn: Nach einer Testrunde gibt es eine Sammlung aus eigenen und automati
 #### 8.11 Items weitergeben
 ```
 Schritt 8.11 – Items weitergeben.
-Ziel: Über das Seil ein Item hoch- oder herunterlassen (sicher, langsam). Zuwerfen (schnell); wer nicht fängt, verliert das Item in die Tiefe.
+Ziel: Über das Seil ein Item hoch- oder herunterlassen (sicher, langsam). Zuwerfen (schnell); wer nicht fängt, verliert das Item in die Tiefe. Fangen mit E. Werfen geht auch hängend, ist dann aber ungenauer. Logik und Werte: Kollege/Aufgaben_4/Weitergeben.
 Fertig wenn: Ein Item fällt sichtbar in den Abgrund, wenn der andere nicht fängt.
 ```
 

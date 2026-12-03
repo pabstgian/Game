@@ -91,6 +91,13 @@ int main()
     TestRope(counter);
     std::cout << "\n== Weitergeben: Zuwerfen ==\n";
     TestCatch(counter);
+    std::cout << "\n== Weitergeben: aus dem Hängen werfen, Fangen mit E ==\n";
+    test::Check(counter, test::Near(CatchChance(2.0f, false, Hands::BothFree, false, true), 0.76f),
+                "Werfer hängt: 0.95 x 0.8 = 0.76");
+    test::Check(counter, CatchChance(2.0f, false, Hands::BothFree, false, false, false) == 0.0f,
+                "E nicht gedrückt: Chance 0, das Item fällt");
+    test::Check(counter, test::Near(CatchChance(2.0f, false, Hands::BothFree, false, false, true), 0.95f),
+                "E gedrückt: normale Chance 0.95");
     std::cout << "\n== Weitergeben: mit Roll ==\n";
     TestWithRoll(counter);
     return test::Finish(counter, "TransferLogic");

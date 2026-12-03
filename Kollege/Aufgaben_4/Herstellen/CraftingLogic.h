@@ -30,6 +30,9 @@ constexpr const char* kReasonAnd = " und ";              // zwischen zwei fehlen
 
 using ItemCounts = std::map<std::string, int>;   // Item-Name -> Anzahl im Inventar
 
+// Wohin kommt ein hergestelltes Item? In den Rucksack, wenn es passt, sonst in die Lager-Kiste.
+enum class CraftTarget { Backpack, CampCrate };
+
 struct Ingredient {
     std::string item;
     int have;
@@ -65,3 +68,10 @@ std::string FormatIngredient(const Ingredient& ingredient);
 // Gibt false zurück und ändert nichts, wenn es nicht geht. Items, die auf 0 fallen, werden aus
 // inventory entfernt. Platz und Gewicht im Rucksack prüft Craft nicht (siehe README).
 bool Craft(const RecipeRow& recipe, ItemCounts& inventory, bool inCamp);
+
+// Plätze für count Stück eines Items: aufgerundet count / ProPlatz Stapel, mal Inventarplaetze.
+// Items mit 0 Plätzen (am Körper oder Gurt) brauchen nie Platz. count <= 0 braucht 0.
+int SlotsForStack(const ItemRow& item, int count);
+
+// Rucksack, wenn usedSlots + resultSlots <= maxSlots, sonst Lager-Kiste. Items ohne Platz: immer Rucksack.
+CraftTarget ChooseCraftTarget(int usedSlots, int maxSlots, int resultSlots);

@@ -77,6 +77,11 @@ namespace csv_columns
     constexpr const char* kIngredient2 = "Zutat2";
     constexpr const char* kAmount2 = "Menge2";
     constexpr const char* kResult = "Ergebnis";
+
+    // DT_Items.csv
+    constexpr const char* kPerSlot = "ProPlatz";
+    constexpr const char* kEffect = "Wirkung";
+    constexpr const char* kValue = "Wert";
 }
 
 // ---- Structs ---------------------------------------------------------------
@@ -157,6 +162,18 @@ struct RecipeRow {
     std::string description;     // Beschreibung
 };
 
+// Eine Zeile aus DT_Items.csv: Gewicht und Inventarplätze pro Item (Waffen stehen in DT_Waffen.csv).
+struct ItemRow {
+    std::string name;            // Name (Row Name in Unreal, ohne Leerzeichen)
+    std::string displayName;     // Anzeigename
+    float weight;                // Gewicht in kg pro Stück
+    int inventorySlots;          // Inventarplaetze pro Stapel (0 = am Körper oder Gurt getragen)
+    int perSlot;                 // ProPlatz: so viele Stück passen in einen Stapel
+    std::string effect;          // Wirkung, leer wenn keine
+    float value;                 // Wert der Wirkung (Bedeutung je Wirkung, siehe Werte/README.md)
+    std::string description;     // Beschreibung
+};
+
 // ---- Schnittstelle ---------------------------------------------------------
 
 // Zerlegt eine CSV-Zeile in Felder. Trenner ist das Komma.
@@ -191,3 +208,7 @@ std::optional<WearRow> ParseWearRow(const std::vector<std::string>& header, cons
 // Wandelt eine Datenzeile von DT_Rezepte.csv in einen RecipeRow. Regeln wie bei ParseStaminaRow.
 // Zutat2 darf leer sein, Menge2 muss trotzdem eine Zahl sein (0).
 std::optional<RecipeRow> ParseRecipeRow(const std::vector<std::string>& header, const std::string& line);
+
+// Wandelt eine Datenzeile von DT_Items.csv in einen ItemRow. Regeln wie bei ParseStaminaRow.
+// Wirkung darf leer sein, Wert muss trotzdem eine Zahl sein (0).
+std::optional<ItemRow> ParseItemRow(const std::vector<std::string>& header, const std::string& line);

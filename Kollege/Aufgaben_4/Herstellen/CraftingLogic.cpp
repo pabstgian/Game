@@ -122,3 +122,24 @@ bool Craft(const RecipeRow& recipe, ItemCounts& inventory, bool inCamp)
     inventory[recipe.result] = CountOf(inventory, recipe.result) + kCraftResultAmount;
     return true;
 }
+
+int SlotsForStack(const ItemRow& item, int count)
+{
+    if (count <= 0 || item.inventorySlots <= 0)
+    {
+        return 0;
+    }
+    const int perSlot = item.perSlot > 0 ? item.perSlot : 1;
+    const int stacks = (count + perSlot - 1) / perSlot;
+    return stacks * item.inventorySlots;
+}
+
+CraftTarget ChooseCraftTarget(int usedSlots, int maxSlots, int resultSlots)
+{
+    if (resultSlots <= 0)
+    {
+        return CraftTarget::Backpack;
+    }
+    const int used = usedSlots > 0 ? usedSlots : 0;
+    return used + resultSlots <= maxSlots ? CraftTarget::Backpack : CraftTarget::CampCrate;
+}

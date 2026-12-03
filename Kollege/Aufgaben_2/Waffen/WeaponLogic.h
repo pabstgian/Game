@@ -56,6 +56,7 @@ bool CanReload(const WeaponSpec& w, bool secured);
 // gesichert nachladen, ist der Wert für ungesichert nur rechnerisch.
 float ReloadTime(const WeaponSpec& w, bool secured);
 
-// Ist die Waffe so abgenutzt, dass sie klemmt? (Ladehemmung, Schritt 8.12)
+// Ist die Waffe so abgenutzt, dass Ladehemmungen möglich sind? (Schritt 8.12)
+// Ob ein einzelner Schuss klemmt, entscheidet WeaponJamChance in Kollege/Aufgaben_4/Abnutzung/WearLogic.h.
 // Hier nur die Schwelle: wear von 0 (neu) bis 1 (kaputt). Ab jamThreshold (0.8) klemmt sie.
 bool IsJammed(float wear, float jamThreshold = kJamThreshold);

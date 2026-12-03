@@ -65,3 +65,8 @@ bool Roll(float chance, float random01)
 {
     return random01 < chance; // NaN auf einer Seite: false
 }
+
+float WeaponJamChance(float wear, const WearRow& row)
+{
+    return WearEffectShare(wear, row) * row.effectMax;
+}

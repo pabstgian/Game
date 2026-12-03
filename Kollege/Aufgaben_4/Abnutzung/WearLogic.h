@@ -7,7 +7,8 @@
 // ParseWearRow aus Kollege/Seil_Haken/CsvRows.h gelesen. WearRow ist dort definiert.
 // Abnutzung geht von 0 (neu) bis 1 (kaputt).
 //
-// Waffe: Ob sie klemmt, sagt IsJammed aus Kollege/Aufgaben_2/Waffen/WeaponLogic.h (ab 0.8).
+// Waffe: Ab 0.8 (IsJammed aus Kollege/Aufgaben_2/Waffen/WeaponLogic.h) sind Ladehemmungen möglich.
+// Ob ein Schuss klemmt, entscheidet Roll(WeaponJamChance(...), random01): Chance steigt bis 100 % bei 1.0.
 // Die Zeile Waffe in DT_Abnutzung.csv liefert die Abnutzung pro Schuss und den Startwert für kaputte Funde.
 // Ein Test prüft, dass WirkungAb der Waffe gleich kJamThreshold ist.
 #pragma once
@@ -40,6 +41,9 @@ float KnifeCutTimeFactor(float wear, const WearRow& row);
 
 // Seil: Reiss-Chance bei einem harten Sturz. 0 bis WirkungAb (0.6), dann linear bis WirkungMax (50 %).
 float RopeBreakChance(float wear, const WearRow& row);
+
+// Waffe: Chance pro Schuss, dass sie klemmt. 0 bis WirkungAb (0.8), dann linear bis WirkungMax (100 %).
+float WeaponJamChance(float wear, const WearRow& row);
 
 // Reparatur: nur im Lager. Setzt die Abnutzung auf 0. Ausserhalb des Lagers bleibt sie gleich
 // (auf 0..1 begrenzt).

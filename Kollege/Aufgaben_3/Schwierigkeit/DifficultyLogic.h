@@ -37,6 +37,7 @@ constexpr float kNeutralFactor = 1.0f;
 float ScaledStaminaCost(float baseCost, const DifficultyRow& d);
 
 // Erholung mal AusdauerErholung.
+// Nicht für Items verwenden: Tee, Energieriegel usw. geben auf jeder Stufe gleich viel (Entscheidung von Gian).
 float ScaledStaminaRecovery(float baseRecovery, const DifficultyRow& d);
 
 // ---- Gegner ----------------------------------------------------------------

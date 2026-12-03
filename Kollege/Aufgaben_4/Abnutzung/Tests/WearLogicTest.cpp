@@ -15,7 +15,7 @@
 namespace
 {
     constexpr const char* kDefaultValuesDir = "../../Vorbereitung/Werte";
-    constexpr std::size_t kWearRowCount = 4;
+    constexpr std::size_t kWearRowCount = 5;
 
     std::string ToString(float f)
     {
@@ -165,7 +165,7 @@ int main(int argc, char** argv)
 
     std::cout << "== Abnutzung: DT_Abnutzung.csv ==\n";
     test::Check(counter, rows.size() == kWearRowCount && bad == 0 && complete,
-                "DT_Abnutzung.csv gelesen: Steigeisen, Messer, Seil, Waffe",
+                "DT_Abnutzung.csv gelesen: Steigeisen, BessereSteigeisen, Messer, Seil, Waffe",
                 dir + ": " + std::to_string(rows.size()) + " Zeilen, " + std::to_string(bad) + " fehlerhaft");
     if (!complete)
     {
@@ -181,5 +181,21 @@ int main(int argc, char** argv)
     TestRepair(counter, r);
     std::cout << "\n== Abnutzung: Zufall ==\n";
     TestRoll(counter);
+
+    std::cout << "\n== Abnutzung: Ladehemmung als Chance ==\n";
+    test::Check(counter, WeaponJamChance(0.8f, *r.weapon) == 0.0f, "Waffe bei 0.8: Chance 0");
+    test::Check(counter, test::Near(WeaponJamChance(0.9f, *r.weapon), 0.5f), "Waffe bei 0.9: Chance 50 %");
+    test::Check(counter, test::Near(WeaponJamChance(1.0f, *r.weapon), 1.0f), "Waffe bei 1.0: Chance 100 %");
+
+    std::cout << "\n== Abnutzung: Bessere Steigeisen ==\n";
+    const WearRow* better = test::FindByName(rows, "BessereSteigeisen");
+    test::Check(counter, better != nullptr, "Zeile BessereSteigeisen vorhanden");
+    if (better)
+    {
+        test::Check(counter, test::Near(WearAfterUse(0.0f, *better, 100), 0.1f),
+                    "100 Tritte: 0.1 (halb so schnell wie normale Steigeisen)");
+        test::Check(counter, test::Near(CramponSlipChance(0.75f, *better), 0.5f * CramponSlipChance(0.75f, *r.crampon)),
+                    "Rutsch-Chance halb so gross wie bei normalen Steigeisen");
+    }
     return test::Finish(counter, "WearLogic");
 }

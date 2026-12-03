@@ -5,6 +5,7 @@ Diese CSV-Dateien sind **Startwerte zum Feintunen**, keine fertigen Zahlen. Sie 
 | Datei | Für Schritt | Inhalt |
 |---|---|---|
 | `DT_Ausdauer.csv` | 1.6 Ausdauer | Verbrauch und Erholung pro Aktion (auch Tee: einmalig -15) |
+| `DT_Items.csv` | 6.3, 8.13 | Gewicht, Inventarplätze, Stapelgrösse und Wirkung pro Item (Waffen stehen in `DT_Waffen.csv`) |
 | `DT_Waffen.csv` | 5.1, 5.2 und Phase 8 | Alle Waffen mit erfundenen Namen und Werten |
 | `DT_Schwierigkeit.csv` | 9.1, 15.2 | Faktoren pro Stufe (Einsteiger, Normal, Expedition), 1.0 = wie Normal. Lärm: `LaermBohrhakenSchuesse` (alle Stufen), `LaermHammerStimme` (nur Expedition) |
 | `DT_Spielerzahl.csv` | 9.1 | Faktoren für Gegner bei 1 bis 4 Spielern, 1 Spieler zählt wie 2 |
@@ -56,12 +57,21 @@ und sag mir, was du geändert hast. Die Zahlen sind nur Startwerte zum Feintunen
 - **Expedition (schwer):** Alle Verbrauchswerte mal 1.3, Erholung mal 0.8.
 - **Einsteiger:** Verbrauch mal 0.75.
 
+## Items: Regeln dazu
+
+- **Items geben immer gleich viel**, unabhängig von der Schwierigkeit. Tee gibt auf jeder Stufe 15 Ausdauer.
+- **Inventarplätze:** Getragenes (Jacke, Handschuhe, Steigeisen, Schutz, Haken am Gurt) braucht 0 Plätze, das Gewicht zählt trotzdem. Alles andere braucht Plätze, gestapelt nach `ProPlatz` (z.B. 8 Flieger-Federn in einem Platz).
+- **Hergestelltes** landet im Rucksack. Ist er voll, kommt es in die Lager-Kiste.
+- **Wirkung der hergestellten Sachen:** Bessere Steigeisen nutzen sich halb so schnell ab und rutschen halb so oft (eigene Zeile in `DT_Abnutzung.csv`). Seilschutz: Seilnager-Bisse halber Schaden. Steinschlagschutz: halber Schaden durch Steinschlag. Federjacke: Jacken-Faktor 0.45.
+- **Row Names ohne Leerzeichen** (z.B. `BessereSteigeisen`), der Anzeigename steht in `Anzeigename`.
+
 ## Waffen: Regeln dazu
 
 - **Namen sind erfunden** (Dohle, Steinbock, Föhn, Gratwächter, Seilfalke, Leuchtfeuer). Andere Ideen sind willkommen.
 - **Haende = 2** heisst: nur gesichert am Haken oder auf einem Vorsprung benutzbar.
 - **Scharfschützengewehr:** Atem anhalten kostet **8 Ausdauer pro Sekunde**, maximal 4 Sekunden. Wer unter 40 Ausdauer hat, zielt unruhig.
 - **Revolver:** Nachladen nur gesichert.
+- **Ladehemmung:** ab 80 % Abnutzung möglich, die Chance pro Schuss steigt bis 100 % bei völliger Abnutzung (`WeaponJamChance`).
 - **Inventar:** Jede Waffe (auch Sturmgewehr und Scharfschützengewehr) belegt genau **einen** Inventarplatz. Das Messer ist immer dabei und braucht keinen Platz.
 - **Zweihändige Waffen** (Sturmgewehr, Scharfschützengewehr) lassen sich nur gesichert oder auf einem Vorsprung benutzen **und** nachladen. Hängend an der Wand geht beides nicht, weil eine Hand am Fels bleibt.
 - **Nachladen an der Wand** (ungesichert, nur Waffen, die das dürfen, z.B. Pistole) dauert **1.5-mal so lang** wie gesichert. Umgesetzt in `Kollege/Aufgaben_2/Waffen/WeaponLogic.h` (`kHangingReloadFactor`, `ReloadTime`).

@@ -1,5 +1,6 @@
 Name,AbnutzungProGebrauch,Gebrauch,WirkungAb,WirkungMax,KaputterFundStart
 Steigeisen,0.002,pro Tritt auf Eis,0.5,0.15,0.9
+BessereSteigeisen,0.001,pro Tritt auf Eis,0.5,0.075,0.9
 Messer,0.01,pro Schnitt oder Nahkampf-Treffer,0.0,2.0,0.9
 Seil,0.05,pro harter Sturz,0.6,0.5,0.8
 Waffe,0.002,pro Schuss,0.8,1.0,0.9

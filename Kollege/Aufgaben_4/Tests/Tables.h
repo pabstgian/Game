@@ -12,6 +12,7 @@ namespace test
 {
     constexpr const char* kWearFile = "DT_Abnutzung.csv";
     constexpr const char* kRecipeFile = "DT_Rezepte.csv";
+    constexpr const char* kItemFile = "DT_Items.csv";
 
     inline std::vector<WearRow> LoadWear(const std::string& dir, int& badRows)
     {
@@ -21,5 +22,10 @@ namespace test
     inline std::vector<RecipeRow> LoadRecipes(const std::string& dir, int& badRows)
     {
         return LoadTable<RecipeRow>(dir + "/" + kRecipeFile, ParseRecipeRow, badRows);
+    }
+
+    inline std::vector<ItemRow> LoadItems(const std::string& dir, int& badRows)
+    {
+        return LoadTable<ItemRow>(dir + "/" + kItemFile, ParseItemRow, badRows);
     }
 }
