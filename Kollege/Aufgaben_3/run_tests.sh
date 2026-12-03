@@ -7,6 +7,7 @@ cd "$(dirname "$0")" || exit 1
 CXX="${CXX:-g++}"
 CXXFLAGS="-std=c++17 -Wall -Wextra -pedantic"
 VALUES_DIR="../../Vorbereitung/Werte"
+TEXTS_DIR="../../Vorbereitung/Texte"
 CSV_ROWS="../Seil_Haken/CsvRows.cpp"
 mkdir -p build
 
@@ -29,6 +30,14 @@ run_test() {
 run_test difficulty_test "$VALUES_DIR" Schwierigkeit/DifficultyLogic.cpp Schwierigkeit/Tests/DifficultyLogicTest.cpp "$CSV_ROWS"
 run_test voice_test "$VALUES_DIR" Funk/VoiceLogic.cpp Funk/Tests/VoiceLogicTest.cpp "$CSV_ROWS"
 run_test cold_test "$VALUES_DIR" Kaelte/ColdLogic.cpp Kaelte/Tests/ColdLogicTest.cpp "$CSV_ROWS"
+run_test unreal_strings_test "$TEXTS_DIR" Texte/UnrealStrings.cpp Texte/Tests/UnrealStringsTest.cpp "$CSV_ROWS"
+
+# Das Programm, das Strings_DE_Unreal.csv erzeugt, nur bauen (nicht starten, es würde die Datei schreiben)
+echo "---- make_unreal_strings (nur bauen) ----"
+if ! $CXX $CXXFLAGS Texte/MakeUnrealStrings.cpp Texte/UnrealStrings.cpp "$CSV_ROWS" -o build/make_unreal_strings; then
+    echo "Kompilieren fehlgeschlagen: make_unreal_strings"
+    failed=1
+fi
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."

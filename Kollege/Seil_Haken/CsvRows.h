@@ -125,6 +125,11 @@ struct PlayerCountRow {
 // Ein \r am Zeilenende (Windows) und ein UTF-8-BOM am Zeilenanfang werden entfernt.
 std::vector<std::string> SplitCsvLine(const std::string& line);
 
+// Gegenstück zu SplitCsvLine: setzt Felder mit Komma zu einer Zeile zusammen (ohne Zeilenende).
+// Ein Feld mit Komma, Anführungszeichen oder Zeilenumbruch kommt in Anführungszeichen, " darin wird zu "".
+// SplitCsvLine(FormatCsvLine(f)) == f für alle Felder ohne Zeilenumbruch.
+std::string FormatCsvLine(const std::vector<std::string>& fields);
+
 // Wandelt eine Datenzeile von DT_Ausdauer.csv in einen StaminaRow.
 // header = SplitCsvLine(erste Zeile der Datei).
 // Leer (std::nullopt), wenn eine Spalte fehlt, die Zahl der Felder nicht zum Header passt

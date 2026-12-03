@@ -168,6 +168,42 @@ std::vector<std::string> SplitCsvLine(const std::string& line)
     return fields;
 }
 
+std::string FormatCsvLine(const std::vector<std::string>& fields)
+{
+    // Ein einzelnes leeres Feld braucht "", sonst wäre die Zeile leer und SplitCsvLine fände kein Feld
+    if (fields.size() == 1 && fields.front().empty())
+    {
+        return std::string(2, kQuote);
+    }
+
+    const std::string needsQuotes{kSeparator, kQuote, '\n', '\r'};
+    std::string line;
+    for (std::size_t i = 0; i < fields.size(); ++i)
+    {
+        if (i > 0)
+        {
+            line += kSeparator;
+        }
+        const std::string& field = fields[i];
+        if (field.find_first_of(needsQuotes) == std::string::npos)
+        {
+            line += field;
+            continue;
+        }
+        line += kQuote;
+        for (const char ch : field)
+        {
+            if (ch == kQuote)
+            {
+                line += kQuote; // " wird zu ""
+            }
+            line += ch;
+        }
+        line += kQuote;
+    }
+    return line;
+}
+
 std::optional<StaminaRow> ParseStaminaRow(const std::vector<std::string>& header, const std::string& line)
 {
     namespace col = csv_columns;
