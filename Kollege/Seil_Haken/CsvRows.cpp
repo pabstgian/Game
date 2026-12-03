@@ -368,3 +368,30 @@ std::optional<ItemRow> ParseItemRow(const std::vector<std::string>& header, cons
     }
     return out;
 }
+
+std::optional<EnemyRow> ParseEnemyRow(const std::vector<std::string>& header, const std::string& line)
+{
+    namespace col = csv_columns;
+    const Row row(header, SplitCsvLine(line));
+    EnemyRow out{};
+
+    const bool ok = row.Valid() &&
+                    row.Text(col::kName, out.name) &&
+                    row.Number(col::kHealth, out.health) &&
+                    row.Number(col::kDamage, out.damage) &&
+                    row.Number(col::kSpeed, out.speed) &&
+                    row.Number(col::kPerception, out.perception) &&
+                    row.Number(col::kAttackDistance, out.attackDistance) &&
+                    row.Text(col::kLoot1, out.loot1) &&
+                    row.Number(col::kLootMin1, out.lootMin1) &&
+                    row.Number(col::kLootMax1, out.lootMax1) &&
+                    row.Text(col::kLoot2, out.loot2) &&
+                    row.Number(col::kLootMin2, out.lootMin2) &&
+                    row.Number(col::kLootMax2, out.lootMax2);
+
+    if (!ok)
+    {
+        return std::nullopt;
+    }
+    return out;
+}

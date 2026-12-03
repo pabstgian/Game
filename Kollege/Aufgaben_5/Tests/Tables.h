@@ -11,9 +11,15 @@
 namespace test
 {
     constexpr const char* kWeaponFile = "DT_Waffen.csv";
+    constexpr const char* kEnemyFile = "DT_Gegner.csv";
 
     inline std::vector<WeaponRow> LoadWeapons(const std::string& dir, int& badRows)
     {
         return LoadTable<WeaponRow>(dir + "/" + kWeaponFile, ParseWeaponRow, badRows);
+    }
+
+    inline std::vector<EnemyRow> LoadEnemies(const std::string& dir, int& badRows)
+    {
+        return LoadTable<EnemyRow>(dir + "/" + kEnemyFile, ParseEnemyRow, badRows);
     }
 }

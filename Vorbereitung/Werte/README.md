@@ -11,6 +11,7 @@ Diese CSV-Dateien sind **Startwerte zum Feintunen**, keine fertigen Zahlen. Sie 
 | `DT_Spielerzahl.csv` | 9.1 | Faktoren für Gegner bei 1 bis 4 Spielern, 1 Spieler zählt wie 2 |
 | `DT_Abnutzung.csv` | 8.12 | Abnutzung pro Gebrauch, ab wann sie wirkt, Wirkung bei 1.0, Startwert kaputter Funde (Steigeisen, Messer, Seil, Waffe) |
 | `DT_Rezepte.csv` | 8.13 | Rezepte fürs Herstellen im Lager: höchstens zwei Zutaten, Ergebnis 1 Stück, Reihenfolge = Reihenfolge im Menü |
+| `DT_Gegner.csv` | 9.1 bis 9.5 | Leben, Schaden, Tempo, Wahrnehmung, Angriffsabstand und Beute pro Gegner (Sturzflieger, Felskrabbler, Seilnager, Nest) |
 
 ## Für die lokale Claude-Session
 
@@ -76,5 +77,18 @@ und sag mir, was du geändert hast. Die Zahlen sind nur Startwerte zum Feintunen
 - **Zweihändige Waffen** (Sturmgewehr, Scharfschützengewehr) lassen sich nur gesichert oder auf einem Vorsprung benutzen **und** nachladen. Hängend an der Wand geht beides nicht, weil eine Hand am Fels bleibt.
 - **Nachladen an der Wand** (ungesichert, nur Waffen, die das dürfen, z.B. Pistole) dauert **1.5-mal so lang** wie gesichert. Umgesetzt in `Kollege/Aufgaben_2/Waffen/WeaponLogic.h` (`kHangingReloadFactor`, `ReloadTime`).
 - **Abnutzung** kommt in Phase 8 dazu (Spalte später ergänzen).
-- **Zum Vergleich der Schadenswerte, als Annahme für später:** Sturzflieger etwa 60 Leben, Felskrabbler 90, Seilnager 25.
+- **Zum Vergleich der Schadenswerte:** Sturzflieger 60 Leben, Felskrabbler 90, Seilnager 25 (jetzt in `DT_Gegner.csv`).
 - **Einheiten:** Gewicht in kg, Reichweite in m, Nachladezeit in Sekunden, Rückstoss von 0 (keiner) bis 1 (sehr stark).
+
+## Gegner: Regeln dazu
+
+- **Einheiten:** `Tempo` in m/s (Sturzflieger: Sturzflug), `Wahrnehmung` und `Angriffsabstand` in m.
+- **Leben und Schaden** gelten für Normal mit 1 bis 2 Spielern. Skaliert wird mit `GegnerLeben` und `GegnerSchaden`
+  aus `DT_Schwierigkeit.csv` und `DT_Spielerzahl.csv` (Sturzflieger auf Expedition mit 4 Spielern: 60 × 1.25 × 1.3 = 97.5 Leben).
+- **Seilnager:** `Schaden` ist der Seil-Schaden pro Sekunde Nagen. Ein Seil (auch Fixseil und Leine) reisst bei
+  **10 Seil-Schaden**. Seilschutz halbiert ihn (`Wert` 0.5 in `DT_Items.csv`).
+- **Nest:** `Schaden` 0, `Tempo` 0 (bewegt sich nicht). Spawnt alle 20 s einen Gegner, höchstens 3 gleichzeitig.
+  Zerstört gibt es seine Beute frei.
+- **Beute:** `Beute1` und `Beute2` sind Item-Namen aus `DT_Items.csv` (leer = keine). Menge zufällig von `Min` bis
+  `Max`: Min + abgerundet(Zufall × (Max − Min + 1)), höchstens Max. Bei Menge 0 fällt nichts.
+- Logik und Tests: `Kollege/Aufgaben_5/Gegner/`.

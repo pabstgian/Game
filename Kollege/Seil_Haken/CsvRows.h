@@ -82,6 +82,18 @@ namespace csv_columns
     constexpr const char* kPerSlot = "ProPlatz";
     constexpr const char* kEffect = "Wirkung";
     constexpr const char* kValue = "Wert";
+
+    // DT_Gegner.csv (Name und Schaden wie oben)
+    constexpr const char* kHealth = "Leben";
+    constexpr const char* kSpeed = "Tempo";
+    constexpr const char* kPerception = "Wahrnehmung";
+    constexpr const char* kAttackDistance = "Angriffsabstand";
+    constexpr const char* kLoot1 = "Beute1";
+    constexpr const char* kLootMin1 = "Min1";
+    constexpr const char* kLootMax1 = "Max1";
+    constexpr const char* kLoot2 = "Beute2";
+    constexpr const char* kLootMin2 = "Min2";
+    constexpr const char* kLootMax2 = "Max2";
 }
 
 // ---- Structs ---------------------------------------------------------------
@@ -174,6 +186,22 @@ struct ItemRow {
     std::string description;     // Beschreibung
 };
 
+// Eine Zeile aus DT_Gegner.csv
+struct EnemyRow {
+    std::string name;            // Name (Row Name in Unreal), z.B. "Sturzflieger"
+    float health;                // Leben (vor der Skalierung mit Schwierigkeit und Spielerzahl)
+    float damage;                // Schaden pro Angriff; Seilnager: Seil-Schaden pro Sekunde Nagen
+    float speed;                 // Tempo in m/s (Sturzflieger: Sturzflug)
+    float perception;            // Wahrnehmung in m
+    float attackDistance;        // Angriffsabstand in m
+    std::string loot1;           // Beute1 (Item-Name aus DT_Items.csv), leer wenn keine
+    int lootMin1;                // Min1
+    int lootMax1;                // Max1
+    std::string loot2;           // Beute2, leer wenn keine
+    int lootMin2;                // Min2
+    int lootMax2;                // Max2
+};
+
 // ---- Schnittstelle ---------------------------------------------------------
 
 // Zerlegt eine CSV-Zeile in Felder. Trenner ist das Komma.
@@ -212,3 +240,7 @@ std::optional<RecipeRow> ParseRecipeRow(const std::vector<std::string>& header, 
 // Wandelt eine Datenzeile von DT_Items.csv in einen ItemRow. Regeln wie bei ParseStaminaRow.
 // Wirkung darf leer sein, Wert muss trotzdem eine Zahl sein (0).
 std::optional<ItemRow> ParseItemRow(const std::vector<std::string>& header, const std::string& line);
+
+// Wandelt eine Datenzeile von DT_Gegner.csv in einen EnemyRow. Regeln wie bei ParseStaminaRow.
+// Beute1 und Beute2 dürfen leer sein, Min und Max müssen trotzdem Zahlen sein (0).
+std::optional<EnemyRow> ParseEnemyRow(const std::vector<std::string>& header, const std::string& line);

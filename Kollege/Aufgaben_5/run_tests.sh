@@ -10,6 +10,7 @@ VALUES_DIR="../../Vorbereitung/Werte"
 CSV_ROWS="../Seil_Haken/CsvRows.cpp"
 PITON_LOGIC="../Seil_Haken/PitonLogic.cpp"
 WEAR_LOGIC="../Aufgaben_4/Abnutzung/WearLogic.cpp"
+DIFFICULTY_LOGIC="../Aufgaben_3/Schwierigkeit/DifficultyLogic.cpp"
 mkdir -p build
 
 failed=0
@@ -32,6 +33,7 @@ run_test fall_test "$VALUES_DIR" Sturz/FallLogic.cpp Sturz/Tests/FallLogicTest.c
 run_test fixed_rope_test "$VALUES_DIR" Fixseil_Respawn/FixedRopeLogic.cpp Fixseil_Respawn/Tests/FixedRopeLogicTest.cpp "$CSV_ROWS"
 run_test respawn_test "" Fixseil_Respawn/RespawnLogic.cpp Fixseil_Respawn/Tests/RespawnLogicTest.cpp
 run_test line_test "$VALUES_DIR" Leine/LineLogic.cpp Leine/Tests/LineLogicTest.cpp "$CSV_ROWS"
+run_test enemy_test "$VALUES_DIR" Gegner/EnemyLogic.cpp Gegner/Tests/EnemyLogicTest.cpp "$DIFFICULTY_LOGIC" "$CSV_ROWS"
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."

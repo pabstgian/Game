@@ -14,6 +14,8 @@ Teil A (Haken-Korrekturen) steckt in den bestehenden Dateien von `Kollege/Seil_H
 | `Fixseil_Respawn/Tests/` | Tests, Fixseil mit `DT_Items.csv` und `DT_Ausdauer.csv` | |
 | `Leine/LineLogic.h` / `.cpp` | Harpunen-Leine (spannen, halten, Rutsche, Quergang, Bolzen) und Enterhaken | 8.6, 8.7 |
 | `Leine/Tests/LineLogicTest.cpp` | Tests, Reichweite der Harpune aus `DT_Waffen.csv` | |
+| `Gegner/EnemyLogic.h` / `.cpp` | Gegner: Skalierung, Zustandsautomaten (Sturzflieger, Felskrabbler, Seilnager, Nest), Seil-Schaden, Beute | 9.1 bis 9.5 |
+| `Gegner/Tests/EnemyLogicTest.cpp` | Tests mit `DT_Gegner.csv`, Beutenamen gegen `DT_Items.csv` | |
 | `Tests/Tables.h` | Test-Hilfe: liest weitere Werte-Tabellen (baut auf `Aufgaben_4/Tests/Tables.h` auf) | |
 | `run_tests.sh` | Baut und startet alle Tests | |
 | `Rueckmeldung.md` | Rückmeldung an Gian: Commits, Tests, angepasste alte Tests, Annahmen, offene Fragen | |
@@ -38,6 +40,14 @@ jedem neuen Lager `WaitingPlayerCanJoin(wartetIn, TeamLastCamp(...))` und setzt 
 **Leine:** Gefälle positiv = abwärts, vom Startpunkt aus gesehen. Dieselbe Leine ist also in die eine Richtung eine
 Rutsche und in die andere nicht nutzbar. `LineTravelTime` gibt bei nicht nutzbar `kLineNotUsable` (−1).
 Ob man auf der Leine schiessen kann, sagt `CanShootOnLine`.
+
+**Gegner:** Neue Tabelle `Vorbereitung/Werte/DT_Gegner.csv`, Struct und Parser (`EnemyRow`, `ParseEnemyRow`) in
+`Kollege/Seil_Haken/CsvRows.h`. Zuerst `ScaledEnemyRow(row, schwierigkeit, spielerzahl)`, dann mit dieser Zeile
+arbeiten. Pro Gegner ein Zustand (`DiverState`, `CrawlerState`, `GnawerState`, `NestState`) und pro Tick
+`zustand = Next(zustand, inputs, dt, zeile)`. Das Spiel reagiert auf Zustandswechsel: z.B. Schrei beim Wechsel nach
+`Warning`, Spieler packen bei `Grabbing`, Griff abbrechen bei `Attacking`, Gegner spawnen bei `spawnNow`.
+Abstände in den Inputs: negativ heisst „keiner da“ (`kNone`). Seil-Schaden: `ropeDamageThisTick` pro Seil
+zusammenzählen und `RopeSnaps` fragen. Beute: `RollLoot(zeile, zufall1, zufall2)`.
 
 ## Tests starten
 
@@ -65,6 +75,8 @@ cl /std:c++17 /EHsc /W4 /utf-8 Fixseil_Respawn\RespawnLogic.cpp Fixseil_Respawn\
 build\respawn_test.exe
 cl /std:c++17 /EHsc /W4 /utf-8 Leine\LineLogic.cpp Leine\Tests\LineLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\line_test.exe /Fobuild\
 build\line_test.exe ..\..\Vorbereitung\Werte
+cl /std:c++17 /EHsc /W4 /utf-8 Gegner\EnemyLogic.cpp Gegner\Tests\EnemyLogicTest.cpp ..\Aufgaben_3\Schwierigkeit\DifficultyLogic.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\enemy_test.exe /Fobuild\
+build\enemy_test.exe ..\..\Vorbereitung\Werte
 ```
 
 Die Tests bekommen den Ordner mit den CSV-Dateien als Argument (`respawn_test` braucht keinen). Ohne Argument suchen sie
