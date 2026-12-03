@@ -18,6 +18,8 @@ Teil A (Haken-Korrekturen) steckt in den bestehenden Dateien von `Kollege/Seil_H
 | `Gegner/Tests/EnemyLogicTest.cpp` | Tests mit `DT_Gegner.csv`, Beutenamen gegen `DT_Items.csv` | |
 | `Endkampf/BossLogic.h` / `.cpp` | Endkampf: Stufen, Treffer, Unverwundbarkeit, Voicelines, Festnageln, Flucht, Angriffe, Grösse | 13.1 bis 13.4 |
 | `Endkampf/Tests/BossLogicTest.cpp` | Tests, Treffer pro Stufe aus `DT_Spielerzahl.csv`, Voicelines gegen `Strings_DE.csv` | |
+| `Funk_Regie/RadioDirectorLogic.h` / `.cpp` | Funk-Regie: Funk-Höhe, Sätze an Auslösern, in Lagern und zufällig | 12.2 |
+| `Funk_Regie/Tests/RadioDirectorLogicTest.cpp` | Tests mit den Keys aus `Strings_DE.csv` | |
 | `Tests/Tables.h` | Test-Hilfe: liest weitere Werte-Tabellen (baut auf `Aufgaben_4/Tests/Tables.h` auf) | |
 | `Tests/StringKeys.h` | Test-Hilfe: liest alle Keys aus `Vorbereitung/Texte/Strings_DE.csv` | |
 | `run_tests.sh` | Baut und startet alle Tests | |
@@ -58,6 +60,13 @@ Beginn. Pro Treffer `BossOnHit`, pro Tick `BossTick`, Harpune trifft: `BossPinne
 Voiceline abspielen, `fled` → Flucht mit den Sturzfliegern. Angreifen nur bei `BossCanAttack`, Auswahl aus
 `AvailableAttacks(stage)`, Abklingzeiten mal `AttackCooldownFactor(stage)`.
 
+**Funk-Regie:** Das Spiel merkt sich die gespielten Keys (`played`) und die Zeit seit dem letzten Funk (egal
+welcher Art). `allKeys` sind alle Keys aus der String Table (`Strings_DE.csv`). Auslöser betreten:
+`NextTriggeredLine(FunkStage(höhe), played, allKeys)`. Lager erreicht: `CampLine(lager, played, allKeys)`.
+Zufall: regelmässig `RandomFunkDue(seitLetztemFunk, zufall, abstandDerAufrufe)`, wenn fällig
+`RandomLine(FunkStage(höhe), letzterKey, allKeys, zufall)`. Ein leerer Key heisst: nichts funken. Varianten und
+Drohungen löst Gian selbst mit ihrem Key aus.
+
 ## Tests starten
 
 Linux, macOS oder Windows mit MSYS2 / Git Bash, im Ordner `Kollege/Aufgaben_5`:
@@ -88,8 +97,10 @@ cl /std:c++17 /EHsc /W4 /utf-8 Gegner\EnemyLogic.cpp Gegner\Tests\EnemyLogicTest
 build\enemy_test.exe ..\..\Vorbereitung\Werte
 cl /std:c++17 /EHsc /W4 /utf-8 Endkampf\BossLogic.cpp Endkampf\Tests\BossLogicTest.cpp ..\Aufgaben_3\Schwierigkeit\DifficultyLogic.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\boss_test.exe /Fobuild\
 build\boss_test.exe ..\..\Vorbereitung\Werte ..\..\Vorbereitung\Texte
+cl /std:c++17 /EHsc /W4 /utf-8 Funk_Regie\RadioDirectorLogic.cpp Funk_Regie\Tests\RadioDirectorLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\radio_director_test.exe /Fobuild\
+build\radio_director_test.exe ..\..\Vorbereitung\Texte
 ```
 
 Die Tests bekommen den Ordner mit den CSV-Dateien als Argument (`respawn_test` braucht keinen, `boss_test` zusätzlich
-den Ordner mit `Strings_DE.csv`). Ohne Argument suchen sie `../../Vorbereitung/Werte` und `../../Vorbereitung/Texte`,
+den Ordner mit `Strings_DE.csv`, `radio_director_test` nur diesen). Ohne Argument suchen sie `../../Vorbereitung/Werte` und `../../Vorbereitung/Texte`,
 also passend, wenn man sie aus `Kollege/Aufgaben_5` startet.

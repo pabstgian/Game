@@ -36,6 +36,7 @@ run_test respawn_test "" Fixseil_Respawn/RespawnLogic.cpp Fixseil_Respawn/Tests/
 run_test line_test "$VALUES_DIR" Leine/LineLogic.cpp Leine/Tests/LineLogicTest.cpp "$CSV_ROWS"
 run_test enemy_test "$VALUES_DIR" Gegner/EnemyLogic.cpp Gegner/Tests/EnemyLogicTest.cpp "$DIFFICULTY_LOGIC" "$CSV_ROWS"
 run_test boss_test "$VALUES_DIR $TEXTS_DIR" Endkampf/BossLogic.cpp Endkampf/Tests/BossLogicTest.cpp "$DIFFICULTY_LOGIC" "$CSV_ROWS"
+run_test radio_director_test "$TEXTS_DIR" Funk_Regie/RadioDirectorLogic.cpp Funk_Regie/Tests/RadioDirectorLogicTest.cpp "$CSV_ROWS"
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."
