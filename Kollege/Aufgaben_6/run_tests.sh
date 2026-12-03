@@ -38,6 +38,7 @@ run_test find_test "$VALUES_DIR $TEXTS_DIR" Funde/FindLogic.cpp Funde/Tests/Find
 run_test camp_test "$VALUES_DIR" Lager/CampLogic.cpp Lager/Tests/CampLogicTest.cpp "$CRAFTING_LOGIC" "$DIFFICULTY_LOGIC" "$CSV_ROWS"
 run_test glider_test "$VALUES_DIR" Gleitschirm/GliderLogic.cpp Gleitschirm/Tests/GliderLogicTest.cpp "$CSV_ROWS"
 run_test rope_order_test "" Seilreihenfolge/RopeOrderLogic.cpp Seilreihenfolge/Tests/RopeOrderLogicTest.cpp "$PITON_LOGIC"
+run_test credits_test "$TEXTS_DIR" Abspann/CreditsLogic.cpp Abspann/Tests/CreditsLogicTest.cpp "$UNREAL_STRINGS" "$CSV_ROWS"
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."
