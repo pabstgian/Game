@@ -6,7 +6,9 @@ Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_Phase3_4.md`.
 | Datei | Inhalt | Schritt |
 |---|---|---|
 | `RopeLogic.h` / `.cpp` | Abstandsregel (Korrektur) und Festkrallen | 3.2, 3.3 |
+| `PitonLogic.h` / `.cpp` | Haken: Vorrat, Haltbarkeit, Warnung, Ausschlagen | 4.1, 4.4 |
 | `Tests/RopeLogicTest.cpp` | Tests zum Seil | |
+| `Tests/PitonLogicTest.cpp` | Tests zu den Haken | |
 | `Tests/TestUtil.h` | Kleine Test-Hilfe (zählt bestanden/fehlgeschlagen) | |
 | `run_tests.sh` | Baut und startet alle Tests | |
 
@@ -39,6 +41,8 @@ Windows mit Visual Studio (in der „Developer Command Prompt“, im Ordner `Kol
 mkdir build
 cl /std:c++17 /EHsc /W4 /utf-8 RopeLogic.cpp Tests\RopeLogicTest.cpp /Febuild\rope_test.exe /Fobuild\
 build\rope_test.exe
+cl /std:c++17 /EHsc /W4 /utf-8 PitonLogic.cpp Tests\PitonLogicTest.cpp /Febuild\piton_test.exe /Fobuild\
+build\piton_test.exe
 ```
 
 Jeder Test gibt `[OK]` oder `[FEHLER]` pro Fall aus und endet mit Exit-Code 0, wenn alles bestanden ist.
@@ -51,3 +55,7 @@ Die Build-Ausgaben landen in `build/` (wird von Git ignoriert).
 - **`ComputeRopeCorrection` korrigiert nur B.** Wer gezogen wird, entscheidet der Aufrufer. Für „beide ziehen
   sich gegenseitig“ kann man B die halbe Korrektur geben und A die halbe Korrektur aus
   `ComputeRopeCorrection(posB, posA, ...)`.
+- **Haken-Zufall:** `NewPiton` bekommt eine Zufallszahl von 0 bis 1 übergeben, z.B. aus `FMath::FRand()`
+  oder einem `FRandomStream` auf dem Server.
+- **Ausschlagen allein:** Im Solo-Test gibt es kein Seil. Dann sollte man `CanRemovePiton(true)` übergeben,
+  denn man ist selbst der Letzte.

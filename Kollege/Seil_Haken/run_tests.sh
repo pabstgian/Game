@@ -23,6 +23,7 @@ run_test() {
 }
 
 run_test rope_test RopeLogic.cpp Tests/RopeLogicTest.cpp
+run_test piton_test PitonLogic.cpp Tests/PitonLogicTest.cpp
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."
