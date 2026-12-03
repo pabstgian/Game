@@ -58,6 +58,7 @@ und sag mir, was du geändert hast. Die Zahlen sind nur Startwerte zum Feintunen
 - **Haende = 2** heisst: nur gesichert am Haken oder auf einem Vorsprung benutzbar.
 - **Scharfschützengewehr:** Atem anhalten kostet **8 Ausdauer pro Sekunde**, maximal 4 Sekunden. Wer unter 40 Ausdauer hat, zielt unruhig.
 - **Revolver:** Nachladen nur gesichert.
+- **Nachladen an der Wand** (ungesichert, nur Waffen, die das dürfen, z.B. Pistole) dauert **1.5-mal so lang** wie gesichert. Umgesetzt in `Kollege/Aufgaben_2/Waffen/WeaponLogic.h` (`kHangingReloadFactor`, `ReloadTime`).
 - **Abnutzung** kommt in Phase 8 dazu (Spalte später ergänzen).
 - **Zum Vergleich der Schadenswerte, als Annahme für später:** Sturzflieger etwa 60 Leben, Felskrabbler 90, Seilnager 25.
 - **Einheiten:** Gewicht in kg, Reichweite in m, Nachladezeit in Sekunden, Rückstoss von 0 (keiner) bis 1 (sehr stark).

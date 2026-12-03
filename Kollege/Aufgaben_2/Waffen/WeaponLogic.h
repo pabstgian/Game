@@ -24,6 +24,9 @@ constexpr float kBreathHoldMaxSec = 4.0f;
 // Ab so vielen Händen gilt eine Waffe als zweihändig (Werte/README.md: "Haende = 2").
 constexpr int kTwoHanded = 2;
 
+// Nachladen an der Wand (ungesichert) dauert 1.5-mal so lang wie gesichert (Entscheidung von Gian).
+constexpr float kHangingReloadFactor = 1.5f;
+
 // Abnutzung von 0 (neu) bis 1 (kaputt). Ab diesem Wert klemmt die Waffe (Schritt 8.12).
 constexpr float kJamThreshold = 0.8f;
 
@@ -46,6 +49,12 @@ bool CanFire(const WeaponSpec& w, float stamina, bool secured, int ammo);
 // Darf man nachladen?
 // Regel: Wenn reloadOnlyWhenSecured (NachladenNurGesichert), dann nur gesichert. Sonst immer.
 bool CanReload(const WeaponSpec& w, bool secured);
+
+// Wie lange dauert das Nachladen in Sekunden?
+// Gesichert: die Nachladezeit aus der CSV. Ungesichert (hängend an der Wand): 1.5-mal so lang.
+// Gilt nur für Waffen, die ungesichert nachladen dürfen (siehe CanReload). Bei Waffen, die nur
+// gesichert nachladen, ist der Wert für ungesichert nur rechnerisch.
+float ReloadTime(const WeaponSpec& w, bool secured);
 
 // Ist die Waffe so abgenutzt, dass sie klemmt? (Ladehemmung, Schritt 8.12)
 // Hier nur die Schwelle: wear von 0 (neu) bis 1 (kaputt). Ab jamThreshold (0.8) klemmt sie.

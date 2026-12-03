@@ -75,6 +75,14 @@ namespace
         test::Check(c, CanReload(*revolver, true), "Revolver, gesichert: CanReload = true");
         test::Check(c, CanReload(*pistol, false), "Pistole, ungesichert: CanReload = true");
 
+        // Nachladen an der Wand dauert 1.5-mal so lang (Entscheidung von Gian)
+        test::Check(c, test::Near(ReloadTime(*pistol, true), pistol->reloadTime),
+                    "Pistole, gesichert: Nachladezeit wie in der CSV", ToString(ReloadTime(*pistol, true)));
+        test::Check(c, test::Near(ReloadTime(*pistol, false), pistol->reloadTime * 1.5f),
+                    "Pistole, ungesichert: 1.5-mal so lang", ToString(ReloadTime(*pistol, false)));
+        test::Check(c, ReloadTime(*pistol, false) > ReloadTime(*pistol, true),
+                    "Pistole: hängend nachladen dauert länger als gesichert");
+
         // Zusätzlich
         test::Check(c, CanFire(*pistol, pistol->staminaPerShot, false, pistol->magazine),
                     "Pistole, Ausdauer genau gleich Schusskosten: CanFire = true");

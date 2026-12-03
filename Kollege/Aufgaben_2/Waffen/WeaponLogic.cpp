@@ -28,6 +28,11 @@ bool CanReload(const WeaponSpec& w, bool secured)
     return !w.reloadOnlyWhenSecured || secured;
 }
 
+float ReloadTime(const WeaponSpec& w, bool secured)
+{
+    return secured ? w.reloadTime : w.reloadTime * kHangingReloadFactor;
+}
+
 bool IsJammed(float wear, float jamThreshold)
 {
     return wear >= jamThreshold;
