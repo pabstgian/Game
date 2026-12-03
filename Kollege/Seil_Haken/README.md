@@ -13,6 +13,7 @@ Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_Phase3_4.md`.
 | `Tests/CsvRowsTest.cpp` | Tests zum Einlesen, liest die echten CSV-Dateien | |
 | `Tests/TestUtil.h` | Kleine Test-Hilfe (zählt bestanden/fehlgeschlagen) | |
 | `run_tests.sh` | Baut und startet alle Tests | |
+| `Rueckmeldung.md` | Annahmen und offene Fragen an Gian | |
 
 Alle einstellbaren Werte stehen als `constexpr` oben in den Headern.
 
