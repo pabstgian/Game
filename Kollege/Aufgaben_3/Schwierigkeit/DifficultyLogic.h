@@ -59,12 +59,22 @@ int ScaledCratePitons(int basePitons, const DifficultyRow& d);
 // Vorräte mal VorraeteInKiste, abgerundet. Mindestens 1, wenn baseSupplies >= 1. Bei <= 0 kommt 0 heraus.
 int ScaledCrateSupplies(int baseSupplies, const DifficultyRow& d);
 
+// ---- Wetter ----------------------------------------------------------------
+
+// Sturmdauer mal SturmDauer (Übergabe 4, A2). Die Häufigkeit (SturmHaeufigkeit) steht ebenfalls in
+// DifficultyRow, wie oft ein Sturm kommt, entscheidet Gian in Unreal.
+float ScaledStormDuration(float baseSeconds, const DifficultyRow& d);
+
 // ---- Lärm ------------------------------------------------------------------
 
-// Lärm (nur wenn LaermLocktGegner = true)
+// Was den Lärm macht. Bohrhaken und Schüsse locken auf allen Stufen (Spalte LaermBohrhakenSchuesse),
+// Hammerschläge und Voice-Chat nur, wo LaermHammerStimme = true (Expedition). Übergabe 4, A1.
+enum class NoiseSource { DrillPiton, Shot, Hammer, Voice };
+
 // loudness01: 0 = leise, 1 = sehr laut (Schuss, Bohrhaken, Schreien ins Mikrofon). Wird auf 0..1 begrenzt.
-// Ein Gegner hört den Lärm, wenn er näher ist als loudness01 * kMaxHearingRangeM (genau auf der Grenze: nein).
-bool NoiseAttractsEnemy(float loudness01, float distanceM, const DifficultyRow& d);
+// Ein Gegner hört den Lärm, wenn die Quelle auf dieser Stufe lockt und er näher ist als
+// loudness01 * kMaxHearingRangeM (genau auf der Grenze: nein). Unbekannte Quelle: false.
+bool NoiseAttractsEnemy(float loudness01, float distanceM, NoiseSource source, const DifficultyRow& d);
 
 // ---- Spielerzahl -----------------------------------------------------------
 

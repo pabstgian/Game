@@ -13,3 +13,4 @@ Hochziehen_Kamerad,Haengenden Kameraden am Seil hochziehen,8.0,0,Hoch
 Erholung_Vorsprung,Auf einem Vorsprung stehen oder sitzen,-10.0,0,Negativ = Erholung
 Erholung_Karabiner,Am Karabiner eingehaengt (gesichert am Haken),-5.0,0,Halb so schnell wie auf festem Boden
 Erholung_Boden,Auf flachem Boden / im Lager,-10.0,0,Normale Erholung auf festem Untergrund
+Tee,Tee trinken,0,-15,Gibt einmalig 15 Ausdauer zurueck

@@ -1,6 +1,6 @@
 // ColdLogicTest.cpp
-// Tests für ColdLogic (Übergabe 3, Abschnitt 5, plus einige Randfälle).
-// Der Schwierigkeits-Faktor fürs Auskühlen kommt aus DT_Schwierigkeit.csv.
+// Tests für ColdLogic: Übergabe 3, Abschnitt 5, mit den Korrekturen und Kontrollwerten aus Übergabe 4
+// (A3 bis A7), plus einige Randfälle. Der Schwierigkeits-Faktor fürs Auskühlen kommt aus DT_Schwierigkeit.csv.
 // Aufruf: cold_test [Ordner mit den CSV-Dateien]   (Standard: ../../Vorbereitung/Werte)
 #include "../ColdLogic.h"
 #include "../../../Seil_Haken/Tests/TestUtil.h"
@@ -18,7 +18,9 @@ namespace
     // Testwerte (keine Spielwerte)
     constexpr float kBelowClouds = 2000.0f;
     constexpr float kMidAltitude = 3000.0f;
+    constexpr float kStormZone = 4000.0f;
     constexpr float kFrameTime = 0.1f;
+    constexpr float kRoundedTolerance = 0.005f;   // für die in der Übergabe gerundeten Werte
 
     std::string ToString(float f)
     {
@@ -31,11 +33,11 @@ namespace
     {
         std::ostringstream out;
         out << "Ausdauer " << e.staminaCostMultiplier << ", Zielen " << e.aimShakeMultiplier << ", Schaden "
-            << e.frostbiteDamagePerSec;
+            << e.frostbiteDamagePerSec << ", Stufe " << e.stage;
         return out.str();
     }
 
-    // Tag, kein Wind, trocken, keine Ausrüstung, keine Wärmequelle
+    // Tag, kein Wind, trocken, ohne Jacke, keine Wärmequelle
     ColdInputs Calm(float altitude)
     {
         ColdInputs in{};
@@ -43,22 +45,38 @@ namespace
         return in;
     }
 
-    ColdInputs SummitStorm(bool jacket = false)
+    ColdInputs Night(float altitude)
+    {
+        ColdInputs in = Calm(altitude);
+        in.night = true;
+        return in;
+    }
+
+    ColdInputs SummitStorm(float jacketFactor = kNoJacket)
     {
         ColdInputs in = Calm(kSummitAltitudeM);
         in.storm = true;
-        in.jacket = jacket;
+        in.jacketFactor = jacketFactor;
         return in;
     }
 
     void TestColdness(test::Counter& c)
     {
-        // Aus der Übergabe-Tabelle
+        // Kontrollwerte aus Übergabe 4
+        test::Check(c, test::Near(Coldness(Night(kBelowClouds)), 0.075f), "2000 m, Nacht: Kälte 0.075 (0.3 × 25 %)",
+                    ToString(Coldness(Night(kBelowClouds))));
+        test::Check(c, test::Near(Coldness(Night(2650.0f)), 0.27f, kRoundedTolerance),
+                    "2650 m, Nacht: 0.081 + 0.1875 = 0.27 (gerundet)", ToString(Coldness(Night(2650.0f))));
+        test::Check(c, test::Near(Coldness(Night(kMidAltitude)), 0.57f, kRoundedTolerance),
+                    "3000 m, Nacht: 0.27 + 0.3 = 0.57 (gerundet)", ToString(Coldness(Night(kMidAltitude))));
+        ColdInputs stormWind = SummitStorm();
+        stormWind.wind01 = 1.0f;
+        test::Check(c, test::Near(Coldness(stormWind), 1.6f), "4350 m, Sturm, voller Wind: Kälte 1.6 (Wind zählt nicht)",
+                    ToString(Coldness(stormWind)));
+
+        // Aus Übergabe 3, Werte unverändert
         test::Check(c, Coldness(Calm(kBelowClouds)) == 0.0f, "2000 m, Tag, kein Wind, trocken: Kälte 0",
                     ToString(Coldness(Calm(kBelowClouds))));
-        ColdInputs night = Calm(kBelowClouds);
-        night.night = true;
-        test::Check(c, test::Near(Coldness(night), 0.3f), "2000 m, Nacht: Kälte 0.3", ToString(Coldness(night)));
         test::Check(c, test::Near(Coldness(Calm(kSummitAltitudeM)), 1.0f), "4350 m, Tag, kein Wind: Kälte 1.0",
                     ToString(Coldness(Calm(kSummitAltitudeM))));
         test::Check(c, test::Near(Coldness(SummitStorm()), 1.6f), "4350 m, Sturm: Kälte 1.6",
@@ -67,48 +85,87 @@ namespace
         sun.inSun = true;
         test::Check(c, Coldness(sun) == 0.0f, "3000 m in der Sonne, kein Wind: Kälte nie unter 0",
                     ToString(Coldness(sun)));
-
-        // Zusätzlich
         test::Check(c, Coldness(Calm(kColdStartAltitudeM)) == 0.0f, "2500 m (Wolkendecke): Kälte 0");
         test::Check(c, test::Near(Coldness(Calm(3425.0f)), 0.5f), "3425 m (halbe Strecke bis zum Gipfel): Kälte 0.5",
                     ToString(Coldness(Calm(3425.0f))));
         test::Check(c, test::Near(Coldness(Calm(5000.0f)), 1.0f), "Über dem Gipfel: wie am Gipfel (1.0)");
         ColdInputs windy = Calm(kBelowClouds);
         windy.wind01 = 0.5f;
-        test::Check(c, test::Near(Coldness(windy), 0.15f), "Wind 0.5: +0.15", ToString(Coldness(windy)));
+        test::Check(c, test::Near(Coldness(windy), 0.15f), "Wind 0.5 unter den Wolken: +0.15 (Wind wird nicht abgeschwächt)",
+                    ToString(Coldness(windy)));
         windy.wind01 = 3.0f;
         test::Check(c, test::Near(Coldness(windy), 0.3f), "Wind über 1 wird auf 1 begrenzt: +0.3");
+
+        // Geändert gegenüber Übergabe 3 (vorher 2.7): Sturm enthält den Wind
         ColdInputs all = Calm(kSummitAltitudeM);
         all.night = true;
         all.wind01 = 1.0f;
         all.storm = true;
         all.shade = true;
         all.wet = true;
-        test::Check(c, test::Near(Coldness(all), 2.7f), "Gipfel, Nacht, voller Wind, Sturm, Schatten, nass: 2.7",
+        test::Check(c, test::Near(Coldness(all), 2.4f),
+                    "Gipfel, Nacht, voller Wind, Sturm, Schatten, nass: 2.4 (1.0 + 0.3 + 0.2 + 0.3 + 0.6)",
                     ToString(Coldness(all)));
+
+        // Zusätzlich zu Übergabe 4
+        ColdInputs shadeWet = Calm(kBelowClouds);
+        shadeWet.shade = true;
+        shadeWet.wet = true;
+        test::Check(c, test::Near(Coldness(shadeWet), 0.125f), "2000 m, Schatten und nass: (0.2 + 0.3) × 25 % = 0.125",
+                    ToString(Coldness(shadeWet)));
+        ColdInputs lowStorm = Calm(kBelowClouds);
+        lowStorm.storm = true;
+        test::Check(c, test::Near(Coldness(lowStorm), 0.6f), "2000 m, Sturm: 0.6 (Sturm wird nicht abgeschwächt)",
+                    ToString(Coldness(lowStorm)));
+        test::Check(c, test::Near(Coldness(Night(kCloudTopM)), (kCloudTopM - kColdStartAltitudeM) / (kSummitAltitudeM - kColdStartAltitudeM) + 0.3f),
+                    "2800 m, Nacht: Nacht zählt schon voll", ToString(Coldness(Night(kCloudTopM))));
+        test::Check(c, test::Near(Coldness(Night(kCloudBottomM)), 0.075f), "2500 m, Nacht: noch 25 %",
+                    ToString(Coldness(Night(kCloudBottomM))));
         ColdInputs gear = Calm(kSummitAltitudeM);
-        gear.jacket = true;
+        gear.jacketFactor = kFeatherJacket;
         gear.gloves = true;
         test::Check(c, test::Near(Coldness(gear), 1.0f), "Jacke und Handschuhe ändern den Kälte-Wert nicht");
         test::Check(c, Coldness(Calm(std::numeric_limits<float>::quiet_NaN())) == 0.0f, "Höhe NaN: keine Höhen-Kälte");
+        test::Check(c, ColdInputs{}.jacketFactor == kNoJacket && !ColdInputs{}.storm,
+                    "ColdInputs{}: ohne Jacke, kein Sturm (Standardwerte)");
     }
 
     void TestWarmth(test::Counter& c, float normalCold, float expeditionCold)
     {
-        // Aus der Übergabe-Tabelle
+        // Kontrollwerte aus Übergabe 4
         {
             const float w = WarmthAfter(kStartWarmth, SummitStorm(), 10.0f, normalCold);
-            test::Check(c, test::Near(w, 84.0f), "4350 m, Sturm, ohne Jacke, Normal, 10 s, Start 100: 84", ToString(w));
+            test::Check(c, test::Near(w, 92.0f), "4350 m, Sturm, ohne Jacke, Normal, 10 s, Start 100: 92", ToString(w));
         }
         {
-            const float w = WarmthAfter(kStartWarmth, SummitStorm(true), 10.0f, normalCold);
-            test::Check(c, test::Near(w, 90.4f), "gleich, mit Jacke: 90.4", ToString(w));
+            const float w = WarmthAfter(kStartWarmth, SummitStorm(kDownJacket), 10.0f, normalCold);
+            test::Check(c, test::Near(w, 95.2f), "gleich, normale Jacke: 95.2", ToString(w));
         }
+        {
+            const float w = WarmthAfter(kStartWarmth, SummitStorm(kFeatherJacket), 10.0f, normalCold);
+            test::Check(c, test::Near(w, 96.4f), "gleich, Federjacke: 96.4", ToString(w));
+        }
+        ColdInputs sun = Calm(kMidAltitude);
+        sun.inSun = true;
+        {
+            const float w = WarmthAfter(50.0f, sun, 5.0f, normalCold);
+            test::Check(c, test::Near(w, 60.0f), "Sonne, Kälte 0, Start 50, 5 s: 60", ToString(w));
+        }
+        ColdInputs sunFire = sun;
+        sunFire.nearFire = true;
+        {
+            const float w = WarmthAfter(50.0f, sunFire, 2.0f, normalCold);
+            test::Check(c, test::Near(w, 70.0f), "Sonne und Lagerfeuer, Start 50, 2 s: 70 (Feuer zählt, nicht beides)",
+                        ToString(w));
+        }
+
+        // Aus Übergabe 3: Expedition (vorher 79.2, jetzt halbes Grund-Auskühlen)
         {
             const float w = WarmthAfter(kStartWarmth, SummitStorm(), 10.0f, expeditionCold);
-            test::Check(c, test::Near(w, 79.2f), "gleich, Expedition (1.3), ohne Jacke: 79.2",
+            test::Check(c, test::Near(w, 89.6f), "4350 m, Sturm, ohne Jacke, Expedition (1.3), 10 s: 89.6 (vorher 79.2)",
                         ToString(w) + ", Faktor aus CSV " + ToString(expeditionCold));
         }
+        // Aus Übergabe 3, unverändert
         ColdInputs fire = SummitStorm();
         fire.nearFire = true;
         {
@@ -125,8 +182,6 @@ namespace
             const float w = WarmthAfter(5.0f, SummitStorm(), 100.0f, expeditionCold);
             test::Check(c, w == kMinWarmth, "Wärme nie unter 0", ToString(w));
         }
-
-        // Zusätzlich
         ColdInputs shelter = SummitStorm();
         shelter.inShelter = true;
         test::Check(c, test::Near(WarmthAfter(50.0f, shelter, 3.0f, normalCold), 65.0f),
@@ -141,7 +196,7 @@ namespace
             {
                 w = WarmthAfter(w, SummitStorm(), kFrameTime, normalCold);
             }
-            test::Check(c, test::Near(w, 84.0f, 0.01f), "100 Schritte zu 0.1 s ergeben dasselbe wie 10 s auf einmal",
+            test::Check(c, test::Near(w, 92.0f, 0.01f), "100 Schritte zu 0.1 s ergeben dasselbe wie 10 s auf einmal",
                         ToString(w));
         }
         ColdInputs gloves = SummitStorm();
@@ -153,16 +208,65 @@ namespace
         test::Check(c, WarmthAfter(70.0f, SummitStorm(), 10.0f, -1.0f) == 70.0f,
                     "Negativer Schwierigkeits-Faktor zählt als 0");
         test::Check(c, WarmthAfter(70.0f, Calm(kBelowClouds), 60.0f, normalCold) == 70.0f,
-                    "Kälte 0: Wärme bleibt gleich (keine Erholung ohne Wärmequelle)");
+                    "Kälte 0 ohne Sonne: Wärme bleibt gleich");
         test::Check(c, WarmthAfter(150.0f, Calm(kBelowClouds), 1.0f, normalCold) == kMaxWarmth,
                     "Wärme über 100 wird auf 100 begrenzt");
         test::Check(c, DrinkTea(100.0f) == kMaxWarmth && DrinkTea(-10.0f) == kTeaWarmth,
                     "Tee bei 100 bleibt 100, Tee bei -10 (ungültig) gibt 30");
+
+        // Zusätzlich zu Übergabe 4
+        {
+            // A6: Erfrierung (unter 15) nach etwa 99 s, mit normaler Jacke nach etwa 166 s
+            ColdInputs zone = Night(kStormZone);
+            zone.storm = true;
+            zone.wind01 = 1.0f;
+            const bool bare = WarmthAfter(kStartWarmth, zone, 99.0f, normalCold) > kFrostbiteBelow &&
+                              WarmthAfter(kStartWarmth, zone, 100.0f, normalCold) < kFrostbiteBelow;
+            test::Check(c, bare, "4000 m, Sturm, Nacht, ohne Jacke, Normal: Erfrierung zwischen 99 und 100 s",
+                        ToString(WarmthAfter(kStartWarmth, zone, 99.0f, normalCold)) + " nach 99 s");
+            zone.jacketFactor = kDownJacket;
+            const bool jacket = WarmthAfter(kStartWarmth, zone, 165.0f, normalCold) > kFrostbiteBelow &&
+                                WarmthAfter(kStartWarmth, zone, 166.0f, normalCold) < kFrostbiteBelow;
+            test::Check(c, jacket, "gleich, mit normaler Jacke: Erfrierung zwischen 165 und 166 s",
+                        ToString(WarmthAfter(kStartWarmth, zone, 165.0f, normalCold)) + " nach 165 s");
+        }
+        ColdInputs summitSun = Calm(kSummitAltitudeM);
+        summitSun.inSun = true;
+        test::Check(c, test::Near(WarmthAfter(50.0f, summitSun, 10.0f, normalCold), 46.5f),
+                    "Sonne am Gipfel (Kälte 0.7): kühlt trotzdem aus, 50 → 46.5 in 10 s");
+        ColdInputs sunShelter = sun;
+        sunShelter.inShelter = true;
+        test::Check(c, test::Near(WarmthAfter(50.0f, sunShelter, 2.0f, normalCold), 60.0f),
+                    "Sonne und Biwakschachtel: Biwakschachtel zählt (+5/s), nicht beides");
+        test::Check(c, WarmthAfter(99.0f, sun, 5.0f, normalCold) == kMaxWarmth, "Sonne: nie über 100");
+        ColdInputs badJacket = SummitStorm(-1.0f);
+        test::Check(c, WarmthAfter(70.0f, badJacket, 10.0f, normalCold) == 70.0f, "Negativer Jacken-Faktor zählt als 0");
     }
 
     void TestEffects(test::Counter& c)
     {
-        // Aus der Übergabe-Tabelle
+        // Stufen aus Übergabe 4
+        struct StageCase
+        {
+            float warmth;
+            bool gloves;
+            int stage;
+            const char* name;
+        };
+        const std::vector<StageCase> stages{
+            {70.0f, false, kStageWarm, "GetColdEffects(70, false).stage: 0"},
+            {50.0f, false, kStageFreezing, "GetColdEffects(50, false).stage: 1"},
+            {30.0f, true, kStageFreezing, "GetColdEffects(30, true).stage: 1 (Handschuhe: noch keine steifen Finger)"},
+            {30.0f, false, kStageStiffFingers, "GetColdEffects(30, false).stage: 2"},
+            {10.0f, true, kStageFrostbite, "GetColdEffects(10, true).stage: 3"},
+        };
+        for (const StageCase& s : stages)
+        {
+            const ColdEffects e = GetColdEffects(s.warmth, s.gloves);
+            test::Check(c, e.stage == s.stage, s.name, ToString(e));
+        }
+
+        // Aus Übergabe 3, unverändert
         {
             const ColdEffects e = GetColdEffects(50.0f, false);
             test::Check(c, e.staminaCostMultiplier == 1.0f && e.aimShakeMultiplier == 1.0f && e.frostbiteDamagePerSec == 0.0f,
@@ -188,8 +292,6 @@ namespace
             test::Check(c, e.frostbiteDamagePerSec == 1.0f, "GetColdEffects(10, false): Schaden 1.0 pro Sekunde",
                         ToString(e));
         }
-
-        // Zusätzlich
         test::Check(c, GetColdEffects(40.0f, false).staminaCostMultiplier == 1.0f &&
                            GetColdEffects(39.9f, false).staminaCostMultiplier > 1.0f,
                     "Grenze ohne Handschuhe: 40 noch nicht steif, 39.9 schon");
@@ -201,6 +303,16 @@ namespace
                     "Erfrierung erst unter 15, auch mit Handschuhen");
         test::Check(c, test::Near(GetColdEffects(100.0f, true).aimShakeMultiplier, 1.1f),
                     "Handschuhe bei voller Wärme: Zielen 1.1");
+
+        // Zusätzlich zu Übergabe 4
+        test::Check(c, GetColdEffects(60.0f, false).stage == kStageWarm && GetColdEffects(59.9f, false).stage == kStageFreezing,
+                    "Grenze Stufe 1: 60 noch warm, 59.9 frierend");
+        test::Check(c, GetColdEffects(20.0f, true).stage == kStageStiffFingers && GetColdEffects(15.0f, false).stage == kStageStiffFingers,
+                    "Stufe 2: mit Handschuhen unter 25, und genau 15 noch keine Erfrierung");
+        test::Check(c, GetColdEffects(-5.0f, false).stage == kStageFrostbite && GetColdEffects(150.0f, false).stage == kStageWarm,
+                    "Werte ausserhalb 0..100 werden begrenzt");
+        test::Check(c, GetColdEffects(std::numeric_limits<float>::quiet_NaN(), false).stage == kStageFrostbite,
+                    "NaN zählt als 0 (wie in WarmthAfter)");
     }
 }
 
@@ -224,7 +336,7 @@ int main(int argc, char** argv)
     TestColdness(counter);
     std::cout << "\n== Kälte: Körperwärme ==\n";
     TestWarmth(counter, normal->coldRate, expedition->coldRate);
-    std::cout << "\n== Kälte: Wirkungen ==\n";
+    std::cout << "\n== Kälte: Wirkungen und Stufen ==\n";
     TestEffects(counter);
     return test::Finish(counter, "ColdLogic");
 }

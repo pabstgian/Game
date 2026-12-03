@@ -54,9 +54,11 @@ namespace csv_columns
     constexpr const char* kCrateSupplies = "VorraeteInKiste";
     constexpr const char* kColdRate = "Auskuehlen";
     constexpr const char* kStormFrequency = "SturmHaeufigkeit";
+    constexpr const char* kStormDuration = "SturmDauer";
     constexpr const char* kBrittleRock = "BruechigerFels";
     constexpr const char* kRadioRange = "FunkReichweite";
-    constexpr const char* kNoiseAttractsEnemies = "LaermLocktGegner";
+    constexpr const char* kNoiseDrillPitonShots = "LaermBohrhakenSchuesse";
+    constexpr const char* kNoiseHammerVoice = "LaermHammerStimme";
 
     // DT_Spielerzahl.csv
     constexpr const char* kPlayers = "Spieler";
@@ -105,9 +107,11 @@ struct DifficultyRow {
     float crateSupplies;         // VorraeteInKiste
     float coldRate;              // Auskuehlen
     float stormFrequency;        // SturmHaeufigkeit
+    float stormDuration;         // SturmDauer
     float brittleRock;           // BruechigerFels
     float radioRange;            // FunkReichweite
-    bool noiseAttractsEnemies;   // LaermLocktGegner
+    bool noiseDrillPitonShots;   // LaermBohrhakenSchuesse: Bohrhaken und Schüsse locken Gegner an
+    bool noiseHammerVoice;       // LaermHammerStimme: Hammerschläge und Voice-Chat locken Gegner an
 };
 
 // Eine Zeile aus DT_Spielerzahl.csv. Die Zahlen sind Faktoren (1.0 = wie 2 Spieler).

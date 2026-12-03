@@ -36,6 +36,21 @@ namespace
         const int scaled = round(static_cast<double>(base) * SafeFactor(factor));
         return std::max(scaled, kMinScaledCount);
     }
+
+    // Lockt diese Lärmquelle auf dieser Stufe überhaupt Gegner an?
+    bool NoiseSourceAttracts(NoiseSource source, const DifficultyRow& d)
+    {
+        switch (source)
+        {
+        case NoiseSource::DrillPiton:
+        case NoiseSource::Shot:
+            return d.noiseDrillPitonShots;
+        case NoiseSource::Hammer:
+        case NoiseSource::Voice:
+            return d.noiseHammerVoice;
+        }
+        return false; // unbekannter Wert
+    }
 }
 
 float ScaledStaminaCost(float baseCost, const DifficultyRow& d)
@@ -73,9 +88,14 @@ int ScaledCrateSupplies(int baseSupplies, const DifficultyRow& d)
     return ScaleCount(baseSupplies, d.crateSupplies, RoundDown);
 }
 
-bool NoiseAttractsEnemy(float loudness01, float distanceM, const DifficultyRow& d)
+float ScaledStormDuration(float baseSeconds, const DifficultyRow& d)
 {
-    if (!d.noiseAttractsEnemies)
+    return baseSeconds * d.stormDuration;
+}
+
+bool NoiseAttractsEnemy(float loudness01, float distanceM, NoiseSource source, const DifficultyRow& d)
+{
+    if (!NoiseSourceAttracts(source, d))
     {
         return false;
     }

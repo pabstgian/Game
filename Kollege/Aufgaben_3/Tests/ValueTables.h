@@ -13,6 +13,7 @@ namespace test
 {
     constexpr const char* kDifficultyFile = "DT_Schwierigkeit.csv";
     constexpr const char* kPlayerCountFile = "DT_Spielerzahl.csv";
+    constexpr const char* kStaminaFile = "DT_Ausdauer.csv";
 
     // Alle lesbaren Zeilen der Datei. Leer, wenn die Datei fehlt.
     // badRows zählt die Zeilen, die parse ablehnt.
@@ -57,9 +58,16 @@ namespace test
     }
 
     // Schwierigkeit mit diesem Namen (Spalte "Name"), oder nullptr
-    inline const DifficultyRow* FindDifficulty(const std::vector<DifficultyRow>& rows, const std::string& name)
+    inline std::vector<StaminaRow> LoadStamina(const std::string& dir, int& badRows)
     {
-        for (const DifficultyRow& row : rows)
+        return LoadTable<StaminaRow>(dir + "/" + kStaminaFile, ParseStaminaRow, badRows);
+    }
+
+    // Zeile mit diesem Namen (Spalte Name), oder nullptr
+    template <typename RowT>
+    const RowT* FindByName(const std::vector<RowT>& rows, const std::string& name)
+    {
+        for (const RowT& row : rows)
         {
             if (row.name == name)
             {
@@ -67,5 +75,10 @@ namespace test
             }
         }
         return nullptr;
+    }
+
+    inline const DifficultyRow* FindDifficulty(const std::vector<DifficultyRow>& rows, const std::string& name)
+    {
+        return FindByName(rows, name);
     }
 }

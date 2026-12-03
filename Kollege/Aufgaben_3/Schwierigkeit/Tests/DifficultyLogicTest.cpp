@@ -1,6 +1,6 @@
 // DifficultyLogicTest.cpp
-// Tests für DifficultyLogic (Übergabe 3, Abschnitt 3, plus einige Randfälle).
-// Die Faktoren kommen aus DT_Schwierigkeit.csv und DT_Spielerzahl.csv.
+// Tests für DifficultyLogic (Übergabe 3, Abschnitt 3, mit den Korrekturen aus Übergabe 4, A1, A2, A8).
+// Die Faktoren kommen aus DT_Schwierigkeit.csv und DT_Spielerzahl.csv, Tee aus DT_Ausdauer.csv.
 // Aufruf: difficulty_test [Ordner mit den CSV-Dateien]   (Standard: ../../Vorbereitung/Werte)
 #include "../DifficultyLogic.h"
 #include "../../../Seil_Haken/Tests/TestUtil.h"
@@ -31,6 +31,7 @@ namespace
     {
         std::vector<DifficultyRow> difficulties;
         std::vector<PlayerCountRow> players;
+        std::vector<StaminaRow> stamina;
         const DifficultyRow* beginner = nullptr;
         const DifficultyRow* normal = nullptr;
         const DifficultyRow* expedition = nullptr;
@@ -48,16 +49,19 @@ namespace
                     "CSV: Expedition Verbrauch 1.3 und Erholung 0.8 (Prompt)");
         test::Check(c, e && e->cratePitons < 1.0f && e->crateSupplies < 1.0f,
                     "CSV: Expedition hat weniger Haken und Vorräte in der Kiste (Prompt)");
-        test::Check(c, e && e->coldRate > 1.0f && e->stormFrequency > 1.0f,
-                    "CSV: Expedition hat härteres Wetter (schneller auskühlen, mehr Stürme)");
-        test::Check(c, e && e->brittleRock > 1.0f && e->radioRange < 1.0f && e->noiseAttractsEnemies,
-                    "CSV: Expedition hat brüchigeren Fels, kürzeren Funk, Lärm lockt Gegner");
+        test::Check(c, e && e->coldRate > 1.0f && e->stormFrequency > 1.0f && e->stormDuration > 1.0f,
+                    "CSV: Expedition hat härteres Wetter (schneller auskühlen, Stürme öfter und länger)");
+        test::Check(c, e && e->brittleRock > 1.0f && e->radioRange < 1.0f && e->noiseHammerVoice,
+                    "CSV: Expedition hat brüchigeren Fels, kürzeren Funk, Hammer und Stimme locken Gegner");
+        test::Check(c, b && n && e && b->noiseDrillPitonShots && n->noiseDrillPitonShots && e->noiseDrillPitonShots &&
+                           !b->noiseHammerVoice && !n->noiseHammerVoice,
+                    "CSV: Bohrhaken und Schüsse locken auf allen Stufen, Hammer und Stimme nur auf Expedition (Prompt)");
         test::Check(c, e && e->enemyHealth > 1.0f && e->enemyDamage > 1.0f, "CSV: Expedition hat stärkere Monster");
         test::Check(c, n && n->staminaCost == 1.0f && n->staminaRecovery == 1.0f && n->enemyHealth == 1.0f &&
                            n->enemyDamage == 1.0f && n->cratePitons == 1.0f && n->crateSupplies == 1.0f &&
-                           n->coldRate == 1.0f && n->stormFrequency == 1.0f && n->brittleRock == 1.0f &&
-                           n->radioRange == 1.0f && !n->noiseAttractsEnemies,
-                    "CSV: Normal hat überall 1.0 und kein Lärm-Locken");
+                           n->coldRate == 1.0f && n->stormFrequency == 1.0f && n->stormDuration == 1.0f &&
+                           n->brittleRock == 1.0f && n->radioRange == 1.0f,
+                    "CSV: Normal hat überall 1.0");
 
         const PlayerCountRow& one = RowForPlayers(t.players, 1);
         const PlayerCountRow& two = RowForPlayers(t.players, 2);
@@ -91,6 +95,24 @@ namespace
         test::Check(c, ScaledStaminaCost(1.2f, *t.normal) == 1.2f, "Klettern 1.2/s auf Normal: unverändert");
         test::Check(c, test::Near(ScaledStaminaRecovery(-10.0f, *t.expedition), -8.0f),
                     "Erholung als negativer Wert (wie in DT_Ausdauer.csv): -10 wird -8");
+
+        // Übergabe 4, A8: Tee aus DT_Ausdauer.csv
+        const StaminaRow* tea = test::FindByName(t.stamina, "Tee");
+        test::Check(c, tea && tea->costOneTime == -15.0f && ScaledStaminaRecovery(tea->costOneTime, *t.normal) == -15.0f,
+                    "Tee: Zeile in DT_Ausdauer.csv, ergibt -15 (15 Ausdauer zurück) auf Normal",
+                    tea ? ToString(tea->costOneTime) : "Zeile fehlt");
+        test::Check(c, tea && test::Near(ScaledStaminaRecovery(tea->costOneTime, *t.expedition), -12.0f),
+                    "Tee als Erholung gerechnet: auf Expedition -12 (siehe Rückmeldung, offene Frage)");
+    }
+
+    void TestStorm(test::Counter& c, const Tables& t)
+    {
+        // Übergabe 4, A2 (Grunddauer 60 s als Testwert)
+        test::Check(c, ScaledStormDuration(60.0f, *t.normal) == 60.0f, "Sturm 60 s auf Normal: 60 s");
+        test::Check(c, test::Near(ScaledStormDuration(60.0f, *t.expedition), 90.0f), "Sturm 60 s auf Expedition: 90 s",
+                    ToString(ScaledStormDuration(60.0f, *t.expedition)));
+        test::Check(c, test::Near(ScaledStormDuration(60.0f, *t.beginner), 48.0f), "Sturm 60 s auf Einsteiger: 48 s",
+                    ToString(ScaledStormDuration(60.0f, *t.beginner)));
     }
 
     void TestEnemies(test::Counter& c, const Tables& t)
@@ -151,21 +173,54 @@ namespace
 
     void TestNoise(test::Counter& c, const Tables& t)
     {
-        // Aus der Übergabe-Tabelle
-        test::Check(c, NoiseAttractsEnemy(1.0f, 30.0f, *t.expedition), "Lärm 1.0 in 30 m, Expedition: true");
-        test::Check(c, !NoiseAttractsEnemy(0.5f, 30.0f, *t.expedition),
-                    "Lärm 0.5 in 30 m, Expedition: false (Hörweite 20 m)");
-        test::Check(c, !NoiseAttractsEnemy(1.0f, 10.0f, *t.normal), "Lärm 1.0 in 10 m, Normal: false");
+        using NS = NoiseSource;
+
+        // Aus Übergabe 4, A1
+        test::Check(c, NoiseAttractsEnemy(1.0f, 30.0f, NS::DrillPiton, *t.normal), "Bohrhaken 1.0 in 30 m, Normal: true");
+        test::Check(c, !NoiseAttractsEnemy(1.0f, 10.0f, NS::Hammer, *t.normal), "Hammer 1.0 in 10 m, Normal: false");
+        test::Check(c, NoiseAttractsEnemy(1.0f, 10.0f, NS::Voice, *t.expedition), "Stimme 1.0 in 10 m, Expedition: true");
+
+        // Aus Übergabe 3, mit Quelle (vorher ohne Quelle)
+        test::Check(c, NoiseAttractsEnemy(1.0f, 30.0f, NS::Hammer, *t.expedition), "Hammer 1.0 in 30 m, Expedition: true");
+        test::Check(c, !NoiseAttractsEnemy(0.5f, 30.0f, NS::Shot, *t.expedition),
+                    "Schuss 0.5 in 30 m, Expedition: false (Hörweite 20 m)");
+
+        // Alle Quellen auf allen Stufen, nah und laut
+        struct Case
+        {
+            const DifficultyRow* level;
+            NS source;
+            bool expected;
+            const char* name;
+        };
+        const std::vector<Case> cases{
+            {t.beginner, NS::DrillPiton, true, "Einsteiger Bohrhaken"}, {t.beginner, NS::Shot, true, "Einsteiger Schuss"},
+            {t.beginner, NS::Hammer, false, "Einsteiger Hammer"},       {t.beginner, NS::Voice, false, "Einsteiger Stimme"},
+            {t.normal, NS::DrillPiton, true, "Normal Bohrhaken"},       {t.normal, NS::Shot, true, "Normal Schuss"},
+            {t.normal, NS::Hammer, false, "Normal Hammer"},             {t.normal, NS::Voice, false, "Normal Stimme"},
+            {t.expedition, NS::DrillPiton, true, "Expedition Bohrhaken"}, {t.expedition, NS::Shot, true, "Expedition Schuss"},
+            {t.expedition, NS::Hammer, true, "Expedition Hammer"},     {t.expedition, NS::Voice, true, "Expedition Stimme"},
+        };
+        std::string wrong;
+        for (const Case& k : cases)
+        {
+            if (NoiseAttractsEnemy(1.0f, 1.0f, k.source, *k.level) != k.expected)
+            {
+                wrong += std::string(k.name) + "; ";
+            }
+        }
+        test::Check(c, wrong.empty(), "Bohrhaken und Schuss locken überall, Hammer und Stimme nur auf Expedition", wrong);
 
         // Zusätzlich
-        test::Check(c, NoiseAttractsEnemy(0.5f, 19.9f, *t.expedition) && !NoiseAttractsEnemy(0.5f, 20.0f, *t.expedition),
+        test::Check(c, NoiseAttractsEnemy(0.5f, 19.9f, NS::Shot, *t.normal) && !NoiseAttractsEnemy(0.5f, 20.0f, NS::Shot, *t.normal),
                     "Grenze: 19.9 m gehört, genau 20 m nicht");
-        test::Check(c, !NoiseAttractsEnemy(0.0f, 0.0f, *t.expedition), "Lautstärke 0: nie gehört");
-        test::Check(c, !NoiseAttractsEnemy(5.0f, 45.0f, *t.expedition) && NoiseAttractsEnemy(5.0f, 39.0f, *t.expedition),
+        test::Check(c, !NoiseAttractsEnemy(0.0f, 0.0f, NS::Shot, *t.expedition), "Lautstärke 0: nie gehört");
+        test::Check(c, !NoiseAttractsEnemy(5.0f, 45.0f, NS::Shot, *t.expedition) &&
+                           NoiseAttractsEnemy(5.0f, 39.0f, NS::Shot, *t.expedition),
                     "Lautstärke über 1 wird auf 1 begrenzt (höchstens 40 m)");
-        test::Check(c, !NoiseAttractsEnemy(1.0f, std::numeric_limits<float>::quiet_NaN(), *t.expedition),
+        test::Check(c, !NoiseAttractsEnemy(1.0f, std::numeric_limits<float>::quiet_NaN(), NS::Shot, *t.expedition),
                     "Abstand NaN: nicht gehört");
-        test::Check(c, !NoiseAttractsEnemy(1.0f, 1.0f, *t.beginner), "Einsteiger: Lärm lockt nie");
+        test::Check(c, !NoiseAttractsEnemy(1.0f, 1.0f, static_cast<NS>(99), *t.expedition), "Unbekannte Quelle: false");
     }
 
     void TestRowForPlayers(test::Counter& c, const Tables& t)
@@ -198,6 +253,8 @@ int main(int argc, char** argv)
     int badPlayers = 0;
     t.difficulties = test::LoadDifficulties(dir, badDifficulty);
     t.players = test::LoadPlayerCounts(dir, badPlayers);
+    int badStamina = 0;
+    t.stamina = test::LoadStamina(dir, badStamina);
     t.beginner = test::FindDifficulty(t.difficulties, "Einsteiger");
     t.normal = test::FindDifficulty(t.difficulties, "Normal");
     t.expedition = test::FindDifficulty(t.difficulties, "Expedition");
@@ -209,6 +266,8 @@ int main(int argc, char** argv)
                     " fehlerhaft");
     test::Check(counter, t.players.size() == 4 && badPlayers == 0, "DT_Spielerzahl.csv gelesen (1 bis 4 Spieler)",
                 std::to_string(t.players.size()) + " Zeilen, " + std::to_string(badPlayers) + " fehlerhaft");
+    test::Check(counter, !t.stamina.empty() && badStamina == 0, "DT_Ausdauer.csv gelesen",
+                std::to_string(t.stamina.size()) + " Zeilen, " + std::to_string(badStamina) + " fehlerhaft");
     const bool complete = t.beginner && t.normal && t.expedition && t.players.size() == 4;
     test::Check(counter, complete, "Einsteiger, Normal und Expedition gefunden");
     if (!complete)
@@ -219,6 +278,8 @@ int main(int argc, char** argv)
     TestCsv(counter, t);
     std::cout << "\n== Schwierigkeit: Ausdauer ==\n";
     TestStamina(counter, t);
+    std::cout << "\n== Schwierigkeit: Sturm ==\n";
+    TestStorm(counter, t);
     std::cout << "\n== Schwierigkeit: Gegner ==\n";
     TestEnemies(counter, t);
     std::cout << "\n== Schwierigkeit: Lager-Kiste ==\n";

@@ -1,4 +1,4 @@
-Name,AusdauerVerbrauch,AusdauerErholung,GegnerLeben,GegnerSchaden,HakenInKiste,VorraeteInKiste,Auskuehlen,SturmHaeufigkeit,BruechigerFels,FunkReichweite,LaermLocktGegner
-Einsteiger,0.75,1.0,0.8,0.8,1.25,1.25,0.8,0.8,0.7,1.0,false
-Normal,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,false
-Expedition,1.3,0.8,1.25,1.25,0.75,0.75,1.3,1.5,1.5,0.7,true
+Name,AusdauerVerbrauch,AusdauerErholung,GegnerLeben,GegnerSchaden,HakenInKiste,VorraeteInKiste,Auskuehlen,SturmHaeufigkeit,SturmDauer,BruechigerFels,FunkReichweite,LaermBohrhakenSchuesse,LaermHammerStimme
+Einsteiger,0.75,1.0,0.8,0.8,1.25,1.25,0.8,0.8,0.8,0.7,1.0,true,false
+Normal,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,false
+Expedition,1.3,0.8,1.25,1.25,0.75,0.75,1.3,1.5,1.5,1.5,0.7,true,true

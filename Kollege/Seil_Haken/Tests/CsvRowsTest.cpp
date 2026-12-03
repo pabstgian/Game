@@ -16,7 +16,7 @@ namespace
     constexpr const char* kWeaponFile = "DT_Waffen.csv";
 
     // Erwartete Werte aus den Dateien (Stand der Übergabe)
-    constexpr std::size_t kStaminaRowCount = 14;
+    constexpr std::size_t kStaminaRowCount = 15;   // 15 seit Übergabe 4 (Zeile Tee)
     constexpr std::size_t kWeaponRowCount = 7;
 
     // Liest alle Zeilen einer Datei. Leer, wenn die Datei fehlt.
@@ -113,6 +113,12 @@ namespace
         test::Check(c, rest && rest->costPerSecond == -5.0f &&
                            rest->action == "Am Karabiner eingehaengt (gesichert am Haken)",
                     "Erholung_Karabiner: -5 pro Sekunde, Text mit Klammern korrekt");
+
+        // Übergabe 4, A8: Tee gibt einmalig 15 Ausdauer zurück (negativ = zurück)
+        const StaminaRow* tea = FindByName(rows, "Tee");
+        test::Check(c, tea && tea->costPerSecond == 0.0f && tea->costOneTime == -15.0f,
+                    "Tee: 0 pro Sekunde, einmalig -15 (gibt 15 Ausdauer zurück)",
+                    tea ? std::to_string(tea->costOneTime) : "Zeile fehlt");
     }
 
     void TestWeaponFile(test::Counter& c, const std::string& dir)

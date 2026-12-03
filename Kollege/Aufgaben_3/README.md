@@ -19,6 +19,11 @@ Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_3.md`. Gleicher Aufbau wie `
 | `run_tests.sh` | Baut und startet alle Tests | |
 | `Rueckmeldung.md` | Rückmeldung an Gian: Commits, Tests, Annahmen, offene Fragen | |
 
+**Seit Übergabe 4** (Gians Antworten auf die offenen Fragen): Lärm in zwei Stufen mit `NoiseSource`,
+`ScaledStormDuration`, Kälte unter den Wolken schwächer, Sturm enthält den Wind, halbes Grund-Auskühlen,
+Sonne wärmt, Jacken-Faktor statt Ja/Nein, Kälte-Stufe 0 bis 3. Was sich dabei an den Tests geändert hat:
+`Kollege/Aufgaben_4/Rueckmeldung.md`.
+
 Neue Werte-Tabellen: `Vorbereitung/Werte/DT_Schwierigkeit.csv` und `DT_Spielerzahl.csv`. Neue Textliste für Unreal: `Vorbereitung/Texte/Strings_DE_Unreal.csv`.
 Die Structs `DifficultyRow` und `PlayerCountRow` und ihre Parser stehen in `Kollege/Seil_Haken/CsvRows.h`,
 neben `WeaponRow`, dazu neu `FormatCsvLine` (Gegenstück zu `SplitCsvLine`).

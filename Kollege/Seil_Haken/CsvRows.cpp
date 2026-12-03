@@ -271,9 +271,11 @@ std::optional<DifficultyRow> ParseDifficultyRow(const std::vector<std::string>& 
                     row.Number(col::kCrateSupplies, out.crateSupplies) &&
                     row.Number(col::kColdRate, out.coldRate) &&
                     row.Number(col::kStormFrequency, out.stormFrequency) &&
+                    row.Number(col::kStormDuration, out.stormDuration) &&
                     row.Number(col::kBrittleRock, out.brittleRock) &&
                     row.Number(col::kRadioRange, out.radioRange) &&
-                    row.Flag(col::kNoiseAttractsEnemies, out.noiseAttractsEnemies);
+                    row.Flag(col::kNoiseDrillPitonShots, out.noiseDrillPitonShots) &&
+                    row.Flag(col::kNoiseHammerVoice, out.noiseHammerVoice);
 
     if (!ok)
     {
