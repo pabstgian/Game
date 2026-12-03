@@ -94,6 +94,17 @@ namespace csv_columns
     constexpr const char* kLoot2 = "Beute2";
     constexpr const char* kLootMin2 = "Min2";
     constexpr const char* kLootMax2 = "Max2";
+
+    // DT_Funde.csv (Name wie oben, Menge1 und Menge2 wie bei DT_Rezepte.csv)
+    constexpr const char* kLocation = "Ort";
+    constexpr const char* kAltitude = "Hoehe";
+    constexpr const char* kContent1 = "Inhalt1";
+    constexpr const char* kContent2 = "Inhalt2";
+    constexpr const char* kContent3 = "Inhalt3";
+    constexpr const char* kAmount3 = "Menge3";
+    constexpr const char* kBroken = "Kaputt";
+    constexpr const char* kTextKey = "TextKey";
+    constexpr const char* kRisky = "Riskant";
 }
 
 // ---- Structs ---------------------------------------------------------------
@@ -202,6 +213,22 @@ struct EnemyRow {
     int lootMax2;                // Max2
 };
 
+// Eine Zeile aus DT_Funde.csv (Funde der Expedition, immer am selben Ort)
+struct FindRow {
+    std::string name;            // Name (Row Name in Unreal), z.B. "F01_Gisler"
+    std::string location;        // Ort (nur zum Lesen), z.B. "Leiche Gisler, untere Wand"
+    float altitude;              // Hoehe in m
+    std::string item1;           // Inhalt1 (Item aus DT_Items.csv oder Waffe aus DT_Waffen.csv)
+    int amount1;                 // Menge1
+    std::string item2;           // Inhalt2, leer wenn keiner
+    int amount2;                 // Menge2
+    std::string item3;           // Inhalt3, leer wenn keiner
+    int amount3;                 // Menge3
+    bool broken;                 // Kaputt: Ausrüstung mit Abnutzung startet mit KaputterFundStart
+    std::string textKey;         // TextKey (Tagebuchseite oder Notiz aus Strings_DE.csv), leer wenn keiner
+    bool risky;                  // Riskant: abseits der Route, bessere Beute
+};
+
 // ---- Schnittstelle ---------------------------------------------------------
 
 // Zerlegt eine CSV-Zeile in Felder. Trenner ist das Komma.
@@ -244,3 +271,8 @@ std::optional<ItemRow> ParseItemRow(const std::vector<std::string>& header, cons
 // Wandelt eine Datenzeile von DT_Gegner.csv in einen EnemyRow. Regeln wie bei ParseStaminaRow.
 // Beute1 und Beute2 dürfen leer sein, Min und Max müssen trotzdem Zahlen sein (0).
 std::optional<EnemyRow> ParseEnemyRow(const std::vector<std::string>& header, const std::string& line);
+
+// Wandelt eine Datenzeile von DT_Funde.csv in einen FindRow. Regeln wie bei ParseStaminaRow.
+// Inhalt2, Inhalt3 und TextKey dürfen leer sein, die Mengen müssen trotzdem Zahlen sein (0).
+// Kaputt und Riskant: true/false (gross oder klein) oder 1/0.
+std::optional<FindRow> ParseFindRow(const std::vector<std::string>& header, const std::string& line);

@@ -1,0 +1,11 @@
+Name,Ort,Hoehe,Inhalt1,Menge1,Inhalt2,Menge2,Inhalt3,Menge3,Kaputt,TextKey,Riskant
+F01_Gisler,"Leiche Gisler, untere Wand",1750,Haken,2,Altmetall,1,Verband,1,false,TAGEBUCH_01,false
+F02_Band,alter Rucksack auf dem Band,2050,Kreide,1,Energieriegel,2,,0,false,TAGEBUCH_02,false
+F03_Ueberhang,unter einem Ueberhang,2200,FixseilRolle,1,Haken,3,,0,false,,true
+F04_Hoehle,"Rand des grossen Nests, Hoehle",2400,Altmetall,3,Funkgeraet,1,,0,true,TAGEBUCH_03,true
+F05_Wolken,Felsband in der Wolkendecke,2650,Energieriegel,1,Verband,1,,0,false,TAGEBUCH_04,false
+F06_Zelt,"Zelt von Hanna und Kaelin, Gletscherterrasse",2950,Daunenjacke,1,Steigeisen,1,Thermoskanne,1,true,TAGEBUCH_10,false
+F07_Spalte,Gletscherspalte,3050,Gleitschirm,1,,0,,0,false,,true
+F08_Beat,kleine Hoehle obere Eiswand,3600,Altmetall,2,Flieger-Krallen,2,,0,false,TAGEBUCH_07,false
+F09_Biwak_Elias,"Elias' leeres Biwak, Sturmzone",4000,Energieriegel,2,Funkgeraet,1,,0,false,NOTIZ_07,false
+F10_Grat,Wechte am Gipfelgrat,4250,Haken,4,,0,,0,false,,true

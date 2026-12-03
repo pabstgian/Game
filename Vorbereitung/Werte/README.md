@@ -12,6 +12,7 @@ Diese CSV-Dateien sind **Startwerte zum Feintunen**, keine fertigen Zahlen. Sie 
 | `DT_Abnutzung.csv` | 8.12 | Abnutzung pro Gebrauch, ab wann sie wirkt, Wirkung bei 1.0, Startwert kaputter Funde (Steigeisen, Messer, Seil, Waffe) |
 | `DT_Rezepte.csv` | 8.13 | Rezepte fürs Herstellen im Lager: höchstens zwei Zutaten, Ergebnis 1 Stück, Reihenfolge = Reihenfolge im Menü |
 | `DT_Gegner.csv` | 9.1 bis 9.5 | Leben, Schaden, Tempo, Wahrnehmung, Angriffsabstand und Beute pro Gegner (Sturzflieger, Felskrabbler, Seilnager, Nest) |
+| `DT_Funde.csv` | 11.7, 12.4 | Funde der Expedition: Ort, Höhe, bis zu drei Inhalte mit Menge, kaputt, Text-Key, riskant |
 
 ## Für die lokale Claude-Session
 
@@ -92,3 +93,15 @@ und sag mir, was du geändert hast. Die Zahlen sind nur Startwerte zum Feintunen
 - **Beute:** `Beute1` und `Beute2` sind Item-Namen aus `DT_Items.csv` (leer = keine). Menge zufällig von `Min` bis
   `Max`: Min + abgerundet(Zufall × (Max − Min + 1)), höchstens Max. Bei Menge 0 fällt nichts.
 - Logik und Tests: `Kollege/Aufgaben_5/Gegner/`.
+
+## Funde: Regeln dazu
+
+- **Immer am selben Ort.** Ein Fund gibt seinen Inhalt **einmal pro Team**, danach ist er leer.
+- **Inhalt1 bis Inhalt3:** Item-Namen aus `DT_Items.csv` (oder Waffen aus `DT_Waffen.csv`), leer = keiner (Menge 0).
+- **Kaputt = true:** Ausrüstung mit einer Zeile in `DT_Abnutzung.csv` startet mit `KaputterFundStart` (Steigeisen 0.9,
+  Waffen über die Zeile `Waffe`). Items ohne Zeile (z.B. Funkgerät, Daunenjacke) sind normal.
+- **TextKey:** Tagebuchseite oder Notiz aus `Strings_DE.csv`, leer = keine. Was mit der Seite passiert (vorlesen,
+  Rucksack), regelt der Story-Fortschritt (`Kollege/Claude_1/`).
+- **Riskant = true:** abseits der Route, bessere Beute.
+- **Ort** ist nur zum Lesen. Felder mit Komma stehen in Anführungszeichen. Die Platzierung ist ein Entwurf.
+- Logik und Tests: `Kollege/Aufgaben_6/Funde/`.

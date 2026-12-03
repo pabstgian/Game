@@ -395,3 +395,30 @@ std::optional<EnemyRow> ParseEnemyRow(const std::vector<std::string>& header, co
     }
     return out;
 }
+
+std::optional<FindRow> ParseFindRow(const std::vector<std::string>& header, const std::string& line)
+{
+    namespace col = csv_columns;
+    const Row row(header, SplitCsvLine(line));
+    FindRow out{};
+
+    const bool ok = row.Valid() &&
+                    row.Text(col::kName, out.name) &&
+                    row.Text(col::kLocation, out.location) &&
+                    row.Number(col::kAltitude, out.altitude) &&
+                    row.Text(col::kContent1, out.item1) &&
+                    row.Number(col::kAmount1, out.amount1) &&
+                    row.Text(col::kContent2, out.item2) &&
+                    row.Number(col::kAmount2, out.amount2) &&
+                    row.Text(col::kContent3, out.item3) &&
+                    row.Number(col::kAmount3, out.amount3) &&
+                    row.Flag(col::kBroken, out.broken) &&
+                    row.Text(col::kTextKey, out.textKey) &&
+                    row.Flag(col::kRisky, out.risky);
+
+    if (!ok)
+    {
+        return std::nullopt;
+    }
+    return out;
+}
