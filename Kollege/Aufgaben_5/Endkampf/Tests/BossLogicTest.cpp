@@ -49,6 +49,8 @@ namespace
         return std::find(attacks.begin(), attacks.end(), attack) != attacks.end();
     }
 
+    BossState StageFive();
+
     void TestHitsPerStage(test::Counter& c, const std::vector<PlayerCountRow>& players)
     {
         if (players.size() < 4)
@@ -63,6 +65,45 @@ namespace
                     std::to_string(one) + " / " + std::to_string(three) + " / " + std::to_string(four));
         PlayerCountRow zero{2, 0.0f, 1.0f, 1.0f};
         test::Check(c, BossHitsPerStage(zero) == 1, "GegnerLeben 0: mindestens 1 Treffer");
+    }
+
+    void TestScaledByDifficulty(test::Counter& c, const std::vector<PlayerCountRow>& players,
+                                const std::vector<DifficultyRow>& difficulties)
+    {
+        const DifficultyRow* easy = test::FindByName(difficulties, "Einsteiger");
+        const DifficultyRow* normal = test::FindByName(difficulties, "Normal");
+        const DifficultyRow* hard = test::FindByName(difficulties, "Expedition");
+        if (players.size() < 4 || !easy || !normal || !hard)
+        {
+            test::Check(c, false, "DT_Spielerzahl.csv und DT_Schwierigkeit.csv: alle Zeilen");
+            return;
+        }
+        const PlayerCountRow& one = RowForPlayers(players, 1);
+        const PlayerCountRow& two = RowForPlayers(players, 2);
+        const PlayerCountRow& four = RowForPlayers(players, 4);
+        test::Check(c, BossHitsPerStage(two, *normal) == 8 && BossHitsPerStage(two, *normal) == BossHitsPerStage(two),
+                    "Normal, 2 Spieler: 8 Treffer pro Stufe (wie ohne Schwierigkeit)");
+        test::Check(c, BossHitsPerStage(one, *easy) == 6, "Einsteiger, 1 Spieler: 6 Treffer (6.4)",
+                    std::to_string(BossHitsPerStage(one, *easy)));
+        test::Check(c, BossHitsPerStage(four, *hard) == 13, "Expedition, 4 Spieler: 13 Treffer (8 × 1.3 × 1.25)",
+                    std::to_string(BossHitsPerStage(four, *hard)));
+        test::Check(c, BossFleeHits(two, *normal) == kBossFleeMinHits && BossFleeHits(four, *hard) == 13 &&
+                           BossFleeHits(one, *easy) == 6,
+                    "Flucht-Treffer: Normal 8, Expedition 4 Spieler 13, Einsteiger 1 Spieler 6");
+
+        // Flucht mit 13 Treffern: 12 reichen nicht, der 13. schon
+        const int fleeHits = BossFleeHits(four, *hard);
+        BossState s = StageFive();
+        s = BossTick(s, 60.0f, fleeHits);
+        for (int i = 0; i < 12; ++i)
+        {
+            s = BossOnHit(s, 13, fleeHits);
+        }
+        const bool notYet = !s.fled;
+        s = BossOnHit(s, 13, fleeHits);
+        test::Check(c, notYet && s.fled, "Expedition, 4 Spieler: flieht erst beim 13. Treffer in Stufe 5");
+        test::Check(c, !BossShouldFlee(s, 0) && BossShouldFlee(BossState{5, 1, 60.0f, 0, 0, 4, 0, false}, 0),
+                    "fleeHits <= 0 zählt als 1");
     }
 
     void TestStages(test::Counter& c)
@@ -213,15 +254,22 @@ namespace
             test::Check(c, silentWhileScreaming && stillLucid && CurrentVoicelineKey(s).empty(),
                         "Stufenwechsel nach " + std::to_string(stage + 1) + ": 2 s Schrei, dann 4 s " + key);
         }
-        s = BossTick(Hits(BossTick(s, 60.0f), 8), 0.0f);
+        // Stufe 5: nach 29.9 s noch nichts, nach 30 s die fünfte, 4 s lang
+        s = BossTick(s, kBossLastVoicelineAtS - 0.1f - s.timeInStage);
+        const bool silentBefore = CurrentVoicelineKey(s).empty();
+        s = BossTick(s, 0.1f);
         heard.push_back(CurrentVoicelineKey(s));
+        s = BossTick(s, kBossLucidTimeS);
+        test::Check(c, silentBefore && CurrentVoicelineKey(s).empty(), "Stufe 5: fünfte Voiceline genau nach 30 s, 4 s lang");
+        s = BossTick(Hits(BossTick(s, 60.0f), 8), 0.0f);
+        test::Check(c, s.fled && CurrentVoicelineKey(s).empty() && s.lucidFor == 0.0f, "Flucht ohne Voiceline");
         std::string all;
         for (const std::string& key : heard)
         {
             all += key + " ";
         }
         test::Check(c, heard == std::vector<std::string>{"VOICELINE_01", "VOICELINE_02", "VOICELINE_03", "VOICELINE_04", "VOICELINE_05"},
-                    "Voicelines der Reihe nach, jede einmal (die fünfte bei der Flucht)", all);
+                    "Voicelines der Reihe nach, jede einmal (die fünfte nach 30 s in Stufe 5)", all);
         test::Check(c, s.voicelinesUsed == 5 && s.fled, "Nach der Flucht: alle 5 Voicelines gebraucht");
 
         bool allInCsv = true;
@@ -302,12 +350,14 @@ int main(int argc, char** argv)
 
     int bad = 0;
     const std::vector<PlayerCountRow> players = test::LoadPlayerCounts(valuesDir, bad);
+    const std::vector<DifficultyRow> difficulties = test::LoadDifficulties(valuesDir, bad);
     const std::vector<std::string> keys = test::LoadStringKeys(textsDir);
     test::Check(counter, !players.empty() && bad == 0 && !keys.empty(), "DT_Spielerzahl.csv und Strings_DE.csv gelesen",
                 valuesDir + ", " + textsDir);
 
     std::cout << "\n== Endkampf: Treffer pro Stufe (13.1) ==\n";
     TestHitsPerStage(counter, players);
+    TestScaledByDifficulty(counter, players, difficulties);
     std::cout << "\n== Endkampf: Stufen, Unverwundbarkeit, Festnageln (13.1, 13.3) ==\n";
     TestStages(counter);
     std::cout << "\n== Endkampf: Flucht (13.4) ==\n";

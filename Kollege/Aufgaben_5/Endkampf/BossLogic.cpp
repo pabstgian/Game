@@ -43,17 +43,44 @@ namespace
         s.fled = true;
         s.pinnedFor = 0.0f;
         s.invulnerableFor = 0.0f;
-        return StartLucidMoment(s, 0.0f);
+        return s;
+    }
+
+    // base × factor, kaufmännisch gerundet, mindestens 1. Negativer Faktor und NaN zählen als 0.
+    int ScaledHits(int base, float factor)
+    {
+        const float hits = static_cast<float>(base) * NonNegative(factor);
+        return std::max(1, static_cast<int>(std::floor(hits + 0.5f)));
+    }
+
+    // Stufe 5: nach 30 s die fünfte Voiceline, falls sie noch nicht kam und er gerade frei ist
+    BossState CheckLastVoiceline(BossState s)
+    {
+        if (s.stage < kBossLastStage || s.voicelinesUsed >= kVoicelineCount || s.invulnerableFor > 0.0f ||
+            s.lucidFor > 0.0f || s.timeInStage + kBossTimerTolerance < kBossLastVoicelineAtS)
+        {
+            return s;
+        }
+        return StartLucidMoment(s, NonNegative(s.timeInStage - kBossLastVoicelineAtS));
     }
 }
 
 int BossHitsPerStage(const PlayerCountRow& players)
 {
-    const float hits = static_cast<float>(kBossBaseHitsPerStage) * NonNegative(players.enemyHealth);
-    return std::max(1, static_cast<int>(std::floor(hits + 0.5f)));
+    return ScaledHits(kBossBaseHitsPerStage, players.enemyHealth);
 }
 
-BossState BossOnHit(BossState s, int hitsPerStage)
+int BossHitsPerStage(const PlayerCountRow& players, const DifficultyRow& difficulty)
+{
+    return ScaledHits(kBossBaseHitsPerStage, NonNegative(players.enemyHealth) * NonNegative(difficulty.enemyHealth));
+}
+
+int BossFleeHits(const PlayerCountRow& players, const DifficultyRow& difficulty)
+{
+    return ScaledHits(kBossFleeMinHits, NonNegative(players.enemyHealth) * NonNegative(difficulty.enemyHealth));
+}
+
+BossState BossOnHit(BossState s, int hitsPerStage, int fleeHits)
 {
     if (s.fled || s.invulnerableFor > 0.0f)
     {
@@ -75,10 +102,10 @@ BossState BossOnHit(BossState s, int hitsPerStage)
         }
         return s;
     }
-    return BossShouldFlee(s) ? Flee(s) : s;
+    return BossShouldFlee(s, fleeHits) ? Flee(s) : s;
 }
 
-BossState BossTick(BossState s, float dt)
+BossState BossTick(BossState s, float dt, int fleeHits)
 {
     const float step = NonNegative(dt);
     s.lucidFor = CountDown(s.lucidFor, step);
@@ -99,7 +126,8 @@ BossState BossTick(BossState s, float dt)
             s = StartLucidMoment(s, NonNegative(leftover));
         }
     }
-    return BossShouldFlee(s) ? Flee(s) : s;
+    s = CheckLastVoiceline(s);
+    return BossShouldFlee(s, fleeHits) ? Flee(s) : s;
 }
 
 BossState BossPinned(BossState s)
@@ -111,10 +139,10 @@ BossState BossPinned(BossState s)
     return s;
 }
 
-bool BossShouldFlee(const BossState& s)
+bool BossShouldFlee(const BossState& s, int fleeHits)
 {
     return !s.fled && s.stage >= kBossLastStage && s.timeInStage + kBossTimerTolerance >= kBossFleeMinTimeS &&
-           s.hitsInStage >= kBossFleeMinHits;
+           s.hitsInStage >= std::max(fleeHits, 1);
 }
 
 std::vector<BossAttack> AvailableAttacks(int stage)
