@@ -9,6 +9,8 @@ Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_3.md`. Gleicher Aufbau wie `
 | `Schwierigkeit/Tests/DifficultyLogicTest.cpp` | Tests mit den echten Werten aus `DT_Schwierigkeit.csv` und `DT_Spielerzahl.csv` | |
 | `Funk/VoiceLogic.h` / `.cpp` | Lautstärke direkt und über Funk, Rauschen, Reichweite | 14.4 |
 | `Funk/Tests/VoiceLogicTest.cpp` | Tests zum Funk, Expedition-Reichweite aus `DT_Schwierigkeit.csv` | |
+| `Kaelte/ColdLogic.h` / `.cpp` | Kälte-Wert, Körperwärme, Wärmen, Tee, steife Finger und Erfrierung | 10.4 |
+| `Kaelte/Tests/ColdLogicTest.cpp` | Tests zur Kälte, Faktoren `Auskuehlen` aus `DT_Schwierigkeit.csv` | |
 | `Tests/ValueTables.h` | Test-Hilfe: liest die Werte-Tabellen | |
 | `run_tests.sh` | Baut und startet alle Tests | |
 
@@ -38,6 +40,8 @@ cl /std:c++17 /EHsc /W4 /utf-8 Schwierigkeit\DifficultyLogic.cpp Schwierigkeit\T
 build\difficulty_test.exe ..\..\Vorbereitung\Werte
 cl /std:c++17 /EHsc /W4 /utf-8 Funk\VoiceLogic.cpp Funk\Tests\VoiceLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\voice_test.exe /Fobuild\
 build\voice_test.exe ..\..\Vorbereitung\Werte
+cl /std:c++17 /EHsc /W4 /utf-8 Kaelte\ColdLogic.cpp Kaelte\Tests\ColdLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\cold_test.exe /Fobuild\
+build\cold_test.exe ..\..\Vorbereitung\Werte
 ```
 
 Die Tests bekommen den Ordner mit den CSV-Dateien als Argument. Ohne Argument suchen sie
