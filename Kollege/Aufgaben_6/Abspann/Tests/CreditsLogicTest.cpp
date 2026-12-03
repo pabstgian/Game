@@ -280,6 +280,44 @@ namespace
                         Describe(keys));
         }
         {
+            // Gleichstand mit vielen Fotos: std::sort sortiert kurze Listen oft per Insertion-Sort und ist dann
+            // zufällig stabil. Erst bei vielen Fotos fällt auf, wenn die Reihenfolge bei gleicher Zeit nicht hält.
+            // 40 automatische und 30 eigene (alle bleiben), Foto i hat die Zeit 100 s × (i mod 3), Eingabe also nicht
+            // nach Zeit sortiert. Erwartet je Zeit: alle automatischen, dann alle eigenen, je in Eingabereihenfolge.
+            constexpr int kTieAutos = 40;
+            constexpr int kTieOwns = 30;
+            constexpr int kTieTimes = 3;
+            std::vector<CreditsPhoto> autos;
+            for (int i = 0; i < kTieAutos; ++i)
+            {
+                const float timeS = 100.0f * static_cast<float>(i % kTieTimes);
+                autos.push_back(CreditsPhoto{timeS, false, "A" + std::to_string(i)});
+            }
+            std::vector<CreditsPhoto> owns;
+            for (int i = 0; i < kTieOwns; ++i)
+            {
+                const float timeS = 100.0f * static_cast<float>(i % kTieTimes);
+                owns.push_back(CreditsPhoto{timeS, true, "E" + std::to_string(i)});
+            }
+            std::vector<std::string> expected;
+            for (int t = 0; t < kTieTimes; ++t)
+            {
+                for (int i = t; i < kTieAutos; i += kTieTimes)
+                {
+                    expected.push_back("A" + std::to_string(i));
+                }
+                for (int i = t; i < kTieOwns; i += kTieTimes)
+                {
+                    expected.push_back("E" + std::to_string(i));
+                }
+            }
+            const std::vector<std::string> keys = PhotoKeys(BuildCredits(autos, owns));
+            test::Check(c, keys == expected,
+                        "Gleiche Zeit bei vielen Fotos (40 automatische, 30 eigene auf 3 Zeiten): je Zeit erst alle "
+                        "automatischen, dann alle eigenen, je in Eingabereihenfolge",
+                        Describe(keys));
+        }
+        {
             const std::vector<CreditsPhoto> autos = {{5.0f, false, "B"}, {5.0f, false, "A"}, {1.0f, false, "C"}};
             const std::vector<std::string> keys = PhotoKeys(BuildCredits(autos, {}));
             const std::vector<std::string> expected = {"C", "B", "A"};
@@ -412,7 +450,8 @@ namespace
             const std::vector<CreditsStep> steps =
                 BuildCredits(MakePhotos(kAutoPhotosPerClimb, 0.0f, 60.0f, "A", false),
                              MakePhotos(own, 1.0f, 50.0f, "E", true));
-            const std::size_t photos = static_cast<std::size_t>(kAutoPhotosPerClimb + std::min(own, 30));
+            const std::size_t photos =
+                static_cast<std::size_t>(kAutoPhotosPerClimb + std::min(own, kMaxOwnCreditsPhotos));
             formula = PhotoCount(steps) == photos && test::Near(TotalDuration(steps), ExpectedDuration(photos));
             detail = std::to_string(own) + " eigene: " + ToString(TotalDuration(steps)) + " s";
         }
@@ -437,9 +476,16 @@ namespace
         test::Check(c, CreditsStepAt(none, kNaN) == kNoCreditsStep && CreditsStepAt(none, kInf) == kNoCreditsStep &&
                            CreditsStepAt({}, 0.0f) == kNoCreditsStep,
                     "NaN, +unendlich und leere Liste: -1");
-        const std::vector<CreditsStep> gaps = {{"Zoom", 20.0f, ""}, {"X", 0.0f, ""}, {"Y", kNaN, ""}, {"Z", 5.0f, ""}};
-        test::Check(c, CreditsStepAt(gaps, 20.0f) == 3 && CreditsStepAt(gaps, 24.0f) == 3,
-                    "Schritte mit Dauer 0 oder NaN werden übersprungen");
+        // Dauern 20, 0, NaN, +unendlich, -unendlich, -5, 5: alle dazwischen zählen 0, Schritt 6 läuft von 20 bis 25 s
+        const std::vector<CreditsStep> gaps = {{"Zoom", 20.0f, ""}, {"X", 0.0f, ""},   {"Y", kNaN, ""}, {"W", kInf, ""},
+                                               {"V", -kInf, ""},    {"U", -5.0f, ""}, {"Z", 5.0f, ""}};
+        test::Check(c, CreditsStepAt(gaps, 0.0f) == 0 && CreditsStepAt(gaps, 19.99f) == 0 &&
+                           CreditsStepAt(gaps, 20.0f) == 6 && CreditsStepAt(gaps, 24.99f) == 6,
+                    "Schritte mit Dauer 0, NaN, +unendlich, -unendlich oder negativ werden übersprungen");
+        test::Check(c, CreditsStepAt(gaps, 25.0f) == kNoCreditsStep && test::Near(TotalDuration(gaps), 25.0f),
+                    "Schritt mit Dauer +unendlich hält den Abspann nicht an: ab 25 s vorbei (-1), TotalDuration 25 s",
+                    "TotalDuration " + ToString(TotalDuration(gaps)) + " s, bei 25 s Schritt " +
+                        std::to_string(CreditsStepAt(gaps, 25.0f)));
 
         const std::vector<CreditsStep> steps = BuildCredits(MakePhotos(kAutoPhotosPerClimb, 0.0f, 60.0f, "A", false),
                                                             MakePhotos(10, 30.0f, 100.0f, "E", true));

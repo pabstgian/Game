@@ -6,6 +6,8 @@
 //
 // Die automatischen Fotos wählt SelectPhotos aus Kollege/Aufgaben_5/Fotos/PhotoLogic.h aus (höchstens 24). Das Spiel
 // gibt hier nur das Ergebnis hinein, BuildCredits wählt selbst keine automatischen Fotos aus.
+// Die id der automatischen Fotos (CreditsPhoto::id) vergibt das Spiel, z.B. den Index des Bildes beim Aufnehmen:
+// PhotoEvent aus Übergabe 5 hat kein id-Feld, und über Typ und Zeit ist ein Foto nicht eindeutig.
 #pragma once
 
 #include <string>
@@ -98,7 +100,10 @@ float TotalDuration(const std::vector<CreditsStep>& steps);
 // Schritt i läuft von seinem Start (inklusiv) bis Start + Dauer (exklusiv); der Start ist die Summe der Dauern davor,
 // gerechnet wie TotalDuration. Beispiel BuildCredits ohne Fotos: 0 bis unter 20 s → 0 (Zoom), 20 bis unter 25 s → 1
 // (Title), 25 bis unter 35 s → 2 (Radio), ab 35 s → kNoCreditsStep.
-// Schritte mit Dauer 0 oder kaputter Dauer (siehe TotalDuration) werden nie geliefert (sie dauern ja nichts).
+// Schritte mit Dauer 0 oder kaputter Dauer (negativ, NaN, +unendlich, -unendlich) zählen wie in TotalDuration als 0
+// und werden nie geliefert; der nächste Schritt beginnt zur selben Zeit. Auch ein Schritt mit +unendlich wird also
+// übersprungen und hält den Abspann nicht für immer an. Beispiel Dauern 20, 0, NaN, +unendlich, -unendlich, -5, 5:
+// 0 bis unter 20 s → 0, 20 bis unter 25 s → 6, ab 25 s → kNoCreditsStep (TotalDuration 25 s).
 // Negative Zeit (auch -unendlich) zählt als 0. Zeit >= TotalDuration(steps), +unendlich, NaN oder leere Liste:
 // kNoCreditsStep (-1). Indizes über dem grössten int werden nie geliefert (so viele Schritte gibt es nicht).
 int CreditsStepAt(const std::vector<CreditsStep>& steps, float elapsedS);
