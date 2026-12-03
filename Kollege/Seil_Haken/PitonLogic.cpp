@@ -5,8 +5,13 @@
 #include <algorithm>
 #include <cmath>
 
-Piton NewPiton(float randomValue01)
+Piton NewPiton(float randomValue01, bool brittleRock)
 {
+    if (brittleRock)
+    {
+        return Piton{kBrittleRockFalls, false};
+    }
+
     // NaN und Werte ausserhalb 0..1 abfangen (NaN besteht den Vergleich >= 0 nicht)
     float r = randomValue01;
     if (!(r >= 0.0f))
@@ -37,6 +42,11 @@ bool PitonBroke(const Piton& p)
     return p.fallsLeft <= 0;
 }
 
+bool PitonHoldsFall(const Piton& before)
+{
+    return before.fallsLeft >= 1;
+}
+
 bool PitonWarning(const Piton& p)
 {
     return !PitonBroke(p) && (p.bent || p.fallsLeft <= kWarningFallsLeft);
@@ -44,7 +54,12 @@ bool PitonWarning(const Piton& p)
 
 bool CanPlacePiton(int pitonsHeld, bool onRockOrCrack)
 {
-    return onRockOrCrack && pitonsHeld >= 0 && pitonsHeld < kMaxPitonsPerPerson;
+    return onRockOrCrack && pitonsHeld > 0;
+}
+
+bool CanTakePiton(int pitonsHeld)
+{
+    return pitonsHeld >= 0 && pitonsHeld < kMaxPitonsPerPerson;
 }
 
 bool CanRemovePiton(bool isLastInRope)

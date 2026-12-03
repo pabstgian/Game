@@ -66,3 +66,9 @@ Die Build-Ausgaben landen in `build/` (wird von Git ignoriert).
   oder einem `FRandomStream` auf dem Server.
 - **Ausschlagen allein:** Im Solo-Test gibt es kein Seil. Dann sollte man `CanRemovePiton(true)` übergeben,
   denn man ist selbst der Letzte.
+- **Setzen und Ausschlagen (seit Übergabe 5):** Setzen braucht mindestens 1 Haken im Vorrat
+  (`CanPlacePiton(pitonsHeld, onRockOrCrack)`). Ausschlagen geht nur mit
+  `CanRemovePiton(isLastInRope) && CanTakePiton(pitonsHeld)`, also nicht mit vollem Vorrat (8).
+- **Sturz in den Haken:** zuerst `PitonHoldsFall(haken)` mit dem Haken **vor** dem Sturz fragen, dann
+  `ApplyFall`. Der Sturz, der den Haken auf 0 bringt, wird noch gefangen. Danach ist der Haken weg.
+- **Brüchiger Fels:** `NewPiton(zufall, true)` gibt immer einen Haken mit 1 Sturz. Ohne zweiten Wert wie bisher.

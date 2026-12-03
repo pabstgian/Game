@@ -48,6 +48,19 @@ namespace
                     "NaN ergibt einen gültigen Haken (kMinFalls)");
         test::Check(c, !NewPiton(0.0f).bent && !NewPiton(1.0f).bent, "Neuer Haken ist nie verbogen");
 
+        // Brüchiger Fels (Übergabe 5, Teil A): immer 1 Sturz, egal welcher Zufall
+        {
+            const Piton p = NewPiton(1.0f, true);
+            test::Check(c, p.fallsLeft == kBrittleRockFalls && p.fallsLeft == 1 && !p.bent,
+                        "NewPiton(1.0, brüchig): fallsLeft = 1, nicht verbogen", ToString(p));
+        }
+        test::Check(c, NewPiton(0.0f, true).fallsLeft == 1 && NewPiton(0.5f, true).fallsLeft == 1 &&
+                           NewPiton(std::numeric_limits<float>::quiet_NaN(), true).fallsLeft == 1,
+                    "NewPiton(..., brüchig): bei 0.0, 0.5 und NaN immer 1 Sturz");
+        test::Check(c, NewPiton(1.0f, false).fallsLeft == 3 && NewPiton(1.0f).fallsLeft == 3,
+                    "NewPiton(1.0, false) und NewPiton(1.0) ohne zweiten Wert: wie bisher 3 Stürze");
+        test::Check(c, PitonWarning(NewPiton(1.0f, true)), "Haken in brüchigem Fels warnt sofort (hält nur 1 Sturz)");
+
         constexpr int kChoices = kMaxFalls - kMinFalls + 1;
         int count[kChoices] = {};
         bool allInRange = true;
@@ -128,21 +141,50 @@ namespace
             test::Check(c, warnedBefore && PitonBroke(p), "Haken mit 1 Sturz: warnt schon vorher, ist nach dem ersten gerissen",
                         ToString(p));
         }
+
+        // Fängt der Haken den Sturz noch? (Übergabe 5, Teil A: der letzte Sturz wird noch gefangen)
+        test::Check(c, PitonHoldsFall(Piton{1, true}), "PitonHoldsFall(fallsLeft = 1): true (letzter Sturz wird gefangen)");
+        test::Check(c, PitonHoldsFall(Piton{3, false}), "PitonHoldsFall(fallsLeft = 3): true");
+        test::Check(c, !PitonHoldsFall(Piton{0, true}), "PitonHoldsFall(fallsLeft = 0): false (Haken ist weg)");
+        test::Check(c, !PitonHoldsFall(Piton{-1, true}), "PitonHoldsFall(fallsLeft = -1): false (ungültig)");
+        {
+            // Haken mit 2 Stürzen: zwei Stürze werden gefangen, der dritte nicht
+            Piton p = NewPiton(0.5f);
+            const bool first = PitonHoldsFall(p);
+            p = ApplyFall(p);
+            const bool second = PitonHoldsFall(p);
+            p = ApplyFall(p);
+            const bool third = PitonHoldsFall(p);
+            test::Check(c, first && second && !third && PitonBroke(p),
+                        "Haken mit 2 Stürzen: fängt den 1. und 2. Sturz, den 3. nicht mehr", ToString(p));
+        }
     }
 
     void TestPlaceAndRemove(test::Counter& c)
     {
-        // Aus der Übergabe-Tabelle
-        test::Check(c, !CanPlacePiton(8, true), "CanPlacePiton(8, true): false (Vorrat voll)");
+        // Aus der Übergabe-Tabelle (Übergabe 1), angepasst in Übergabe 5, Teil A
+        test::Check(c, CanPlacePiton(8, true), "CanPlacePiton(8, true): true (8 Haken im Vorrat)");
         test::Check(c, !CanPlacePiton(7, false), "CanPlacePiton(7, false): false (kein Fels)");
         test::Check(c, CanPlacePiton(7, true), "CanPlacePiton(7, true): true");
         test::Check(c, !CanRemovePiton(false), "CanRemovePiton(false): false");
         test::Check(c, CanRemovePiton(true), "CanRemovePiton(true): true");
 
         // Zusätzlich
-        test::Check(c, CanPlacePiton(0, true), "CanPlacePiton(0, true): true (wie in der Tabelle, siehe offene Frage)");
-        test::Check(c, !CanPlacePiton(9, true), "CanPlacePiton(9, true): false");
+        test::Check(c, !CanPlacePiton(0, true), "CanPlacePiton(0, true): false (kein Haken im Vorrat)");
+        test::Check(c, CanPlacePiton(1, true), "CanPlacePiton(1, true): true (der letzte Haken)");
+        test::Check(c, CanPlacePiton(9, true), "CanPlacePiton(9, true): true (keine Grenze nach oben)");
         test::Check(c, !CanPlacePiton(-1, true), "CanPlacePiton(-1, true): false (ungültig)");
+        test::Check(c, !CanPlacePiton(0, false), "CanPlacePiton(0, false): false");
+
+        // Einstecken beim Ausschlagen (Übergabe 5, Teil A)
+        test::Check(c, CanTakePiton(7), "CanTakePiton(7): true (danach 8)");
+        test::Check(c, !CanTakePiton(8), "CanTakePiton(8): false (Vorrat voll)");
+        test::Check(c, CanTakePiton(0), "CanTakePiton(0): true");
+        test::Check(c, !CanTakePiton(9), "CanTakePiton(9): false");
+        test::Check(c, !CanTakePiton(-1), "CanTakePiton(-1): false (ungültig)");
+        test::Check(c, CanRemovePiton(true) && CanTakePiton(kMaxPitonsPerPerson - 1) &&
+                           !(CanRemovePiton(true) && CanTakePiton(kMaxPitonsPerPerson)),
+                    "Ausschlagen = CanRemovePiton && CanTakePiton: mit vollem Vorrat nicht möglich");
     }
 }
 
