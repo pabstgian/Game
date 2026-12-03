@@ -34,20 +34,24 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: API-Check (Mini-Anfrage mit dem Schlüssel, kostet fast nichts)
+      - name: API-Check (Mini-Anfragen mit dem Schlüssel, kosten fast nichts)
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           echo "Schlüssel-Länge: ${#ANTHROPIC_API_KEY} Zeichen, Anfang: ${ANTHROPIC_API_KEY:0:10}"
-          case "$ANTHROPIC_API_KEY" in *" "*|*$'\n'*|*$'\r'*) echo "WARNUNG: Leerzeichen oder Zeilenumbruch im Schlüssel";; esac
-          code=$(curl -s -o resp.json -w "%{http_code}" https://api.anthropic.com/v1/messages \
-            -H "x-api-key: $ANTHROPIC_API_KEY" \
-            -H "anthropic-version: 2023-06-01" \
-            -H "content-type: application/json" \
-            -d '{"model":"claude-opus-5-5","max_tokens":16,"messages":[{"role":"user","content":"Hallo"}]}')
-          echo "HTTP-Status: $code"
-          jq -r '"Fehlertyp: " + (.error.type // "keiner"), "Meldung: " + (.error.message // (.content[0].text // "-"))' resp.json || cat resp.json
+          for mt in 16 8000 32000 64000; do
+            curl -s -N https://api.anthropic.com/v1/messages \
+              -H "x-api-key: $ANTHROPIC_API_KEY" \
+              -H "anthropic-version: 2023-06-01" \
+              -H "content-type: application/json" \
+              -d "{\"model\":\"claude-opus-5-5\",\"max_tokens\":$mt,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"Sag nur: ok\"}]}" > resp.txt
+            if grep -q '"type":"error"\|"type": "error"' resp.txt; then
+              echo "max_tokens=$mt: FEHLER $(grep -o '"message":"[^"]*"' resp.txt | head -1)"
+            else
+              echo "max_tokens=$mt: ok"
+            fi
+          done
 
       - name: Run Claude Code
         id: claude
