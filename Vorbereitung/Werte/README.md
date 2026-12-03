@@ -14,6 +14,7 @@ Diese CSV-Dateien sind **Startwerte zum Feintunen**, keine fertigen Zahlen. Sie 
 | `DT_Gegner.csv` | 9.1 bis 9.5 | Leben, Schaden, Tempo, Wahrnehmung, Angriffsabstand und Beute pro Gegner (Sturzflieger, Felskrabbler, Seilnager, Nest) |
 | `DT_Funde.csv` | 11.7, 12.4 | Funde der Expedition: Ort, Höhe, bis zu drei Inhalte mit Menge, kaputt, Text-Key, riskant |
 | `DT_Lagerkiste.csv` | 6.3, 11 | Inhalt der Lager-Kiste pro Lager (0 = Start bis 4) auf Normal |
+| `DT_Nester.csv` | 9.5 | Pro Nest: Ort, Höhe, welcher Gegner kommt, wie viele höchstens aktiv, Intervall, Beute-Faktor |
 
 ## Für die lokale Claude-Session
 
@@ -47,6 +48,9 @@ und sag mir, was du geändert hast. Die Zahlen sind nur Startwerte zum Feintunen
 
 - **Schwierigkeit über den Berg, nicht über die Ausdauer:** Die Ausdauer bleibt überall gleich. Wie schwer es ist, entscheidet der Abstand zwischen Rastplätzen. Schon unten eher wenige, damit man sich nicht an ständige Pausen gewöhnt. Das Spiel soll von Anfang an relativ schwierig sein. Nach oben werden natürliche Rastplätze noch seltener. Vorsprünge und Überhänge müssen natürlich aussehen und zum Berg gehören (Gesteinsbänder, Absätze, Risse), nie wie hingestellte Plattformen. Wo es keinen Vorsprung gibt, rastet man selbst: Haken in Risse und Lücken schlagen und sich mit dem Karabiner einhängen, oder sich an einem selbst befestigten Fixseil einhängen. Haken sind knapp und können im Lager hergestellt werden.
 - **Erholung am Karabiner (5 pro Sekunde)** gilt auch, wenn man sich an einem Fixseil einhängt.
+- **Steigklemme:** 2.5 m/s (fünfmal so schnell wie Klettern), 1 Ausdauer pro Sekunde. 120 m dauern 48 s.
+- **Harpunen-Leine:** Quergang 1 m/s und 2 Ausdauer pro Sekunde (Zeile `Quergang`), Schiessen geht dabei nicht.
+  Enterhaken einmalig 5 (Zeile `Enterhaken`).
 - **Spürbare Schwellen (Schritt 1.7):**
 
 | Ausdauer | Was man spürt |
@@ -88,9 +92,15 @@ und sag mir, was du geändert hast. Die Zahlen sind nur Startwerte zum Feintunen
 - **Leben und Schaden** gelten für Normal mit 1 bis 2 Spielern. Skaliert wird mit `GegnerLeben` und `GegnerSchaden`
   aus `DT_Schwierigkeit.csv` und `DT_Spielerzahl.csv` (Sturzflieger auf Expedition mit 4 Spielern: 60 × 1.25 × 1.3 = 97.5 Leben).
 - **Seilnager:** `Schaden` ist der Seil-Schaden pro Sekunde Nagen. Ein Seil (auch Fixseil und Leine) reisst bei
-  **10 Seil-Schaden**. Seilschutz halbiert ihn (`Wert` 0.5 in `DT_Items.csv`).
-- **Nest:** `Schaden` 0, `Tempo` 0 (bewegt sich nicht). Spawnt alle 20 s einen Gegner, höchstens 3 gleichzeitig.
-  Zerstört gibt es seine Beute frei.
+  **10 Seil-Schaden**. Seilschutz halbiert ihn (`Wert` 0.5 in `DT_Items.csv`). Der Seil-Schaden skaliert nur mit
+  `GegnerSchaden` aus `DT_Schwierigkeit.csv`, **nicht** mit der Spielerzahl (Expedition: 1.25 pro s, reisst nach 8 s).
+  Er bleibt am Seil, bis es im Lager repariert wird, und ist unabhängig von der Seil-Abnutzung in `DT_Abnutzung.csv`.
+- **Felskrabbler:** Innerhalb seiner `Wahrnehmung` (8 m) sieht man die violetten Adern im Spalt.
+- **Nest:** `Schaden` 0, `Tempo` 0 (bewegt sich nicht). Was es spawnt, wie viele höchstens aktiv sind und wie oft,
+  steht pro Nest in `DT_Nester.csv` (ohne Zeile: alle 20 s, höchstens 3). Zerstört gibt es seine Beute frei:
+  Beute der Zeile `Nest` mal `BeuteFaktor` (grosse Nester 2).
+- **Endgegner (Elias):** 8 Treffer pro Stufe und 8 Treffer für die Flucht in Stufe 5, beides mal `GegnerLeben` aus
+  `DT_Spielerzahl.csv` und `DT_Schwierigkeit.csv`, gerundet (Expedition mit 4 Spielern: 13).
 - **Beute:** `Beute1` und `Beute2` sind Item-Namen aus `DT_Items.csv` (leer = keine). Menge zufällig von `Min` bis
   `Max`: Min + abgerundet(Zufall × (Max − Min + 1)), höchstens Max. Bei Menge 0 fällt nichts.
 - Logik und Tests: `Kollege/Aufgaben_5/Gegner/`.
@@ -116,3 +126,27 @@ und sag mir, was du geändert hast. Die Zahlen sind nur Startwerte zum Feintunen
 - **Spielerzahl:** vorerst keine Anpassung.
 - **Hineinlegen:** Was ein Spieler in die Kiste legt, bleibt in **diesem** Lager.
 - Logik und Tests: `Kollege/Aufgaben_6/Lager/`.
+
+## Nester: Regeln dazu
+
+- **Eine Zeile pro Nest.** `Name` ist der Row Name, `Ort` nur zum Lesen, `Hoehe` in m.
+- **Gegner:** Name aus `DT_Gegner.csv` (nicht `Nest`). **MaxAktiv:** höchstens so viele gleichzeitig.
+  **Intervall:** Sekunden zwischen zwei Spawns. Ist das Maximum erreicht, spawnt das Nest sofort, sobald einer weg ist.
+- **BeuteFaktor:** 1 normal, 2 für grosse, gut bewachte Nester (Höhle, Beat, Sturmzone).
+- Die Platzierung ist ein Entwurf (passend zu `Berg_Plan.md` und `DT_Funde.csv`).
+- Logik und Tests: `Kollege/Aufgaben_5/Gegner/`.
+
+## Naturgefahren: wie oft
+
+Chance pro Minute (Echtzeit), die Wetter-Regie verhindert trotzdem Häufungen (höchstens 2 gleichzeitig, danach 60 s
+Pause, 30 s Schutz nach Respawn):
+
+| Gefahr | Chance pro Minute | Wo | Tageszeit |
+|---|---|---|---|
+| Steinschlag | 6 % | unter 3100 m | × 1.5 von 13 bis 18 Uhr, × 0.5 nachts |
+| Eisbruch | 4 % | ab 3100 m | × 1.5 von 10 bis 17 Uhr, × 0.5 nachts |
+| Lawine | 2 % | ab 2800 m | egal; × 3 in den 30 min nach einem Sturm |
+| Beben | nie zufällig | – | nur Story oder Endgegner |
+
+- **Nacht** wie in `Kollege/Aufgaben_6/Tageszeit/DayTimeLogic.h`: 20:30 bis 05:30.
+- Logik und Tests: `Kollege/Aufgaben_5/Wetter/` (`HazardChancePerMinute`, `HazardStarts`).

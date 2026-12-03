@@ -31,9 +31,9 @@ Teil A (Haken-Korrekturen) steckt in den bestehenden Dateien von `Kollege/Seil_H
 
 Alle einstellbaren Werte stehen als `constexpr` oben in den Headern.
 
-**Sturz:** `FallDistance` → `ClassifyFall`. Hält das Seil, gibt `CaughtFallDamage` den Schaden (hart: 5). Nur bei
-`IsHardFall` wird der Haken belastet (`PitonHoldsFall`, dann `ApplyFall`) und das Seil nutzt sich ab
-(`WearAfterUse` mit der Zeile `Seil`). Hält das Seil nicht, gibt `ImpactDamage(freierFall, schirmOffen)` den
+**Sturz:** `FallDistance` → `ClassifyFall`. Hält das Seil, gibt `CaughtFallDamage` den Schaden (hart: 5). Bei
+`LoadsPiton` (mittel und hart) wird der Haken belastet (`PitonHoldsFall`, dann `ApplyFall`). Nur bei `IsHardFall`
+nutzt sich das Seil ab (`WearAfterUse` mit der Zeile `Seil`). Hält das Seil nicht, gibt `ImpactDamage(freierFall, schirmOffen)` den
 Schaden. Ob der Schirm offen ist, entscheidet das Spiel: Schirm im Inventar, Spieler löst aus und
 `ParachuteCanOpen(freierFall)`.
 
@@ -56,12 +56,18 @@ arbeiten. Pro Gegner ein Zustand (`DiverState`, `CrawlerState`, `GnawerState`, `
 `zustand = Next(zustand, inputs, dt, zeile)`. Das Spiel reagiert auf Zustandswechsel: z.B. Schrei beim Wechsel nach
 `Warning`, Spieler packen bei `Grabbing`, Griff abbrechen bei `Attacking`, Gegner spawnen bei `spawnNow`.
 Abstände in den Inputs: negativ heisst „keiner da“ (`kNone`). Seil-Schaden: `ropeDamageThisTick` pro Seil
-zusammenzählen und `RopeSnaps` fragen. Beute: `RollLoot(zeile, zufall1, zufall2)`.
+zusammenzählen und `RopeSnaps` fragen. Der Schaden bleibt am Seil, bis es im Lager repariert wird
+(`RepairRopeDamage`). Beim Seilnager skaliert `ScaledEnemyRow` den Seil-Schaden nur mit der Schwierigkeit
+(`GnawerRopeDamagePerSec`). Felskrabbler: violette Adern zeigen, solange `CrawlerVeinsVisible` true ist.
+Nester: Werte pro Nest aus `Vorbereitung/Werte/DT_Nester.csv` (`NestRow`, `ParseNestRow`), dann
+`Next(zustand, inputs, dt, nestZeile)`. Beute: `RollLoot(zeile, zufall1, zufall2)`, beim Nest
+`RollNestLoot(zeileNest, nestZeile, zufall1, zufall2)`.
 
-**Endkampf:** Start mit `BossState{}` (Stufe 1). `hitsPerStage = BossHitsPerStage(zeileSpielerzahl)` einmal zu
-Beginn. Pro Treffer `BossOnHit`, pro Tick `BossTick`, Harpune trifft: `BossPinned`. Das Spiel reagiert auf
+**Endkampf:** Start mit `BossState{}` (Stufe 1). `hitsPerStage = BossHitsPerStage(zeileSpielerzahl, zeileSchwierigkeit)` und
+`fleeHits = BossFleeHits(zeileSpielerzahl, zeileSchwierigkeit)` einmal zu Beginn. Pro Treffer
+`BossOnHit(s, hitsPerStage, fleeHits)`, pro Tick `BossTick(s, dt, fleeHits)`, Harpune trifft: `BossPinned`. Das Spiel reagiert auf
 Änderungen: `stage` steigt → Aufschrei und Verwandlung (`BossScale`), `CurrentVoicelineKey` wird nicht leer →
-Voiceline abspielen, `fled` → Flucht mit den Sturzfliegern. Angreifen nur bei `BossCanAttack`, Auswahl aus
+Voiceline abspielen (die fünfte 30 s nach Beginn von Stufe 5), `fled` → Flucht ohne Voiceline mit den Sturzfliegern. Angreifen nur bei `BossCanAttack`, Auswahl aus
 `AvailableAttacks(stage)`, Abklingzeiten mal `AttackCooldownFactor(stage)`.
 
 **Funk-Regie:** Das Spiel merkt sich die gespielten Keys (`played`) und die Zeit seit dem letzten Funk (egal
@@ -73,12 +79,15 @@ Drohungen löst Gian selbst mit ihrem Key aus.
 
 **Fotos:** Bei jedem Ereignis macht das Spiel ein Bild und merkt sich `MakePhotoEvent(typ, zeit)` (Typen als
 Konstanten `kPhoto...` in `PhotoLogic.h`, Rettung in letzter Sekunde nur bei `IsLastSecondRescue(ausdauer)`).
-Am Ende liefert `SelectPhotos(alle)` die automatischen Fotos für den Abspann, nach Zeit sortiert. Eigene Fotos
+Am Ende liefert `SelectPhotos(alle)` die automatischen Fotos für den Abspann, nach Zeit sortiert. Lager-Fotos
+zählen nicht zum Limit von 3 pro Typ: jedes Lager einmal (bis 4). Eigene Fotos
 kommen ungefiltert dazu.
 
 **Wetter:** Läuft kein Sturm, fragt das Spiel regelmässig `StormStarts(höhe, schwierigkeit, zufall, abstand)`. Beginnt
-einer, dauert er `StormDurationS(schwierigkeit)`. Gefahren: vor dem Auslösen `CanStartHazard(zustand, seitRespawn)`,
-dann `HazardStarted`, am Ende `HazardEnded`, pro Tick `HazardTick`.
+einer, dauert er `StormDurationS(schwierigkeit)`. Gefahren: regelmässig pro Gefahr
+`HazardStarts(gefahr, höhe, uhrzeit, zufall, abstand, seitSturmende)`, ausgelöst nur bei
+`CanStartHazard(zustand, seitRespawn)`, dann `HazardStarted`, am Ende `HazardEnded`, pro Tick `HazardTick`.
+Beben kommen nie zufällig, nur aus der Story oder vom Endgegner.
 
 ## Tests starten
 
