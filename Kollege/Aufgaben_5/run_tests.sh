@@ -38,6 +38,7 @@ run_test enemy_test "$VALUES_DIR" Gegner/EnemyLogic.cpp Gegner/Tests/EnemyLogicT
 run_test boss_test "$VALUES_DIR $TEXTS_DIR" Endkampf/BossLogic.cpp Endkampf/Tests/BossLogicTest.cpp "$DIFFICULTY_LOGIC" "$CSV_ROWS"
 run_test radio_director_test "$TEXTS_DIR" Funk_Regie/RadioDirectorLogic.cpp Funk_Regie/Tests/RadioDirectorLogicTest.cpp "$CSV_ROWS"
 run_test photo_test "" Fotos/PhotoLogic.cpp Fotos/Tests/PhotoLogicTest.cpp
+run_test weather_test "$VALUES_DIR" Wetter/WeatherDirectorLogic.cpp Wetter/Tests/WeatherDirectorLogicTest.cpp "$DIFFICULTY_LOGIC" "$CSV_ROWS"
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."

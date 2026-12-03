@@ -1,4 +1,4 @@
-# Übergabe 5: Haken, Sturz, Fixseil, Respawn, Leine, Gegner, Endkampf, Funk-Regie, Fotos
+# Übergabe 5: Haken, Sturz, Fixseil, Respawn, Leine, Gegner, Endkampf, Funk-Regie, Fotos, Wetter
 
 Logik für SEILSCHAFT, ohne Unreal Engine. Reines C++17, keine fremden Bibliotheken.
 Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_5.md`. Gleicher Aufbau wie `Kollege/Aufgaben_4/`.
@@ -22,6 +22,8 @@ Teil A (Haken-Korrekturen) steckt in den bestehenden Dateien von `Kollege/Seil_H
 | `Funk_Regie/Tests/RadioDirectorLogicTest.cpp` | Tests mit den Keys aus `Strings_DE.csv` | |
 | `Fotos/PhotoLogic.h` / `.cpp` | Automatische Fotos: Punkte pro Ereignis, Auswahl für den Abspann | 8.10 |
 | `Fotos/Tests/PhotoLogicTest.cpp` | Tests zur Auswahl | |
+| `Wetter/WeatherDirectorLogic.h` / `.cpp` | Wetter-Regie (optional): Sturm-Chance und -Dauer, Gefahren nie gehäuft, Schutz nach Respawn | 10.6 |
+| `Wetter/Tests/WeatherDirectorLogicTest.cpp` | Tests mit `DT_Schwierigkeit.csv` | |
 | `Tests/Tables.h` | Test-Hilfe: liest weitere Werte-Tabellen (baut auf `Aufgaben_4/Tests/Tables.h` auf) | |
 | `Tests/StringKeys.h` | Test-Hilfe: liest alle Keys aus `Vorbereitung/Texte/Strings_DE.csv` | |
 | `run_tests.sh` | Baut und startet alle Tests | |
@@ -74,6 +76,10 @@ Konstanten `kPhoto...` in `PhotoLogic.h`, Rettung in letzter Sekunde nur bei `Is
 Am Ende liefert `SelectPhotos(alle)` die automatischen Fotos für den Abspann, nach Zeit sortiert. Eigene Fotos
 kommen ungefiltert dazu.
 
+**Wetter:** Läuft kein Sturm, fragt das Spiel regelmässig `StormStarts(höhe, schwierigkeit, zufall, abstand)`. Beginnt
+einer, dauert er `StormDurationS(schwierigkeit)`. Gefahren: vor dem Auslösen `CanStartHazard(zustand, seitRespawn)`,
+dann `HazardStarted`, am Ende `HazardEnded`, pro Tick `HazardTick`.
+
 ## Tests starten
 
 Linux, macOS oder Windows mit MSYS2 / Git Bash, im Ordner `Kollege/Aufgaben_5`:
@@ -108,6 +114,8 @@ cl /std:c++17 /EHsc /W4 /utf-8 Funk_Regie\RadioDirectorLogic.cpp Funk_Regie\Test
 build\radio_director_test.exe ..\..\Vorbereitung\Texte
 cl /std:c++17 /EHsc /W4 /utf-8 Fotos\PhotoLogic.cpp Fotos\Tests\PhotoLogicTest.cpp /Febuild\photo_test.exe /Fobuild\
 build\photo_test.exe
+cl /std:c++17 /EHsc /W4 /utf-8 Wetter\WeatherDirectorLogic.cpp Wetter\Tests\WeatherDirectorLogicTest.cpp ..\Aufgaben_3\Schwierigkeit\DifficultyLogic.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\weather_test.exe /Fobuild\
+build\weather_test.exe ..\..\Vorbereitung\Werte
 ```
 
 Die Tests bekommen den Ordner mit den CSV-Dateien als Argument (`respawn_test` und `photo_test` brauchen keinen, `boss_test` zusätzlich
