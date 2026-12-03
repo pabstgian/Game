@@ -1,0 +1,53 @@
+# Seil und Haken: reine C++-Logik
+
+Logik für SEILSCHAFT, ohne Unreal Engine. Reines C++17, keine fremden Bibliotheken.
+Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_Phase3_4.md`.
+
+| Datei | Inhalt | Schritt |
+|---|---|---|
+| `RopeLogic.h` / `.cpp` | Abstandsregel (Korrektur) und Festkrallen | 3.2, 3.3 |
+| `Tests/RopeLogicTest.cpp` | Tests zum Seil | |
+| `Tests/TestUtil.h` | Kleine Test-Hilfe (zählt bestanden/fehlgeschlagen) | |
+| `run_tests.sh` | Baut und startet alle Tests | |
+
+Alle einstellbaren Werte stehen als `constexpr` oben in den Headern.
+
+## Tests starten
+
+Linux, macOS oder Windows mit MSYS2 / Git Bash:
+
+```bash
+./run_tests.sh
+```
+
+Mit clang statt g++:
+
+```bash
+CXX=clang++ ./run_tests.sh
+```
+
+Von Hand (ein Test):
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic RopeLogic.cpp Tests/RopeLogicTest.cpp -o build/rope_test
+./build/rope_test
+```
+
+Windows mit Visual Studio (in der „Developer Command Prompt“, im Ordner `Kollege/Seil_Haken`):
+
+```
+mkdir build
+cl /std:c++17 /EHsc /W4 /utf-8 RopeLogic.cpp Tests\RopeLogicTest.cpp /Febuild\rope_test.exe /Fobuild\
+build\rope_test.exe
+```
+
+Jeder Test gibt `[OK]` oder `[FEHLER]` pro Fall aus und endet mit Exit-Code 0, wenn alles bestanden ist.
+Die Build-Ausgaben landen in `build/` (wird von Git ignoriert).
+
+## Hinweise für die Anbindung in Unreal
+
+- **Einheiten:** Die Logik rechnet in Metern. Unreal rechnet in Zentimetern. Entweder `FVector` durch 100 teilen
+  oder `maxLength` in Zentimetern übergeben (`1000.0f`). Die Rechnung funktioniert in jeder Einheit.
+- **`ComputeRopeCorrection` korrigiert nur B.** Wer gezogen wird, entscheidet der Aufrufer. Für „beide ziehen
+  sich gegenseitig“ kann man B die halbe Korrektur geben und A die halbe Korrektur aus
+  `ComputeRopeCorrection(posB, posA, ...)`.
