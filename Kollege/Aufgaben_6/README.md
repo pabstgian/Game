@@ -55,7 +55,7 @@ bauen, dann pro Lager `TakeFromCrate` und `PutIntoCrate`. Inventarplätze und Ge
 (`Kollege/Aufgaben_2/`).
 
 **Gleitschirm:** `CanOpenGlider(freierFall, luftDarunter, zusammengelegt, abnutzung)`, im Flug
-`GlideForwardSpeed(wind)` pro Bild, `LandGlider(fläche)` bei der Landung. Danach erst im Lager wieder zusammenlegen
+`GlideForwardSpeed(wind)` pro Bild, `LandGlider(fläche, abnutzung)` bei der Landung. Danach erst im Lager wieder zusammenlegen
 (`CanRepackGlider`, `kGliderRepackTimeS`).
 
 **Seil-Reihenfolge:** `IsLastInRope(spieler, hoehen, lebt)` an `CanRemovePiton` aus `Kollege/Seil_Haken/` geben.
