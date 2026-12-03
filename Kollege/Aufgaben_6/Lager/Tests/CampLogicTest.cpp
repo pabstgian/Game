@@ -6,12 +6,16 @@
 #include "../../Tests/Tables.h"
 #include "../../../Seil_Haken/Tests/TestUtil.h"
 
+#include <cstddef>
 #include <fstream>
+#include <iostream>
 #include <limits>
 #include <map>
+#include <optional>
 #include <set>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace
@@ -499,18 +503,21 @@ namespace
             }
             test::Check(c, got == 2 && crate.count(kBar) == 0, "Lager 1 Expedition, 4 Spieler: nur 2 bekommen einen Energieriegel");
         }
-        // Biwakschachteln auf dem Weg nach oben
+        // Biwakschachteln auf dem Weg nach oben, Ablauf wie in CampLogic.h empfohlen: beim Start prüfen, erst nach
+        // der fertigen Rast eintragen und die Wirkung anwenden (passives Wärmen durch ColdLogic hier weggelassen)
         {
             std::set<std::string> used;
             float warmth = 30.0f;
-            const bool firstRest = MarkShelterUsed(used, "Schachtel_Rippe");
+            const bool firstStart = CanRestInShelter("Schachtel_Rippe", used);
+            const bool firstRest = MarkShelterUsed(used, "Schachtel_Rippe");   // nach 30 s ohne Abbruch
             warmth = RestInShelter(warmth).warmth;
             const float afterFirst = warmth;
             const bool again = CanRestInShelter("Schachtel_Rippe", used);
-            const bool secondRest = MarkShelterUsed(used, "Schachtel_Grat");
+            const bool secondStart = CanRestInShelter("Schachtel_Grat", used);
+            const bool secondRest = MarkShelterUsed(used, "Schachtel_Grat");   // nach 30 s ohne Abbruch
             warmth = RestInShelter(warmth).warmth;
-            test::Check(c, firstRest && test::Near(afterFirst, 80.0f) && !again && secondRest && warmth == 100.0f &&
-                               used.size() == 2,
+            test::Check(c, firstStart && firstRest && test::Near(afterFirst, 80.0f) && !again && secondStart &&
+                               secondRest && warmth == 100.0f && used.size() == 2,
                         "Ablauf: Wärme 30 -> Rast -> 80, dieselbe Schachtel nicht mehr, nächste Schachtel -> 100");
         }
     }

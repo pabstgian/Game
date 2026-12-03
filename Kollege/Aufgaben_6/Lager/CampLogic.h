@@ -8,8 +8,9 @@
 // ändern das übergebene Set bzw. Kiste und Inventar (wie Craft in Kollege/Aufgaben_4/Herstellen/CraftingLogic.h).
 //
 // So hält das Spiel den Zustand (alles in Unreal, z.B. im GameState):
-//   - std::set<std::string> der Schachteln, in denen das Team schon gerastet hat. Ein neuer Lauf beginnt mit einem
-//     leeren Set, ein Respawn leert es nicht ("einmal pro Lauf").
+//   - std::set<std::string> der Schachteln, in denen das Team schon fertig gerastet hat (eingetragen erst nach der
+//     vollen Rast, siehe MarkShelterUsed). Ein neuer Lauf beginnt mit einem leeren Set, ein Respawn leert es nicht
+//     ("einmal pro Lauf").
 //   - std::map<int, ItemCounts> mit einer Kiste pro Lager, zu Beginn des Laufs aus InitialCampCrates. Nehmen und
 //     Hineinlegen arbeiten immer auf der Kiste des Lagers, in dem der Spieler steht.
 //
@@ -71,13 +72,24 @@ bool CanRestInShelter(const std::string& shelterId, const std::set<std::string>&
 
 // Merkt sich, dass das Team in dieser Schachtel gerastet hat. true, wenn die Id neu eingetragen wurde.
 // false und nichts verändert bei leerer Id oder wenn die Schachtel schon benutzt ist.
-// Damit geht Prüfen und Eintragen in einem Schritt: if (MarkShelterUsed(used, id)) { Rast starten }.
+// Empfohlener Ablauf (Annahme, die Übergabe regelt den Abbruch nicht; Entscheidung bei Gian):
+//   1. Beim Start der Rast CanRestInShelter(id, used) prüfen. false: keine Rast.
+//   2. Erst wenn die Rast fertig ist (kShelterRestDurationS = 30 s ohne Abbruch): MarkShelterUsed(used, id) einmal
+//      für das Team, und nur dann die Wirkung mit RestInShelter anwenden.
+//   Eine abgebrochene Rast (z.B. Gegner, Lawine, Schachtel verlassen, Verbindungsabbruch) trägt nichts ein, wirkt
+//   nicht und verbraucht die Schachtel nicht: das Team kann dort später noch einmal rasten.
 bool MarkShelterUsed(std::set<std::string>& usedByTeam, const std::string& shelterId);
 
 // Wirkung einer Rast (nach kShelterRestDurationS Sekunden): Ausdauer kShelterRestStamina (100), Körperwärme
-// warmth + kShelterRestWarmth (50), höchstens kMaxWarmth (100). Beispiele: 40 -> 90, 70 -> 100.
+// warmth + kShelterRestWarmth (50), höchstens kMaxWarmth (100). Beispiele (nur diese Funktion): 40 -> 90, 70 -> 100.
 // Negative Wärme, NaN und -unendlich zählen als 0 (-> 50). Über 100 und +unendlich ergeben 100.
 // Speichert nicht (das Spiel speichert nur in den Lagern).
+// Zusammenspiel mit Kollege/Aufgaben_3/Kaelte/ColdLogic.h (Annahme, Entscheidung bei Gian): ColdLogic wärmt in jeder
+// Biwakschachtel passiv, auch in einer schon benutzten und während der Rast (ColdInputs::inShelter = true, WarmthAfter
+// mit kShelterWarmingPerSec = 5/s). RestInShelter ist der einmalige Bonus nach der fertigen Rast: warmth ist die
+// Körperwärme bei Rast-Ende, also nach dem passiven Wärmen. Folge mit den Startwerten: nach 30 s in der Schachtel ist
+// die Wärme immer schon 100 (auch von 0 aus: 0 + 5 x 30 = 150, höchstens 100). Der Wärme-Bonus ändert dann nichts,
+// es wirkt nur die Ausdauer. Beispiel: 40 beim Start der Rast, 100 bei Rast-Ende, RestInShelter(100) -> 100.
 RestResult RestInShelter(float warmth);
 
 // ---- Schnittstelle: Lager-Kiste --------------------------------------------
@@ -101,21 +113,29 @@ ItemCounts CrateContents(const CrateRow& row, const DifficultyRow& d);
 // die erste Zeile zählt (wie CrateRowForCamp). rows leer: leere Map.
 std::map<int, ItemCounts> InitialCampCrates(const std::vector<CrateRow>& rows, const DifficultyRow& d);
 
-// So viele Stück von item darf ein Spieler jetzt höchstens aus der Kiste nehmen (für "Alle nehmen" und das Menü):
-// so viele, wie in der Kiste sind, bei "Haken" (csv_columns::kPitons) aber höchstens bis kMaxPitonsPerPerson (8)
-// im Inventar. 0 bei leerem item, wenn die Kiste keines hat oder der Spieler schon 8 oder mehr Haken trägt.
-// Negative Anzahlen in Kiste oder Inventar zählen als 0 (wie CountOf). Nie mehr, als ins Inventar passt, ohne den
-// int-Bereich zu verlassen.
+// So viele Stück von item darf ein Spieler jetzt höchstens aus der Kiste nehmen (für "Alle nehmen" und das Menü).
+// Beachtet nur drei Grenzen: den Bestand in der Kiste, bei "Haken" (csv_columns::kPitons) höchstens
+// kMaxPitonsPerPerson (8) im Inventar (Annahme, siehe TakeFromCrate) und den int-Bereich der Anzahl im Inventar.
+// Inventarplätze und Gewicht beachtet diese Funktion nicht, das macht Kollege/Aufgaben_2/Inventar/InventoryLogic.h
+// (z.B. CanAddItem). Für "Alle nehmen" das Ergebnis dort noch begrenzen. Beispiel: 50 Energieriegel in der Kiste,
+// leeres Inventar -> 50, auch wenn sie nicht in den Rucksack passen.
+// 0 bei leerem item, wenn die Kiste keines hat oder der Spieler schon 8 oder mehr Haken trägt.
+// Negative Anzahlen in Kiste oder Inventar zählen als 0 (wie CountOf).
 int MaxTakeFromCrate(const ItemCounts& crate, const ItemCounts& inventory, const std::string& item);
 
 // Nimmt amount Stück von item aus der Kiste ins Inventar. true, wenn es geklappt hat.
 // false und nichts verändert, wenn amount <= 0, item leer, zu wenig in der Kiste, bei "Haken" danach mehr als
 // kMaxPitonsPerPerson (8) im Inventar wären, oder crate und inventory dasselbe Objekt sind.
 // Sonst (crate und inventory verschieden) genau dann true, wenn 1 <= amount <= MaxTakeFromCrate(...).
+// Inventarplätze und Gewicht prüft auch diese Funktion nicht (siehe MaxTakeFromCrate).
+// Annahme (die Übergabe nennt bei der Kiste keine Haken-Grenze): Gians Regel "höchstens 8 Haken pro Person"
+// (kMaxPitonsPerPerson aus Kollege/Seil_Haken/PitonLogic.h, DT_Items.csv) gilt auch beim Nehmen aus der Kiste.
 // Einträge, die auf 0 fallen, werden aus der Kiste entfernt (wie Craft). Ein negativer Eintrag im Inventar zählt
 // als 0 und wird überschrieben.
 bool TakeFromCrate(ItemCounts& crate, ItemCounts& inventory, const std::string& item, int amount);
 
+// Abweichung von der Übergabe (dort void): gibt bool zurück, damit der Aufrufer weiss, ob es geklappt hat (wie
+// TakeFromCrate). Aufrufe ohne Auswertung bleiben gültig (kein [[nodiscard]]).
 // Legt amount Stück von item aus dem Inventar in die Kiste. true, wenn es geklappt hat.
 // false und nichts verändert, wenn amount <= 0, item leer, zu wenig im Inventar, die Anzahl in der Kiste über den
 // int-Bereich steigen würde, oder crate und inventory dasselbe Objekt sind. Die Kiste hat keine Obergrenze (auch
