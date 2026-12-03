@@ -27,6 +27,7 @@ run_test() {
 }
 
 run_test difficulty_test "$VALUES_DIR" Schwierigkeit/DifficultyLogic.cpp Schwierigkeit/Tests/DifficultyLogicTest.cpp "$CSV_ROWS"
+run_test voice_test "$VALUES_DIR" Funk/VoiceLogic.cpp Funk/Tests/VoiceLogicTest.cpp "$CSV_ROWS"
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."

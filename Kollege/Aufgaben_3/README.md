@@ -7,6 +7,8 @@ Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_3.md`. Gleicher Aufbau wie `
 |---|---|---|
 | `Schwierigkeit/DifficultyLogic.h` / `.cpp` | Ausdauer, Gegner, Lager-Kiste und Lärm nach Stufe und Spielerzahl | 9.1, 15.2 |
 | `Schwierigkeit/Tests/DifficultyLogicTest.cpp` | Tests mit den echten Werten aus `DT_Schwierigkeit.csv` und `DT_Spielerzahl.csv` | |
+| `Funk/VoiceLogic.h` / `.cpp` | Lautstärke direkt und über Funk, Rauschen, Reichweite | 14.4 |
+| `Funk/Tests/VoiceLogicTest.cpp` | Tests zum Funk, Expedition-Reichweite aus `DT_Schwierigkeit.csv` | |
 | `Tests/ValueTables.h` | Test-Hilfe: liest die Werte-Tabellen | |
 | `run_tests.sh` | Baut und startet alle Tests | |
 
@@ -34,6 +36,8 @@ Windows mit Visual Studio (in der „Developer Command Prompt“, im Ordner `Kol
 mkdir build
 cl /std:c++17 /EHsc /W4 /utf-8 Schwierigkeit\DifficultyLogic.cpp Schwierigkeit\Tests\DifficultyLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\difficulty_test.exe /Fobuild\
 build\difficulty_test.exe ..\..\Vorbereitung\Werte
+cl /std:c++17 /EHsc /W4 /utf-8 Funk\VoiceLogic.cpp Funk\Tests\VoiceLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\voice_test.exe /Fobuild\
+build\voice_test.exe ..\..\Vorbereitung\Werte
 ```
 
 Die Tests bekommen den Ordner mit den CSV-Dateien als Argument. Ohne Argument suchen sie
