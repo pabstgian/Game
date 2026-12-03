@@ -33,30 +33,35 @@ Alle einstellbaren Werte stehen als `constexpr` oben in den Headern.
 ## Einbau in Unreal (kurz)
 
 **Tageszeit:** Die Uhr einmal stellen (Start `kStartTimeH` = 04:30) und dann `AdvanceTime(gestellteUhrzeit,
-SekundenSeitdem)` rechnen statt in jedem Bild `AdvanceTime(t, DeltaTime)`, sonst summiert sich die Float-Rundung.
-`SunElevationDeg` gibt die Sonnenhöhe für das Directional Light (auch für die Schneeblindheit von `Kollege/Claude_1/`),
-`SunVisible(t, sturm)` ob die Sonne scheint. Rasten im Lager: `CanSkipToMorning(imLager, lebt)`, dann
-`SkipToMorning` (06:00); `SkipEndsNextDay` und `HoursUntilMorning` sagen, ob ein neuer Tag beginnt und wie viele
-Stunden vergangen sind. Am Gipfel die Uhr auf `SummitSunriseTime()` stellen.
+SekundenSeitdem)` rechnen statt in jedem Bild `AdvanceTime(t, DeltaTime)`, sonst summiert sich die Float-Rundung. Die
+Sekunden seit dem Stellen als `double` zählen (z.B. `GetWorld()->GetTimeSeconds()` minus Zeitpunkt des Stellens) und
+erst beim Aufruf in `float` wandeln. `SunElevationDeg` gibt die Sonnenhöhe für das Directional Light (auch für die
+Schneeblindheit von `Kollege/Claude_1/`), `SunVisible(t, sturm)` ob die Sonne scheint. Rasten im Lager:
+`CanSkipToMorning(imLager, lebt)`, dann `SkipToMorning` (06:00); `SkipEndsNextDay` und `HoursUntilMorning` sagen, ob
+ein neuer Tag beginnt und wie viele Stunden vergangen sind. Am Gipfel die Uhr auf `SummitSunriseTime()` stellen.
 
 **Naturgefahren:** Wann etwas passiert, entscheidet die Wetter-Regie. Hier steht nur, was passiert. Zufall kommt von
 aussen (`FMath::FRand()`), z.B. `RockfallHits(inDeckung, zufall)` und dann `RockfallDamage(steinschlagschutz,
-inDeckung)`. Lawine: `Avalanche(gesichert, festgekrallt, ausdauer, ausdauerDanach)`. Gesichert belastet sie den
-Haken (`AvalanchePiton`), mitgerissen heisst ein Sturz von `AvalancheFallDistanceM` (15 m), den die Sturz-Logik
-von Übergabe 5 weiterrechnet. Alle Funktionen sind ohne Zustand, also kann sie auch der Endgegner auslösen.
+inDeckung, faktor)` mit dem Schutz-Faktor aus `DT_Items.csv` (ohne Faktor gilt 0.5). Lawine: `Avalanche(gesichert,
+festgekrallt, ausdauer, ausdauerDanach)`. Gesichert belastet sie den Haken (`AvalanchePiton`), mitgerissen heisst ein
+Sturz von `AvalancheFallDistanceM` (15 m), den die Sturz-Logik von Übergabe 5 weiterrechnet. Alle Funktionen sind ohne
+Zustand, also kann sie auch der Endgegner auslösen. Der Header bindet `Seil_Haken/RopeLogic.h` ein (nur für
+`kClingCostPerSec`), `RopeLogic.cpp` muss nicht mitgebaut werden.
 
-**Funde:** Pro Team ein `std::set<std::string>` mit den geöffneten Funden. `OpenFind(zeile, geoeffnet, abnutzung,
-waffenNamen)` gibt Items und Text-Key, danach `MarkFindOpened`. Was mit dem Text-Key passiert, regelt der
-Story-Fortschritt (`Kollege/Claude_1/`).
+**Funde:** Pro Team (auf dem Server) ein `std::set<std::string>` mit den geöffneten Funden. `OpenFind(zeile,
+geoeffnet, abnutzung, waffenNamen)` gibt Items und Text-Key, danach `MarkFindOpened`. Items und Text-Key nur
+verteilen, wenn `MarkFindOpened` true liefert, sonst bekommt das Team sie doppelt, wenn zwei gleichzeitig öffnen. Was
+mit dem Text-Key passiert, regelt der Story-Fortschritt (`Kollege/Claude_1/`).
 
 **Lager:** Pro Team ein `std::set<std::string>` mit den benutzten Biwakschachteln (`CanRestInShelter`,
-`MarkShelterUsed`, `RestInShelter`). Die Kisten aller Lager zu Beginn mit `InitialCampCrates(zeilen, schwierigkeit)`
-bauen, dann pro Lager `TakeFromCrate` und `PutIntoCrate`. Inventarplätze und Gewicht prüft `InventoryLogic`
+`MarkShelterUsed`, `RestInShelter`). Die Schachtel erst nach der ganzen Rast (`kShelterRestDurationS`, 30 s ohne
+Abbruch) als benutzt merken. Die Kisten aller Lager zu Beginn mit `InitialCampCrates(zeilen, schwierigkeit)` bauen,
+dann pro Lager `TakeFromCrate` und `PutIntoCrate`. Inventarplätze und Gewicht prüft `InventoryLogic`
 (`Kollege/Aufgaben_2/`).
 
 **Gleitschirm:** `CanOpenGlider(freierFall, luftDarunter, zusammengelegt, abnutzung)`, im Flug
-`GlideForwardSpeed(wind)` pro Bild, `LandGlider(fläche, abnutzung)` bei der Landung. Danach erst im Lager wieder zusammenlegen
-(`CanRepackGlider`, `kGliderRepackTimeS`).
+`GlideForwardSpeed(wind)` pro Bild, `LandGlider(fläche, abnutzung)` bei der Landung. Danach erst im Lager wieder
+zusammenlegen (`CanRepackGlider`, `kGliderRepackTimeS`).
 
 **Seil-Reihenfolge:** `IsLastInRope(spieler, hoehen, lebt)` an `CanRemovePiton` aus `Kollege/Seil_Haken/` geben.
 
