@@ -422,3 +422,24 @@ std::optional<FindRow> ParseFindRow(const std::vector<std::string>& header, cons
     }
     return out;
 }
+
+std::optional<CrateRow> ParseCrateRow(const std::vector<std::string>& header, const std::string& line)
+{
+    namespace col = csv_columns;
+    const Row row(header, SplitCsvLine(line));
+    CrateRow out{};
+
+    const bool ok = row.Valid() &&
+                    row.Number(col::kCamp, out.camp) &&
+                    row.Number(col::kPitons, out.pitons) &&
+                    row.Number(col::kEnergyBars, out.energyBars) &&
+                    row.Number(col::kBandages, out.bandages) &&
+                    row.Number(col::kChalk, out.chalk) &&
+                    row.Number(col::kFixedRopeRolls, out.fixedRopeRolls);
+
+    if (!ok)
+    {
+        return std::nullopt;
+    }
+    return out;
+}

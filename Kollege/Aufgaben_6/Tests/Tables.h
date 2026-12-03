@@ -1,6 +1,6 @@
 // Tables.h
-// Test-Hilfe für Übergabe 6: liest DT_Funde.csv und die Keys aus Strings_DE.csv mit den vorhandenen
-// Funktionen (ParseFindRow aus CsvRows.h, ReadStringEntries aus Aufgaben_3/Texte/UnrealStrings.h).
+// Test-Hilfe für Übergabe 6: liest DT_Funde.csv, DT_Lagerkiste.csv und die Keys aus Strings_DE.csv mit den vorhandenen
+// Funktionen (ParseFindRow und ParseCrateRow aus CsvRows.h, ReadStringEntries aus Aufgaben_3/Texte/UnrealStrings.h).
 // Baut auf Kollege/Aufgaben_4/Tests/Tables.h auf (LoadItems, LoadWear, LoadTable, FindByName) und nutzt
 // LoadWeapons aus Kollege/Aufgaben_2/Tests/WeaponTable.h. Wer LoadStringKeys braucht, baut
 // ../Aufgaben_3/Texte/UnrealStrings.cpp mit.
@@ -17,11 +17,17 @@
 namespace test
 {
     constexpr const char* kFindFile = "DT_Funde.csv";
+    constexpr const char* kCrateFile = "DT_Lagerkiste.csv";
     constexpr const char* kStringsFile = "Strings_DE.csv";
 
     inline std::vector<FindRow> LoadFinds(const std::string& dir, int& badRows)
     {
         return LoadTable<FindRow>(dir + "/" + kFindFile, ParseFindRow, badRows);
+    }
+
+    inline std::vector<CrateRow> LoadCrates(const std::string& dir, int& badRows)
+    {
+        return LoadTable<CrateRow>(dir + "/" + kCrateFile, ParseCrateRow, badRows);
     }
 
     // Alle Keys aus <dir>/Strings_DE.csv, in der Reihenfolge der Datei. Leer, wenn die Datei fehlt.

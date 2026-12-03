@@ -105,6 +105,14 @@ namespace csv_columns
     constexpr const char* kBroken = "Kaputt";
     constexpr const char* kTextKey = "TextKey";
     constexpr const char* kRisky = "Riskant";
+
+    // DT_Lagerkiste.csv: eine Zeile pro Lager, die Spaltennamen sind die Item-Namen aus DT_Items.csv
+    constexpr const char* kCamp = "Lager";
+    constexpr const char* kPitons = "Haken";
+    constexpr const char* kEnergyBars = "Energieriegel";
+    constexpr const char* kBandages = "Verband";
+    constexpr const char* kChalk = "Kreide";
+    constexpr const char* kFixedRopeRolls = "FixseilRolle";
 }
 
 // ---- Structs ---------------------------------------------------------------
@@ -229,6 +237,16 @@ struct FindRow {
     bool risky;                  // Riskant: abseits der Route, bessere Beute
 };
 
+// Eine Zeile aus DT_Lagerkiste.csv: Inhalt der Lager-Kiste auf Normal (vor der Schwierigkeit)
+struct CrateRow {
+    int camp;                    // Lager: 0 = Start, 1 bis 4 (Row Name in Unreal)
+    int pitons;                  // Haken
+    int energyBars;              // Energieriegel
+    int bandages;                // Verband
+    int chalk;                   // Kreide
+    int fixedRopeRolls;          // FixseilRolle
+};
+
 // ---- Schnittstelle ---------------------------------------------------------
 
 // Zerlegt eine CSV-Zeile in Felder. Trenner ist das Komma.
@@ -276,3 +294,7 @@ std::optional<EnemyRow> ParseEnemyRow(const std::vector<std::string>& header, co
 // Inhalt2, Inhalt3 und TextKey dürfen leer sein, die Mengen müssen trotzdem Zahlen sein (0).
 // Kaputt und Riskant: true/false (gross oder klein) oder 1/0.
 std::optional<FindRow> ParseFindRow(const std::vector<std::string>& header, const std::string& line);
+
+// Wandelt eine Datenzeile von DT_Lagerkiste.csv in einen CrateRow. Regeln wie bei ParseStaminaRow.
+// Alle Felder sind Ganzzahlen.
+std::optional<CrateRow> ParseCrateRow(const std::vector<std::string>& header, const std::string& line);

@@ -13,6 +13,7 @@ Diese CSV-Dateien sind **Startwerte zum Feintunen**, keine fertigen Zahlen. Sie 
 | `DT_Rezepte.csv` | 8.13 | Rezepte fürs Herstellen im Lager: höchstens zwei Zutaten, Ergebnis 1 Stück, Reihenfolge = Reihenfolge im Menü |
 | `DT_Gegner.csv` | 9.1 bis 9.5 | Leben, Schaden, Tempo, Wahrnehmung, Angriffsabstand und Beute pro Gegner (Sturzflieger, Felskrabbler, Seilnager, Nest) |
 | `DT_Funde.csv` | 11.7, 12.4 | Funde der Expedition: Ort, Höhe, bis zu drei Inhalte mit Menge, kaputt, Text-Key, riskant |
+| `DT_Lagerkiste.csv` | 6.3, 11 | Inhalt der Lager-Kiste pro Lager (0 = Start bis 4) auf Normal |
 
 ## Für die lokale Claude-Session
 
@@ -105,3 +106,13 @@ und sag mir, was du geändert hast. Die Zahlen sind nur Startwerte zum Feintunen
 - **Riskant = true:** abseits der Route, bessere Beute.
 - **Ort** ist nur zum Lesen. Felder mit Komma stehen in Anführungszeichen. Die Platzierung ist ein Entwurf.
 - Logik und Tests: `Kollege/Aufgaben_6/Funde/`.
+
+## Lager-Kiste: Regeln dazu
+
+- **Eine Zeile pro Lager** (0 = Start, 1 bis 4). Die Spalte `Lager` ist der Row Name in Unreal, die anderen
+  Spaltennamen sind Item-Namen aus `DT_Items.csv`.
+- **Werte gelten für Normal.** Haken mal `HakenInKiste`, alles andere mal `VorraeteInKiste` aus `DT_Schwierigkeit.csv`,
+  abgerundet, mindestens 1 (Lager 1 auf Expedition: 9 Haken, 2 Energieriegel).
+- **Spielerzahl:** vorerst keine Anpassung.
+- **Hineinlegen:** Was ein Spieler in die Kiste legt, bleibt in **diesem** Lager.
+- Logik und Tests: `Kollege/Aufgaben_6/Lager/`.
