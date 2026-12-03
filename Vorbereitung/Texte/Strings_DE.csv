@@ -1,0 +1,85 @@
+Key,Deutsch,Englisch,Sprecher,Stimmung,Hoehe,Regie,Quelle
+INTRO_01,Basis … hier Seilschaft eins. Hört ihr mich?,,Elias,müde,,"über Funk, schwach, verrauscht",2. Intro (Filmszene)
+INTRO_02,"Ich weiss, ihr habt aufgehört zu suchen. Ist okay. Ehrlich. Ich hätte auch aufgehört. Ich bin noch da. Oberhalb vom Eisfeld. Mir ist … so kalt.",,Elias,müde,,"über Funk; kurzes, müdes Lachen nach „Ich hätte auch aufgehört.“",2. Intro (Filmszene)
+INTRO_03,Elias? Elias! Wo genau bist du?,,Team,aufgeregt,,"Teammitglied, stürzt zum Funkgerät und greift das Mikrofon",2. Intro (Filmszene)
+INTRO_04,Sein Funkgerät hatte Akku für drei Tage.,,Team,Gänsehaut,,"Teammitglied, leise",2. Intro (Filmszene)
+FUNK_H1_01,"Ich seh eure Lampen. Weisst du, wie das von hier oben aussieht? Wie Glühwürmchen.",,Elias,warm,1,,"3. Funksprüche, Höhe 1"
+FUNK_H1_02,Bleibt rechts vom Wasserfall. Links ist der Fels faul. Da bin ich im Juli fast abgeschmiert.,,Elias,warm,1,,"3. Funksprüche, Höhe 1"
+FUNK_H1_03,Habt ihr Kaffee dabei? … War ein Witz. Halb.,,Elias,warm,1,,"3. Funksprüche, Höhe 1"
+FUNK_H1_04,"Die Vögel kommen von oben, ohne Geräusch. Wenn ihr den Schatten seht, ist es schon fast zu spät.",,Elias,warm,1,,"3. Funksprüche, Höhe 1"
+FUNK_H1_05,Kälins Haken stecken noch überall. Vierzig Jahre alt. Hängt euch bloss nicht dran.,,Elias,warm,1,,"3. Funksprüche, Höhe 1"
+FUNK_H1_06,"Ich muss Akku sparen. … Komisch eigentlich, dass er überhaupt noch hält.",,Elias,warm,1,,"3. Funksprüche, Höhe 1"
+FUNK_H1_07,Danke. Ehrlich. Dass ihr kommt.,,Elias,warm,1,,"3. Funksprüche, Höhe 1"
+FUNK_H2_01,"Bleibt auf dem Band, dann kommt ihr gut zum … sorry. Zum Pfeiler. Bleibt auf dem Band.",,Elias,unsicher,2,"bricht ab nach „gut zum“, Rauschen","3. Funksprüche, Höhe 2"
+FUNK_H2_02,"Ich hab gesehen, wie einer von euch gerutscht ist. Alles gut? Warte. Von hier kann ich euch gar nicht sehen.",,Elias,unsicher,2,Pause nach „Alles gut?“,"3. Funksprüche, Höhe 2"
+FUNK_H2_03,Hanna hatte recht mit dem Singen. Wer ist … Hanna. Meine Grossmutter. Natürlich. Ich bin nur müde.,,Elias,unsicher,2,bricht ab nach „Wer ist“,"3. Funksprüche, Höhe 2"
+FUNK_H2_04,"Durch die Rinne links, die ist sicher. Ganz sicher.",,Elias,kippt,2,"ein Knacken mitten im Wort „sicher“ (Elias „si–“, „–cher“ klingt einen Moment viel zu tief); NEST: der Tipp führt ins Nest","3. Funksprüche, Höhe 2"
+FUNK_H2_05,"Meine Schulter tut nicht mehr weh. Das sollte mich beruhigen, oder?",,Elias,unsicher,2,,"3. Funksprüche, Höhe 2"
+FUNK_H3_01,"Unter dem Überhang ist eine Höhle, da drin ist es warm, so warm, kommt hinein, kommt alle hinein, da drin ist Platz für alle … Was? Nein, ich … vergesst das.",,Elias,kippt,3,"kippt mitten im Wort „warm“ (Elias „wa–“, Stimme „–arm“); ab „Was?“ bricht Elias durch, erschrocken; NEST: der Tipp führt ins Nest","3. Funksprüche, Höhe 3"
+FUNK_H3_02,Ich hab Kälins Tagebuch gelesen. Er schreibt immer wieder: Wir kehren nicht um. Wir kehren nicht um. Niemand kehrt um. Niemand ist je umgekehrt.,,Elias,kippt,3,kippt nach „Wir kehren nicht“; danach Rauschen,"3. Funksprüche, Höhe 3"
+FUNK_H3_03,"Ihr müsst euch nicht beeilen, ich halte schon durch, wir halten alles durch, Kälte ist nur ein Wort, ein kleines Wort …",,Elias,kippt,3,kippt nach „ich halte schon“,"3. Funksprüche, Höhe 3"
+FUNK_H3_04,"Wie geht's euch? Habt ihr gegessen? Ihr müsst essen, sonst … sonst friert ihr. Esst was.",,Elias,unsicher,3,"bricht ab nach „Ihr müsst essen, sonst“","3. Funksprüche, Höhe 3"
+FUNK_H4_01,"Kommt höher, ich wart– wir warten. Wir warten schon so lange. Vierzig Jahre sind nichts. Vierzig Jahre sind ein Atemzug.",,Elias,kippt,4,"kippt nach „ich wart–“, ab „wir warten“ spricht die Stimme","3. Funksprüche, Höhe 4"
+FUNK_H4_02,"Ihr müsst nicht frieren, niemand muss frieren, Hanna friert nicht mehr, Beat friert nicht mehr, sie singen jetzt … Das war nicht ich! Das war nicht ich!",,Elias,kippt,4,"kippt mitten im Wort „frieren“ (Elias „frie–“, Stimme „–ren“); ab „Das war nicht ich!“ bricht Elias durch, panisch","3. Funksprüche, Höhe 4"
+FUNK_H4_03,Ich bin bald bei euch. Kommt hoch. Kommt alle hoch. Wir holen euch sowieso. Was … was war das? Was hab ich gerade gesagt?,,Elias,kippt,4,"kippt nach „Ich bin“; ab „Was … was war das?“ bricht Elias durch, verwirrt","3. Funksprüche, Höhe 4"
+FUNK_H4_03_VARIANTE,Ich bin nicht mehr allein. Wir sind viele. Und bald seid ihr es auch.,,Elias,kippt,4,Variante ohne Rückkehr (endet wie Höhe 5): kippt nach „Ich bin“; danach Rauschen,"3. Funksprüche, Höhe 4"
+FUNK_H4_03_DROHUNG_01,Euer Seil gehört uns.,,Stimme,fremd,4,weitere mögliche Drohung nach dem Kippen (zu FUNK_H4_03),"3. Funksprüche, Höhe 4"
+FUNK_H4_03_DROHUNG_02,"Jeder Haken, den ihr schlagt, bringt euch näher.",,Stimme,fremd,4,weitere mögliche Drohung nach dem Kippen (zu FUNK_H4_03),"3. Funksprüche, Höhe 4"
+FUNK_H4_03_DROHUNG_03,Die Kälte wartet auf euch.,,Stimme,fremd,4,weitere mögliche Drohung nach dem Kippen (zu FUNK_H4_03),"3. Funksprüche, Höhe 4"
+FUNK_H4_04,"Ihr seid zu langsam. Schneidet das Seil, dann seid ihr schneller, leichter, frei, so frei … NEIN! Nicht schneiden! Hört nicht auf –",,Elias,kippt,4,"kippt nach „Schneidet das“; ab „NEIN!“ bricht Elias durch, schreiend; danach Funk tot","3. Funksprüche, Höhe 4"
+FUNK_H5_01,Hilf euch selbst. Klettert. Klettert. Das Singen ist gleich da.,,Elias,kippt,5,"kippt mitten im Wort „Hilf“ (Elias „Hil–“, Stimme „–f euch selbst“)","3. Funksprüche, Höhe 5"
+FUNK_H5_02,"Basis. Basis. Basis, hier Seilschaft eins. Seilschaft eins. Seilschaft. Seil. Schaft.",,Elias,kippt,5,"kippt mitten im Wort „Basis“ (Elias „Ba–“, Stimme „–sis“)","3. Funksprüche, Höhe 5"
+FUNK_H5_03,Ich –,,Elias,kippt,5,"kippt nach „Ich“, dann nur noch Singen über Funk, dieselbe Melodie wie nachts am Grat","3. Funksprüche, Höhe 5"
+FUNK_H5_04,"Ich weiss nicht mehr, wie lange ich noch … wie lange ihr noch atmet. Kommt.",,Elias,kippt,5,"kippt nach „wie lange ich noch“; hier sagt er noch einen halben Satz, bevor es kippt","3. Funksprüche, Höhe 5"
+FUNK_LAGER_01,Ihr habt Feuer? Ich kann's fast riechen. Erzählt mir was von unten. Irgendwas. Ist es schon Winter? … Dezember? Nein. Das kann nicht sein. Es war doch gerade noch Juli.,,Elias,warm,Lager,"Lager 1, längeres Gespräch am Feuer; nur Elias","3. Funksprüche, In den Lagern"
+FUNK_LAGER_02,Ich hab Grossmutters Expedition gefunden. Kälins Tagebuch. Lest es. Sie waren so nah dran. Fast wie ich.,,Elias,warm,Lager,"Lager 2, längeres Gespräch am Feuer; nur Elias","3. Funksprüche, In den Lagern"
+FUNK_LAGER_03,"Nachts hör ich oben am Grat jemanden singen. Es ist … schön. Das ist doch komisch, oder? Dass ich es schön finde.",,Elias,unsicher,Lager,"Lager 3, längeres Gespräch am Feuer; bricht ab nach „Es ist“","3. Funksprüche, In den Lagern"
+FUNK_LAGER_04,"Ihr müsst euch beeilen. Ich weiss nicht, wie lange ich noch … ich bin. Kommt zum Gipfel. Ich wart– wir warten. Bringt das Feuer mit. Wir mögen es, wenn es ausgeht.",,Elias,kippt,Lager,"Lager 4, längeres Gespräch am Feuer; kippt am Ende nach „Ich wart–“, ab „wir warten“ spricht die Stimme","3. Funksprüche, In den Lagern"
+FUNK_ZUFALL_UNTEN_01,… Basis? …,,Elias,müde,Zufall,kurzer Fetzen,"3. Funksprüche, Zufällig, Unten"
+FUNK_ZUFALL_UNTEN_02,… nicht hinunterschauen …,,Elias,müde,Zufall,kurzer Fetzen,"3. Funksprüche, Zufällig, Unten"
+FUNK_ZUFALL_MITTE_01,… zu ka– …,,Elias,unsicher,Zufall,kurzer Fetzen; bricht ab nach „zu ka–“,"3. Funksprüche, Zufällig, Mitte"
+FUNK_ZUFALL_OBEN_01,"… zu kalt, so schön kalt …",,Elias,kippt,Zufall,"kurzer Fetzen; kippt mitten im Wort „kalt“ (Elias „kal–“, Stimme „–t“)","3. Funksprüche, Zufällig, Oben"
+FUNK_ZUFALL_OBEN_02,"… ich seh euch, ich seh euch alle …",,Elias,kippt,Zufall,"kurzer Fetzen; kippt mitten im Wort „euch“ (Elias „eu–“, Stimme „–ch“)","3. Funksprüche, Zufällig, Oben"
+TAGEBUCH_01,"3. August 1986. Wetter gut, Stimmung besser. Hanna will in vier Tagen oben sein. Beat lacht sie aus. Peter sagt nichts, wie immer. Ich glaube, wir schaffen es.",,Tagebuch Kälin,ruhig,,"vorgelesen mit älterer, ruhiger Stimme",4. Tagebuch der Expedition Kälin (1986)
+TAGEBUCH_02,"4. August. Die ersten Haken halten schlecht, der Fels unten ist morsch. Beat ist zweimal ins Seil gefallen. Er sagt, ein Vogel habe ihn gestossen. Wir haben gelacht.",,Tagebuch Kälin,ruhig,,"vorgelesen mit älterer, ruhiger Stimme",4. Tagebuch der Expedition Kälin (1986)
+TAGEBUCH_03,5. August. Wir haben nicht mehr gelacht. Die Vögel sind keine Vögel. Peter hat einen angeschossen. Er hatte zu viele Krallen.,,Tagebuch Kälin,Gänsehaut,,"vorgelesen mit älterer, ruhiger Stimme",4. Tagebuch der Expedition Kälin (1986)
+TAGEBUCH_04,"6. August. Biwak in der alten Blechschachtel. Hanna hört nachts jemanden singen, oben am Grat. Ich habe nichts gehört. Ich sage ihr, es ist der Wind.",,Tagebuch Kälin,ruhig,,"vorgelesen mit älterer, ruhiger Stimme",4. Tagebuch der Expedition Kälin (1986)
+TAGEBUCH_05,7. August. Jetzt höre ich es auch. Es ist kein Singen. Es sind Wörter. Ich kann sie nur noch nicht verstehen.,,Tagebuch Kälin,Gänsehaut,,"vorgelesen mit älterer, ruhiger Stimme",4. Tagebuch der Expedition Kälin (1986)
+TAGEBUCH_06,8. August. Peter ist weg. Am Morgen war sein Seil durchgebissen. Keine Spur. Wir hätten umkehren sollen. Wir kehren nicht um. Warum kehren wir nicht um?,,Tagebuch Kälin,verzweifelt,,"vorgelesen mit älterer, ruhiger Stimme",4. Tagebuch der Expedition Kälin (1986)
+TAGEBUCH_07,"9. August. Eiswand. Beat hat Fieber, seine Hand ist schwarz und … anders. Er sagt, sie tue nicht weh.",,Tagebuch Kälin,Gänsehaut,,"vorgelesen mit älterer, ruhiger Stimme",4. Tagebuch der Expedition Kälin (1986)
+TAGEBUCH_08,10. August. Wir waren oben. Wir haben es geschafft. Hanna hat die Fahne gesetzt. Für einen Moment war alles still. Kein Singen.,,Tagebuch Kälin,ruhig,,"vorgelesen mit älterer, ruhiger Stimme",4. Tagebuch der Expedition Kälin (1986)
+TAGEBUCH_09,"10. August, abends. Sturm beim Abstieg. Beat ist nicht mehr bei uns. Er ist nach oben geklettert, nicht nach unten. Er hat gelacht.",,Tagebuch Kälin,Gänsehaut,,"vorgelesen mit älterer, ruhiger Stimme",4. Tagebuch der Expedition Kälin (1986)
+TAGEBUCH_10,"11. August. Hanna und ich im Zelt. Der Sturm reisst daran. Es ist so kalt. Die Stimme sagt, wir müssten nicht frieren. Sie sagt, wir könnten bleiben. Hanna hört schon zu.",,Tagebuch Kälin,verzweifelt,,"vorgelesen mit älterer, ruhiger Stimme; zittrige Schrift",4. Tagebuch der Expedition Kälin (1986)
+NOTIZ_01,"Tag 1. Endlich drin. Ich folge Kälins Route. Wenn Grossmutter hier irgendwo ist, finde ich sie. Und dann bring ich sie runter.",,Notiz Elias,ruhig,,vorgelesen mit Elias' Stimme,5. Notizen von Elias
+NOTIZ_02,"Tag 4. Erste Leiche. Gisler, laut Ausweis. Abgestürzt, zwischen den Felsen eingeklemmt. Sein Seil war nicht gerissen. Es war durchgebissen.",,Notiz Elias,ruhig,,vorgelesen mit Elias' Stimme,5. Notizen von Elias
+NOTIZ_03,"Tag 9. Ihr Zelt. Oder das, was davon übrig ist. Darin: Grossmutter und Kälin, nebeneinander. Sie sieht friedlich aus. Ich hab ihr meine Jacke über die Schultern gelegt. Dumm, ich weiss. Ich konnte nicht anders.",,Notiz Elias,ruhig,,vorgelesen mit Elias' Stimme,5. Notizen von Elias
+NOTIZ_04,Tag 11. Ein Vogel hat mich an der Schulter erwischt. Die Wunde heilt nicht. Sie wird hart. Und kalt.,,Notiz Elias,müde,,vorgelesen mit Elias' Stimme,5. Notizen von Elias
+NOTIZ_05,Tag 14. Ich höre es jetzt auch. Kälin hatte recht. Es sind Wörter. Sie sind freundlich.,,Notiz Elias,müde,,vorgelesen mit Elias' Stimme,5. Notizen von Elias
+NOTIZ_06,"Tag ? Ich war oben. Neben ihrer Fahne. Ich bin nicht mehr runtergekommen. Die Stimme sagt, jemand wird kommen. Ich soll sie rufen.",,Notiz Elias,müde,,vorgelesen mit Elias' Stimme,5. Notizen von Elias
+NOTIZ_07,Nicht kommen. Bitte nicht kommen. Nicht kommen nicht kommen nicht,,Notiz Elias,verzweifelt,,"vorgelesen mit Elias' Stimme; letzte Seite, fast unleserlich",5. Notizen von Elias
+GIPFEL_01,Ihr seid wirklich gekommen.,,Elias,ruhig,Gipfel,"direkt, nicht über Funk; sitzt neben der alten Fahne, mit dem Rücken zum Team","6. Gipfel und Endkampf, Ankunft"
+GIPFEL_02,Schaut euch das an. Ich hab so lange auf die Sonne gewartet.,,Elias,ruhig,Gipfel,"direkt, nicht über Funk","6. Gipfel und Endkampf, Ankunft"
+GIPFEL_03,Hast du meine Tasse dabei? … Natürlich hast du.,,Elias,warm,Gipfel,"direkt, nicht über Funk; dreht den Kopf, lächelt schwach, es ist wirklich er","6. Gipfel und Endkampf, Ankunft"
+GIPFEL_04,"Ihr hättet nicht kommen sollen. Ich hab euch gerufen. Ich weiss nicht mehr, ob ich das war.",,Elias,unsicher,Gipfel,"direkt, nicht über Funk; steht langsam auf, die überwucherte Schulter knackt wie Eis; danach bricht seine Stimme, eine zweite liegt darunter","6. Gipfel und Endkampf, Ankunft"
+GIPFEL_05,Doch. Ihr seid genau richtig.,,Stimme,fremd,Gipfel,"böse Stimme durch ihn, ganz ruhig, unter seiner gebrochenen Stimme","6. Gipfel und Endkampf, Ankunft"
+STIMME_STUFE1_01,Er wehrt sich noch. Das tun sie alle am Anfang.,,Stimme,fremd,Gipfel,"ruhig, freundlich, nie schreiend","6. Gipfel und Endkampf, Böse Stimme pro Stufe"
+STIMME_STUFE1_02,Ihr klettert so schön. Bleibt doch.,,Stimme,fremd,Gipfel,"ruhig, freundlich, nie schreiend","6. Gipfel und Endkampf, Böse Stimme pro Stufe"
+STIMME_STUFE2_01,Hört ihr ihn? Er schreit nur noch innen.,,Stimme,fremd,Gipfel,"ruhig, freundlich, nie schreiend","6. Gipfel und Endkampf, Böse Stimme pro Stufe"
+STIMME_STUFE2_02,Euer Seil ist so dünn.,,Stimme,fremd,Gipfel,"ruhig, freundlich, nie schreiend","6. Gipfel und Endkampf, Böse Stimme pro Stufe"
+STIMME_STUFE3_01,Hanna ist geblieben. Beat ist geblieben. Ihr bleibt auch.,,Stimme,fremd,Gipfel,"ruhig, freundlich, nie schreiend","6. Gipfel und Endkampf, Böse Stimme pro Stufe"
+STIMME_STUFE3_02,Kommt näher. Hier oben friert niemand.,,Stimme,fremd,Gipfel,"ruhig, freundlich, nie schreiend","6. Gipfel und Endkampf, Böse Stimme pro Stufe"
+STIMME_STUFE4_01,Wir sind der Berg.,,Stimme,fremd,Gipfel,"ruhig, freundlich, nie schreiend","6. Gipfel und Endkampf, Böse Stimme pro Stufe"
+STIMME_STUFE4_02,"Jeder Haken, den ihr schlagt, gehört uns.",,Stimme,fremd,Gipfel,"ruhig, freundlich, nie schreiend","6. Gipfel und Endkampf, Böse Stimme pro Stufe"
+STIMME_STUFE5_01,Nicht hier. Nicht jetzt. Es gibt noch andere Berge.,,Stimme,fremd,Gipfel,"ruhig, freundlich, nie schreiend; kurz vor der Flucht","6. Gipfel und Endkampf, Böse Stimme pro Stufe"
+VOICELINE_01,Hilf mir!,,Elias,verzweifelt,Gipfel,"laut, echt; Elias kommt kurz zu sich","6. Gipfel und Endkampf, Elias kommt zu sich"
+VOICELINE_02,Ich verliere die Kontrolle!,,Elias,verzweifelt,Gipfel,"laut, echt; Elias kommt kurz zu sich","6. Gipfel und Endkampf, Elias kommt zu sich"
+VOICELINE_03,"Sie ist in meinem Kopf, lasst mich nicht allein!",,Elias,verzweifelt,Gipfel,"laut, echt; Elias kommt kurz zu sich","6. Gipfel und Endkampf, Elias kommt zu sich"
+VOICELINE_04,Das bin nicht ich … bitte!,,Elias,verzweifelt,Gipfel,"laut, echt; Elias kommt kurz zu sich","6. Gipfel und Endkampf, Elias kommt zu sich"
+VOICELINE_05,Ich will nach Hause.,,Elias,verzweifelt,Gipfel,"laut, echt; Elias kommt kurz zu sich","6. Gipfel und Endkampf, Elias kommt zu sich"
+FALSCHER_FUNK_01,Komm hier rüber!,,Team,aufgeregt,Gipfel,"er imitiert einen Mitspieler über Funk; Aufnahme des Mitspielers mit leicht falschem Klang, etwa etwas zu langsam oder mit einem Hauch der zweiten Stimme darunter","6. Gipfel und Endkampf, Falsche Funkstimmen"
+FALSCHER_FUNK_02,"Ich häng fest, hilf mir!",,Team,aufgeregt,Gipfel,"er imitiert einen Mitspieler über Funk; Aufnahme des Mitspielers mit leicht falschem Klang, etwa etwas zu langsam oder mit einem Hauch der zweiten Stimme darunter","6. Gipfel und Endkampf, Falsche Funkstimmen"
+FALSCHER_FUNK_03,"Hier ist ein Vorsprung, schnell!",,Team,aufgeregt,Gipfel,"er imitiert einen Mitspieler über Funk; Aufnahme des Mitspielers mit leicht falschem Klang, etwa etwas zu langsam oder mit einem Hauch der zweiten Stimme darunter","6. Gipfel und Endkampf, Falsche Funkstimmen"
+FALSCHER_FUNK_04,"Kapp das Seil, sonst reisst er uns alle runter!",,Team,aufgeregt,Gipfel,"er imitiert einen Mitspieler über Funk; Aufnahme des Mitspielers mit leicht falschem Klang, etwa etwas zu langsam oder mit einem Hauch der zweiten Stimme darunter","6. Gipfel und Endkampf, Falsche Funkstimmen"
+FALSCHER_FUNK_05,"Ich bin unten, komm runter zu mir!",,Team,aufgeregt,Gipfel,"er imitiert einen Mitspieler über Funk; Aufnahme des Mitspielers mit leicht falschem Klang, etwa etwas zu langsam oder mit einem Hauch der zweiten Stimme darunter","6. Gipfel und Endkampf, Falsche Funkstimmen"
+FLUCHT_01,Es gibt noch andere Berge.,,Stimme,fremd,Gipfel,"die Sturzflieger heben ihn hoch, Elias' Gesicht schaut zum Team zurück, er sagt nichts; dann die Stimme","6. Gipfel und Endkampf, Flucht und Epilog"
+ABSPANN_01,… hier Basis Nord … hört mich jemand? … wir empfangen ein Signal vom … es singt …,,Basis Nord,Gänsehaut,,"Abspann-Ende über Funk, Rauschen davor; fremde, junge Stimme, nicht Elias; Rauschen nach „Signal vom“","6. Gipfel und Endkampf, Flucht und Epilog"
