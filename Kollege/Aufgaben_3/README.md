@@ -1,0 +1,40 @@
+# Übergabe 3: Schwierigkeit, Funk, Kälte, Textliste für Unreal
+
+Logik für SEILSCHAFT, ohne Unreal Engine. Reines C++17, keine fremden Bibliotheken.
+Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_3.md`. Gleicher Aufbau wie `Kollege/Seil_Haken/` und `Kollege/Aufgaben_2/`.
+
+| Datei | Inhalt | Schritt |
+|---|---|---|
+| `Schwierigkeit/DifficultyLogic.h` / `.cpp` | Ausdauer, Gegner, Lager-Kiste und Lärm nach Stufe und Spielerzahl | 9.1, 15.2 |
+| `Schwierigkeit/Tests/DifficultyLogicTest.cpp` | Tests mit den echten Werten aus `DT_Schwierigkeit.csv` und `DT_Spielerzahl.csv` | |
+| `Tests/ValueTables.h` | Test-Hilfe: liest die Werte-Tabellen | |
+| `run_tests.sh` | Baut und startet alle Tests | |
+
+Neue Werte-Tabellen: `Vorbereitung/Werte/DT_Schwierigkeit.csv` und `DT_Spielerzahl.csv`.
+Die Structs `DifficultyRow` und `PlayerCountRow` und ihre Parser stehen in `Kollege/Seil_Haken/CsvRows.h`,
+neben `WeaponRow`. Alle einstellbaren Werte stehen als `constexpr` oben in den Headern.
+
+## Tests starten
+
+Linux, macOS oder Windows mit MSYS2 / Git Bash, im Ordner `Kollege/Aufgaben_3`:
+
+```bash
+./run_tests.sh
+```
+
+Mit clang statt g++:
+
+```bash
+CXX=clang++ ./run_tests.sh
+```
+
+Windows mit Visual Studio (in der „Developer Command Prompt“, im Ordner `Kollege/Aufgaben_3`):
+
+```
+mkdir build
+cl /std:c++17 /EHsc /W4 /utf-8 Schwierigkeit\DifficultyLogic.cpp Schwierigkeit\Tests\DifficultyLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\difficulty_test.exe /Fobuild\
+build\difficulty_test.exe ..\..\Vorbereitung\Werte
+```
+
+Die Tests bekommen den Ordner mit den CSV-Dateien als Argument. Ohne Argument suchen sie
+`../../Vorbereitung/Werte`, also passend, wenn man sie aus `Kollege/Aufgaben_3` startet.

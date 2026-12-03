@@ -218,3 +218,49 @@ std::optional<WeaponRow> ParseWeaponRow(const std::vector<std::string>& header, 
     }
     return out;
 }
+
+std::optional<DifficultyRow> ParseDifficultyRow(const std::vector<std::string>& header, const std::string& line)
+{
+    namespace col = csv_columns;
+    const Row row(header, SplitCsvLine(line));
+    DifficultyRow out{};
+
+    const bool ok = row.Valid() &&
+                    row.Text(col::kName, out.name) &&
+                    row.Number(col::kStaminaCost, out.staminaCost) &&
+                    row.Number(col::kStaminaRecovery, out.staminaRecovery) &&
+                    row.Number(col::kEnemyHealth, out.enemyHealth) &&
+                    row.Number(col::kEnemyDamage, out.enemyDamage) &&
+                    row.Number(col::kCratePitons, out.cratePitons) &&
+                    row.Number(col::kCrateSupplies, out.crateSupplies) &&
+                    row.Number(col::kColdRate, out.coldRate) &&
+                    row.Number(col::kStormFrequency, out.stormFrequency) &&
+                    row.Number(col::kBrittleRock, out.brittleRock) &&
+                    row.Number(col::kRadioRange, out.radioRange) &&
+                    row.Flag(col::kNoiseAttractsEnemies, out.noiseAttractsEnemies);
+
+    if (!ok)
+    {
+        return std::nullopt;
+    }
+    return out;
+}
+
+std::optional<PlayerCountRow> ParsePlayerCountRow(const std::vector<std::string>& header, const std::string& line)
+{
+    namespace col = csv_columns;
+    const Row row(header, SplitCsvLine(line));
+    PlayerCountRow out{};
+
+    const bool ok = row.Valid() &&
+                    row.Number(col::kPlayers, out.players) &&
+                    row.Number(col::kEnemyHealth, out.enemyHealth) &&
+                    row.Number(col::kEnemyDamage, out.enemyDamage) &&
+                    row.Number(col::kEnemyCount, out.enemyCount);
+
+    if (!ok)
+    {
+        return std::nullopt;
+    }
+    return out;
+}

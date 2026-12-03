@@ -6,6 +6,8 @@ Diese CSV-Dateien sind **Startwerte zum Feintunen**, keine fertigen Zahlen. Sie 
 |---|---|---|
 | `DT_Ausdauer.csv` | 1.6 Ausdauer | Verbrauch und Erholung pro Aktion |
 | `DT_Waffen.csv` | 5.1, 5.2 und Phase 8 | Alle Waffen mit erfundenen Namen und Werten |
+| `DT_Schwierigkeit.csv` | 9.1, 15.2 | Faktoren pro Stufe (Einsteiger, Normal, Expedition), 1.0 = wie Normal |
+| `DT_Spielerzahl.csv` | 9.1 | Faktoren für Gegner bei 1 bis 4 Spielern, 1 Spieler zählt wie 2 |
 
 ## Für die lokale Claude-Session
 

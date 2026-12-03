@@ -44,6 +44,23 @@ namespace csv_columns
     constexpr const char* kWeight = "Gewicht";
     constexpr const char* kInventorySlots = "Inventarplaetze";
     constexpr const char* kRange = "Reichweite";
+
+    // DT_Schwierigkeit.csv (Name wie oben)
+    constexpr const char* kStaminaCost = "AusdauerVerbrauch";
+    constexpr const char* kStaminaRecovery = "AusdauerErholung";
+    constexpr const char* kEnemyHealth = "GegnerLeben";     // auch in DT_Spielerzahl.csv
+    constexpr const char* kEnemyDamage = "GegnerSchaden";   // auch in DT_Spielerzahl.csv
+    constexpr const char* kCratePitons = "HakenInKiste";
+    constexpr const char* kCrateSupplies = "VorraeteInKiste";
+    constexpr const char* kColdRate = "Auskuehlen";
+    constexpr const char* kStormFrequency = "SturmHaeufigkeit";
+    constexpr const char* kBrittleRock = "BruechigerFels";
+    constexpr const char* kRadioRange = "FunkReichweite";
+    constexpr const char* kNoiseAttractsEnemies = "LaermLocktGegner";
+
+    // DT_Spielerzahl.csv
+    constexpr const char* kPlayers = "Spieler";
+    constexpr const char* kEnemyCount = "GegnerAnzahl";
 }
 
 // ---- Structs ---------------------------------------------------------------
@@ -77,6 +94,30 @@ struct WeaponRow {
     std::string description;      // Beschreibung
 };
 
+// Eine Zeile aus DT_Schwierigkeit.csv. Alle Zahlen sind Faktoren (1.0 = wie Normal).
+struct DifficultyRow {
+    std::string name;            // Name: Einsteiger, Normal, Expedition
+    float staminaCost;           // AusdauerVerbrauch
+    float staminaRecovery;       // AusdauerErholung
+    float enemyHealth;           // GegnerLeben
+    float enemyDamage;           // GegnerSchaden
+    float cratePitons;           // HakenInKiste
+    float crateSupplies;         // VorraeteInKiste
+    float coldRate;              // Auskuehlen
+    float stormFrequency;        // SturmHaeufigkeit
+    float brittleRock;           // BruechigerFels
+    float radioRange;            // FunkReichweite
+    bool noiseAttractsEnemies;   // LaermLocktGegner
+};
+
+// Eine Zeile aus DT_Spielerzahl.csv. Die Zahlen sind Faktoren (1.0 = wie 2 Spieler).
+struct PlayerCountRow {
+    int players;                 // Spieler (1 bis 4)
+    float enemyHealth;           // GegnerLeben
+    float enemyDamage;           // GegnerSchaden
+    float enemyCount;            // GegnerAnzahl
+};
+
 // ---- Schnittstelle ---------------------------------------------------------
 
 // Zerlegt eine CSV-Zeile in Felder. Trenner ist das Komma.
@@ -93,3 +134,9 @@ std::optional<StaminaRow> ParseStaminaRow(const std::vector<std::string>& header
 // Wandelt eine Datenzeile von DT_Waffen.csv in einen WeaponRow. Regeln wie bei ParseStaminaRow.
 // Wahrheitswerte: true/false (gross oder klein) oder 1/0.
 std::optional<WeaponRow> ParseWeaponRow(const std::vector<std::string>& header, const std::string& line);
+
+// Wandelt eine Datenzeile von DT_Schwierigkeit.csv in einen DifficultyRow. Regeln wie bei ParseStaminaRow.
+std::optional<DifficultyRow> ParseDifficultyRow(const std::vector<std::string>& header, const std::string& line);
+
+// Wandelt eine Datenzeile von DT_Spielerzahl.csv in einen PlayerCountRow. Regeln wie bei ParseStaminaRow.
+std::optional<PlayerCountRow> ParsePlayerCountRow(const std::vector<std::string>& header, const std::string& line);
