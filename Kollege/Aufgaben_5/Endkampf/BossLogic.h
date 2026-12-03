@@ -25,8 +25,9 @@ constexpr float kBossFleeMinTimeS = 60.0f;        // Flucht in Stufe 5 früheste
 constexpr int kBossFleeMinHits = 8;               // ... und mindestens 8 Treffern in Stufe 5
 constexpr float kBossLastStageCooldownFactor = 0.6f;  // Stufe 5: alle Angriffe schneller
 
-// Kleine Toleranz für Timer, damit 1.9 s + 0.1 s sicher 2 s ergeben
-constexpr float kBossTimerTolerance = 1e-4f;
+// Toleranz für Timer (Rundung, wenn viele kleine dt zusammengezählt werden):
+// 1.9 s + 0.1 s ergeben sicher 2 s, 3600 Bilder bei 60 pro Sekunde sicher 60 s
+constexpr float kBossTimerTolerance = 1e-3f;
 
 // Grösse pro Stufe 1 bis 5
 constexpr float kBossScale[kBossLastStage] = {1.0f, 1.1f, 1.25f, 1.5f, 2.0f};

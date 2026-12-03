@@ -23,8 +23,9 @@ constexpr float kNone = -1.0f;
 // Signalpistole verscheucht in diesem Umkreis (Sturzflieger laut Übergabe, Seilnager: Annahme, gleich)
 constexpr float kFlareScareRangeM = 20.0f;
 
-// Kleine Toleranz für Timer, damit 15 × 0.1 s sicher 1.5 s ergeben
-constexpr float kTimerTolerance = 1e-4f;
+// Toleranz für Timer und Seil-Schaden (Rundung, wenn viele kleine dt zusammengezählt werden):
+// 15 × 0.1 s ergeben sicher 1.5 s, 1200 Bilder bei 60 pro Sekunde sicher 20 s
+constexpr float kTimerTolerance = 1e-3f;
 
 // Sturzflieger
 constexpr float kDiverWarningTimeS = 1.5f;      // Schrei vor dem Sturzflug

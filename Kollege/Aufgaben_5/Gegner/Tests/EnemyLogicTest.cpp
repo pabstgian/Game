@@ -428,6 +428,16 @@ namespace
                         std::to_string(spawns));
         }
         {
+            NestState s{};
+            int spawnFrame = -1;
+            for (int frame = 1; frame <= 1200 && spawnFrame < 0; ++frame) // 20 s bei 60 Bildern pro Sekunde
+            {
+                s = Next(s, NestInputs{}, 1.0f / 60.0f);
+                spawnFrame = s.spawnNow ? frame : -1;
+            }
+            test::Check(c, spawnFrame == 1200, "60 Bilder pro Sekunde: Spawn genau im 1200. Bild (20 s)", std::to_string(spawnFrame));
+        }
+        {
             NestState s{25.0f, false, false};
             NestInputs full;
             full.activeSpawned = 3;

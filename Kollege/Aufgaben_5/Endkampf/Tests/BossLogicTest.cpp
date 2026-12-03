@@ -176,6 +176,17 @@ namespace
             test::Check(c, !s.fled, "Stufe 1 flieht nie", Describe(s));
         }
         {
+            BossState s = Hits(StageFive(), 8);
+            s.timeInStage = 0.0f;
+            int fledFrame = -1;
+            for (int frame = 1; frame <= 3600 && fledFrame < 0; ++frame) // 60 s bei 60 Bildern pro Sekunde
+            {
+                s = BossTick(s, 1.0f / 60.0f);
+                fledFrame = s.fled ? frame : -1;
+            }
+            test::Check(c, fledFrame == 3600, "60 Bilder pro Sekunde: Flucht genau im 3600. Bild (60 s)", std::to_string(fledFrame));
+        }
+        {
             BossState s = StageFive();
             s = BossPinned(BossTick(s, 60.0f));
             s = Hits(s, 4);
