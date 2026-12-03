@@ -23,11 +23,15 @@
 
 #include <vector>
 
-// ---- Einstellbare Werte (Startwerte) ----------------------------------------
+// ---- Feste Werte (Übergabe 6, nicht einstellbar) ---------------------------
 
-constexpr int kNoRopePlayer = -1;   // Rückgabe von LeaderIndex und LastIndex, wenn niemand zählt (niemand lebt)
+// Rückgabe von LeaderIndex und LastIndex, wenn niemand zählt (niemand lebt). Nicht einstellbar: die Übergabe 6 legt
+// −1 fest ("Niemand lebt: −1"), das Spiel und die Tests verlassen sich auf genau diese Zahl. Es gibt in diesem Teil
+// keine einstellbaren Werte.
+constexpr int kNoRopePlayer = -1;
 
-static_assert(kNoRopePlayer < 0, "Reihenfolge am Seil: kNoRopePlayer darf kein gültiger Index sein");
+static_assert(kNoRopePlayer == -1,
+              "Reihenfolge am Seil: Übergabe 6 legt -1 fest, wenn niemand zählt (nicht einstellbar)");
 
 // ---- Typen -----------------------------------------------------------------
 

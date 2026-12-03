@@ -175,6 +175,21 @@ namespace
         test::Check(c, RopeOrder(pairs, four) == std::vector<int>{1, 3, 0, 2},
                     "{50, 100, 50, 100}: Reihenfolge {1, 3, 0, 2} (gleich hoch: kleinerer Index vorne)",
                     Describe(RopeOrder(pairs, four)));
+
+        // Gleichstand-Regel für jede Länge: RopeOrder muss stabil sortieren. std::sort ist nicht stabil, das fällt
+        // aber erst ab 17 Einträgen auf (libstdc++ von g++ und clang sortiert bis 16 Einträge per Einfügen und behält
+        // dabei zufällig die Index-Reihenfolge). Deshalb 40 gleich hohe Spieler, mehr als je in einer Seilschaft.
+        constexpr int kManySame = 40;
+        const Heights manySame(static_cast<std::size_t>(kManySame), 50.0f);
+        const Alive manyAlive(static_cast<std::size_t>(kManySame), true);
+        std::vector<int> indexOrder;
+        for (int i = 0; i < kManySame; ++i)
+        {
+            indexOrder.push_back(i);
+        }
+        test::Check(c, RopeOrder(manySame, manyAlive) == indexOrder,
+                    "40 gleich hoch: Reihenfolge {0, 1, ..., 39} (stabil sortiert, nicht nur bei wenigen Spielern)",
+                    Describe(RopeOrder(manySame, manyAlive)));
         const Alive middleDead = {true, false, true};
         test::Check(c, RopeOrder(kThree, middleDead) == std::vector<int>{0, 2}, "Spieler 1 tot: Reihenfolge {0, 2}",
                     Describe(RopeOrder(kThree, middleDead)));
