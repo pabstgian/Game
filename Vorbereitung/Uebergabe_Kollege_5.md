@@ -2,14 +2,14 @@
 
 **Für:** Kollege, ohne Unreal Engine
 **Von:** Gian
-**Stand:** Gians lokale Session ist bei **Schritt 3.2** (Seil begrenzt den Abstand) und baut deine `RopeLogic` gerade in Unreal ein. Übergabe 1 bis 4 und die Korrekturen danach sind im Hauptbranch `ccr-6b5cba73-4t0icb`, alle 435 Tests bestehen.
+**Stand:** Gians lokale Session hat **Schritt 3.3** (Sturz und Festkrallen) fertig und macht als Nächstes 3.4 (Hochziehen und Seil kappen) selbst. Deine `RopeLogic` ist dort eingebaut. Übergabe 1 bis 4 und die Korrekturen danach sind im Hauptbranch `ccr-6b5cba73-4t0icb`, alle 435 Tests bestehen.
 
 ---
 
 ## 0. Wichtig vorab
 
 - **Bestehende Schnittstellen nicht brechen.** Gian baut `RopeLogic`, `PitonLogic` und die CSV-Parser gerade ein. Neue Parameter nur mit Standardwert, nichts umbenennen, nichts in einen Namensraum verschieben.
-- **Reihenfolge = Wichtigkeit.** A bis C braucht Gian in den nächsten Schritten (3.3 bis 6.4). D bis I kommen später. Wenn die Zeit knapp ist: lieber A bis E sauber als alles halb.
+- **Reihenfolge = Wichtigkeit.** A bis C braucht Gian in den nächsten Schritten (Phase 4 bis 6). **Nicht** bauen: Sturz und Festkrallen (3.3, hat Gian schon) und Hochziehen und Seil kappen (3.4, macht Gian selbst). D bis I kommen später. Wenn die Zeit knapp ist: lieber A bis E sauber als alles halb.
 - **Gleiche Regeln wie bisher:** reines C++17, ohne Zustand testbar, Bezeichner Englisch, Zahlen in CSV oder als Konstanten oben in der Datei, ein Commit pro Teil, Commit-Nachricht auf Deutsch, kein Push auf den Hauptbranch. Vorher `git merge origin/ccr-6b5cba73-4t0icb`.
 - **Neue Ordner:** `Kollege/Aufgaben_5/<Teil>/`, eigenes `run_tests.sh`.
 - **Alle neuen Zahlen sind Startwerte.** Wenn dir eine Zahl unsinnig vorkommt, setz sie trotzdem so um und schreib es in die Rückmeldung.
@@ -17,7 +17,7 @@
 | Teil | Inhalt | Schritt im Prompt | Ordner |
 |---|---|---|---|
 | A | Offene Punkte aus Übergabe 1 (Haken) | 4.1, 4.4 | bestehend: `Kollege/Seil_Haken/` |
-| B | Sturz, Halten, Hochziehen, Seil kappen | 3.3, 3.4, 4.2 | `Sturz/` |
+| B | Fallhöhe mit Zwischensicherung, Aufprall-Schaden, Notfallschirm | 4.2, 6.4, 8.1 | `Sturz/` |
 | C | Fixseil, Steigklemme, Respawn im Lager | 6.2, 6.4 | `Fixseil_Respawn/` |
 | D | Harpunen-Leine und Enterhaken | 8.6, 8.7 | `Leine/` |
 | E | Gegner: Werte, Verhalten, Beute, Nester | 9.1 bis 9.5 | `Gegner/` |
@@ -41,35 +41,27 @@ Tests anpassen: `CanPlacePiton(8, true)` ist jetzt **true**, `CanPlacePiton(0, t
 
 ---
 
-## Teil B: Sturz, Halten, Hochziehen, Seil kappen
+## Teil B: Fallhöhe mit Zwischensicherung, Aufprall-Schaden, Notfallschirm
 
-Aus dem Prompt: Fällt jemand, spannt sich das Seil und reisst die anderen mit. Wer die Taste hält, krallt sich fest (16.7 Ausdauer pro Sekunde, `DT_Ausdauer.csv`). Haken mit Zwischensicherung fangen Stürze, die Fallhöhe ist etwa **doppelt so gross wie der Abstand über dem letzten Haken**. Hochziehen durch den Oberen oder selbst am Seil hochklettern. Seil kappen mit dem Messer.
+**Schon erledigt, nicht bauen:** Sturz und Festkrallen (3.3) hat Gian in Unreal gebaut. Hochziehen und Seil kappen (3.4) macht er als Nächstes selbst. Deine Logik hier kommt erst danach zum Einsatz: bei den Haken (4.2), beim Notfallschirm (6.4) und beim Schaden (8.1).
+
+Aus dem Prompt: Haken mit Zwischensicherung fangen Stürze, die Fallhöhe ist etwa **doppelt so gross wie der Abstand über dem letzten Haken**. Wer nicht gefangen wird und aufschlägt, nimmt Schaden. Der Notfallschirm bremst den Sturz.
 
 ### Regeln (Startwerte)
 - **Fixpunkt** = letzter Haken mit eingehängtem Seil oder, ohne Haken, der sichernde Mitspieler.
 - **Fallhöhe** = 2 × Höhe über dem Fixpunkt + Schlappseil. Liegt man **unter** dem Fixpunkt (Nachsteiger), nur das Schlappseil.
-- **Sturz-Stärke:** leicht unter 3 m, mittel 3 bis 8 m, **hart ab 8 m**. „Hart“ zählt für die Seil-Abnutzung aus Übergabe 4.
-- **Halten ohne Haken:** Der Haltende braucht sofort Ausdauer: leicht 5, mittel 15, hart 30. Hat er weniger und ist nicht gesichert, wird er **mitgerissen**. Gesichert (am Haken) hält er immer, die Kosten fallen trotzdem an.
+- **Sturz-Stärke:** leicht unter 3 m, mittel 3 bis 8 m, **hart ab 8 m**. „Hart“ zählt für die Seil-Abnutzung aus Übergabe 4 und belastet den Haken (`ApplyFall`).
 - **Schaden**, wenn das Seil **nicht** fängt (Aufprall auf Boden oder Vorsprung): `max(0, (Fallhöhe − 4) × 5)`, Spieler haben 100 Leben. Ein **harter**, aber gehaltener Sturz macht 5 Schaden.
 - **Notfallschirm:** öffnet ab 6 m freiem Fall, dann kein Aufprall-Schaden.
-- **Hochziehen** eines Kameraden: 0.4 m/s, kostet 8 pro Sekunde (`Hochziehen_Kamerad`), nur gesichert oder auf Vorsprung.
-- **Selbst am Seil hochklettern:** 0.6 m/s, kostet 1.2 pro Sekunde.
-- **Seil kappen:** 2 Sekunden × `KnifeCutTimeFactor` (Abnutzung des Messers).
 
 ### Schnittstelle (Vorschlag, Namen frei)
 ```cpp
 enum class FallSeverity { Light, Medium, Hard };
 float FallDistance(float heightAboveAnchorM, float slackM);
 FallSeverity ClassifyFall(float fallDistanceM);
-float CatchStaminaCost(FallSeverity s);
-bool  PartnerHolds(float partnerStamina, bool partnerSecured, FallSeverity s);
 float ImpactDamage(float freeFallM, bool parachuteOpened);
 float CaughtFallDamage(FallSeverity s);
 bool  ParachuteCanOpen(float freeFallM);
-bool  CanPullUp(bool pullerSecured);
-float PullUpTime(float distanceM);
-float ClimbRopeTime(float distanceM);
-float CutRopeTime(float knifeCutTimeFactor);
 ```
 
 ### Testfälle
@@ -78,14 +70,13 @@ float CutRopeTime(float knifeCutTimeFactor);
 | 3 m über dem Haken, 0.5 m Schlappseil | Fallhöhe 6.5 m, mittel |
 | 5 m über dem Fixpunkt | 10 m, hart |
 | 2 m **unter** dem Fixpunkt, 1 m Schlappseil | 1 m, leicht |
-| Hart, Partner 20 Ausdauer, ungesichert | mitgerissen |
-| Hart, Partner 20 Ausdauer, gesichert | hält |
 | Aufprall nach 10 m | 30 Schaden |
 | Aufprall nach 24 m | 100 Schaden |
 | Aufprall nach 10 m mit Schirm | 0 |
 | Schirm nach 5 m freiem Fall | kann nicht öffnen |
-| Hochziehen 10 m | 25 s |
-| Seil kappen, Messer neu / ganz abgenutzt | 2 s / 6 s |
+| Harter, gehaltener Sturz | 5 Schaden |
+
+Falls Gians Sturz in Unreal schon eigene Werte für die Fallhöhe nutzt: in der Rückmeldung erwähnen. Gian gleicht das dann ab.
 
 ---
 
