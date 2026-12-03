@@ -149,7 +149,7 @@ Spalten: `Name,Ort,Hoehe,Inhalt1,Menge1,Inhalt2,Menge2,Inhalt3,Menge3,Kaputt,Tex
 
 ### Regeln
 - **Ein Fund gibt seinen Inhalt einmal pro Team.** Danach ist er leer.
-- **Kaputt = true:** Werkzeuge und Ausrüstung mit Abnutzung (Steigeisen, Waffen, Funkgerät, Messer, Seil) starten mit `BrokenFindWear` aus `DT_Abnutzung.csv`. Gibt es für ein Item keine Abnutzungszeile, ist es einfach normal.
+- **Kaputt = true:** Werkzeuge und Ausrüstung mit Abnutzung (Steigeisen, Waffen, Messer, Seil) starten mit `BrokenFindWear` aus `DT_Abnutzung.csv`. Gibt es für ein Item keine Abnutzungszeile, ist es einfach normal.
 - **TextKey** wird nur mitgeliefert. Was mit der Seite passiert (vorlesen, Rucksack), regelt der Story-Fortschritt im GitHub-Auftrag, nicht du.
 
 ### Schnittstelle (Vorschlag)
