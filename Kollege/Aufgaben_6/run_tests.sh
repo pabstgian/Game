@@ -33,6 +33,7 @@ run_test() {
 }
 
 run_test daytime_test "" Tageszeit/DayTimeLogic.cpp Tageszeit/Tests/DayTimeLogicTest.cpp
+run_test natural_hazard_test "$VALUES_DIR" Naturgefahren/NaturalHazardLogic.cpp Naturgefahren/Tests/NaturalHazardLogicTest.cpp "$WEAR_LOGIC" "$PITON_LOGIC" "$DIFFICULTY_LOGIC" "$CSV_ROWS"
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."
