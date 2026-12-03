@@ -12,6 +12,7 @@ Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_2.md`. Gleicher Aufbau wie `
 | `Texte/Tests/StringsCheck.cpp` | Prüft `Vorbereitung/Texte/Strings_DE.csv` (Spalten, Keys, Deutsch, Englisch) | 14.3, 15.6 |
 | `Tests/WeaponTable.h` | Test-Hilfe: liest `DT_Waffen.csv` | |
 | `run_tests.sh` | Baut und startet alle Tests | |
+| `Rueckmeldung.md` | Tests, Annahmen und offene Fragen an Gian | |
 
 Verwendet aus Übergabe 1: `Kollege/Seil_Haken/CsvRows.h` (`WeaponRow`, `ParseWeaponRow`) und
 `Kollege/Seil_Haken/Tests/TestUtil.h`. Alle einstellbaren Werte stehen als `constexpr` oben in den Headern.
