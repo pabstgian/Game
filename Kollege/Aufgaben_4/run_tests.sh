@@ -29,6 +29,7 @@ run_test() {
 
 run_test wear_test "$VALUES_DIR" Abnutzung/WearLogic.cpp Abnutzung/Tests/WearLogicTest.cpp "$CSV_ROWS" "$WEAPON_LOGIC"
 run_test crafting_test "$VALUES_DIR" Herstellen/CraftingLogic.cpp Herstellen/Tests/CraftingLogicTest.cpp "$CSV_ROWS"
+run_test transfer_test "" Weitergeben/TransferLogic.cpp Weitergeben/Tests/TransferLogicTest.cpp Abnutzung/WearLogic.cpp
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."

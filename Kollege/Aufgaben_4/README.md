@@ -12,6 +12,8 @@ Die Korrekturen aus Aufgabe A stecken in den bestehenden Dateien von `Kollege/Au
 | `Abnutzung/Tests/WearLogicTest.cpp` | Tests mit den Werten aus `DT_Abnutzung.csv`, Waffe über `IsJammed` | |
 | `Herstellen/CraftingLogic.h` / `.cpp` | Rezept-Status für das Menü, Herstellen im Lager | 8.13 |
 | `Herstellen/Tests/CraftingLogicTest.cpp` | Tests mit den Rezepten aus `DT_Rezepte.csv` | |
+| `Weitergeben/TransferLogic.h` / `.cpp` | Am Seil weitergeben, Zuwerfen mit Fang-Chance | 8.11 |
+| `Weitergeben/Tests/TransferLogicTest.cpp` | Tests zum Weitergeben, zusammen mit `Roll` | |
 | `Tests/Tables.h` | Test-Hilfe: liest die neuen Werte-Tabellen | |
 | `run_tests.sh` | Baut und startet alle Tests | |
 
@@ -27,6 +29,9 @@ stehen in `Kollege/Seil_Haken/CsvRows.h`. Alle einstellbaren Werte stehen als `c
 (`have` / `need`, `enough = false` → Zutat rot, `FormatIngredient` gibt „Flieger-Federn 3/4“), `canCraft`
 (`false` → Zeile grau) und `reason`. Der Knopf „Herstellen“ ruft `Craft` auf. Ausserhalb des Lagers steht
 überall „Nur im Lager“. `Craft` prüft keinen Platz und kein Gewicht im Rucksack.
+
+**Zuwerfen:** Ob gefangen wird, entscheidet `Roll(CatchChance(...), random01)` aus `Abnutzung/WearLogic.h`,
+mit `random01` von aussen (in Unreal z.B. `FMath::FRand()`).
 
 ## Tests starten
 
@@ -50,7 +55,9 @@ cl /std:c++17 /EHsc /W4 /utf-8 Abnutzung\WearLogic.cpp Abnutzung\Tests\WearLogic
 build\wear_test.exe ..\..\Vorbereitung\Werte
 cl /std:c++17 /EHsc /W4 /utf-8 Herstellen\CraftingLogic.cpp Herstellen\Tests\CraftingLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\crafting_test.exe /Fobuild\
 build\crafting_test.exe ..\..\Vorbereitung\Werte
+cl /std:c++17 /EHsc /W4 /utf-8 Weitergeben\TransferLogic.cpp Weitergeben\Tests\TransferLogicTest.cpp Abnutzung\WearLogic.cpp /Febuild\transfer_test.exe /Fobuild\
+build\transfer_test.exe
 ```
 
-Die Tests bekommen den Ordner mit den CSV-Dateien als Argument. Ohne Argument suchen sie
+Die Tests bekommen den Ordner mit den CSV-Dateien als Argument (`transfer_test` braucht keinen). Ohne Argument suchen sie
 `../../Vorbereitung/Werte`, also passend, wenn man sie aus `Kollege/Aufgaben_4` startet.
