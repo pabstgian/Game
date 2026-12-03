@@ -34,6 +34,11 @@ bool IsHardFall(FallSeverity severity)
     return severity == FallSeverity::Hard;
 }
 
+bool LoadsPiton(FallSeverity severity)
+{
+    return severity == FallSeverity::Medium || severity == FallSeverity::Hard;
+}
+
 float ImpactDamage(float freeFallM, bool parachuteOpened)
 {
     if (parachuteOpened)

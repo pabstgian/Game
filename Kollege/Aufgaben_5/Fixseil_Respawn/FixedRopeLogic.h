@@ -11,10 +11,10 @@
 
 // ---- Einstellbare Werte (Startwerte, Übergabe 5) ---------------------------
 
-constexpr float kFixedRopeRollLengthM = 50.0f;   // eine Fixseil-Rolle
+constexpr float kFixedRopeRollLengthM = 50.0f;   // eine Fixseil-Rolle (= Wert von FixseilRolle in DT_Items.csv, ein Test prüft das)
 constexpr int kFixedRopeAnchorPitons = 1;         // Verankern verbraucht so viele Haken
 constexpr float kClimbSpeedMps = 0.5f;            // normales Klettern
-constexpr float kAscenderSpeedFactor = 3.0f;      // Steigklemme: dreimal so schnell wie Klettern
+constexpr float kAscenderSpeedFactor = 5.0f;      // Steigklemme: fünfmal so schnell wie Klettern (2.5 m/s)
 constexpr float kBackToTeamLimitS = 60.0f;        // Ziel: in unter 1 Minute zurück
 
 static_assert(kClimbSpeedMps > 0.0f && kAscenderSpeedFactor > 0.0f, "Fixseil: Tempo muss positiv sein");
@@ -25,14 +25,14 @@ static_assert(kClimbSpeedMps > 0.0f && kAscenderSpeedFactor > 0.0f, "Fixseil: Te
 // das entscheidet das Spiel) und mit mindestens 1 Haken. Der Haken wird dabei verbraucht (zieht das Spiel ab).
 bool CanAnchorFixedRope(bool secured, int pitonsHeld);
 
-// Tempo mit der Steigklemme in m/s: kClimbSpeedMps × kAscenderSpeedFactor = 1.5
+// Tempo mit der Steigklemme in m/s: kClimbSpeedMps × kAscenderSpeedFactor = 2.5
 float AscenderSpeed();
 
-// Zeit am Fixseil mit Steigklemme in Sekunden: distanceM / 1.5 (60 m → 40 s). Negativ und NaN: 0.
+// Zeit am Fixseil mit Steigklemme in Sekunden: distanceM / 2.5 (60 m → 24 s). Negativ und NaN: 0.
 float AscenderTime(float distanceM);
 
 // Ausdauer für distanceM mit der Steigklemme: AscenderTime × VerbrauchProSekunde der Zeile Steigklemme
-// (1.0 → 60 m kosten 40 Ausdauer). Ein negativer Verbrauch zählt als 0.
+// (1.0 → 60 m kosten 24 Ausdauer). Ein negativer Verbrauch zählt als 0.
 float AscenderStaminaCost(float distanceM, const StaminaRow& ascenderRow);
 
 // Gesamtlänge von aneinandergehängten Fixseilen: rolls × 50 m. Negative Werte: 0.
@@ -42,5 +42,5 @@ float FixedRopeLength(int rolls);
 int FixedRopeRollsNeeded(float distanceM);
 
 // Ist ein Abgestürzter mit der Steigklemme in unter 1 Minute zurück? AscenderTime(distanceM) < 60 s.
-// 60 m → 40 s → true, 90 m → 60 s → false, 120 m → 80 s → false.
+// 60 m → 24 s → true, 120 m → 48 s → true, 150 m → 60 s → false.
 bool BackWithinAMinute(float distanceM);

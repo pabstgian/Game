@@ -37,15 +37,15 @@ namespace
     void TestAscender(test::Counter& c)
     {
         // Aus der Übergabe
-        test::Check(c, test::Near(AscenderTime(60.0f), 40.0f) && BackWithinAMinute(60.0f),
-                    "60 m mit Steigklemme: 40 s, unter 1 Minute", ToString(AscenderTime(60.0f)));
-        test::Check(c, test::Near(AscenderTime(120.0f), 80.0f) && !BackWithinAMinute(120.0f),
-                    "120 m mit Steigklemme: 80 s, nicht unter 1 Minute", ToString(AscenderTime(120.0f)));
+        test::Check(c, test::Near(AscenderTime(60.0f), 24.0f) && BackWithinAMinute(60.0f),
+                    "60 m mit Steigklemme: 24 s, unter 1 Minute", ToString(AscenderTime(60.0f)));
+        test::Check(c, test::Near(AscenderTime(120.0f), 48.0f) && BackWithinAMinute(120.0f),
+                    "120 m mit Steigklemme: 48 s, unter 1 Minute", ToString(AscenderTime(120.0f)));
 
         // Zusätzlich
-        test::Check(c, test::Near(AscenderSpeed(), 1.5f), "Steigklemme: 1.5 m/s (3 × 0.5)", ToString(AscenderSpeed()));
-        test::Check(c, test::Near(AscenderSpeed(), 3.0f * kClimbSpeedMps), "Steigklemme ist dreimal so schnell wie Klettern");
-        test::Check(c, !BackWithinAMinute(90.0f) && BackWithinAMinute(89.9f), "Grenze: 90 m = 60 s ist nicht mehr unter 1 Minute");
+        test::Check(c, test::Near(AscenderSpeed(), 2.5f), "Steigklemme: 2.5 m/s (5 × 0.5)", ToString(AscenderSpeed()));
+        test::Check(c, test::Near(AscenderSpeed(), 5.0f * kClimbSpeedMps), "Steigklemme ist fünfmal so schnell wie Klettern");
+        test::Check(c, !BackWithinAMinute(150.0f) && BackWithinAMinute(149.9f), "Grenze: 150 m = 60 s ist nicht mehr unter 1 Minute");
         test::Check(c, AscenderTime(0.0f) == 0.0f && AscenderTime(-5.0f) == 0.0f && AscenderTime(kNaN) == 0.0f,
                     "0 m, negativ und NaN: 0 s");
         test::Check(c, BackWithinAMinute(0.0f), "Schon beim Team: true");
@@ -70,7 +70,10 @@ namespace
 
     void TestTables(test::Counter& c, const std::vector<ItemRow>& items, const std::vector<StaminaRow>& stamina)
     {
-        test::Check(c, test::FindByName(items, "FixseilRolle") != nullptr, "DT_Items.csv: Item FixseilRolle vorhanden");
+        const ItemRow* roll = test::FindByName(items, "FixseilRolle");
+        test::Check(c, roll != nullptr, "DT_Items.csv: Item FixseilRolle vorhanden");
+        test::Check(c, roll && roll->effect == "FixseilLaenge" && test::Near(roll->value, kFixedRopeRollLengthM),
+                    "FixseilRolle: Wirkung FixseilLaenge, Wert = kFixedRopeRollLengthM (50)");
         test::Check(c, test::FindByName(items, "Steigklemme") != nullptr, "DT_Items.csv: Item Steigklemme vorhanden");
         test::Check(c, test::FindByName(items, "Haken") != nullptr, "DT_Items.csv: Item Haken vorhanden");
 
@@ -82,7 +85,7 @@ namespace
         }
         test::Check(c, test::Near(ascender->costPerSecond, 1.0f), "Steigklemme kostet 1 Ausdauer pro Sekunde",
                     ToString(ascender->costPerSecond));
-        test::Check(c, test::Near(AscenderStaminaCost(60.0f, *ascender), 40.0f), "60 m mit Steigklemme: 40 Ausdauer",
+        test::Check(c, test::Near(AscenderStaminaCost(60.0f, *ascender), 24.0f), "60 m mit Steigklemme: 24 Ausdauer",
                     ToString(AscenderStaminaCost(60.0f, *ascender)));
         StaminaRow negative = *ascender;
         negative.costPerSecond = -5.0f;

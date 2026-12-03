@@ -49,9 +49,12 @@ float FallDistance(float heightAboveAnchorM, float slackM);
 // Leicht unter 3 m, mittel 3 bis unter 8 m, hart ab 8 m. NaN und negative Werte: leicht.
 FallSeverity ClassifyFall(float fallDistanceM);
 
-// Zählt der Sturz für die Seil-Abnutzung (WearAfterUse mit der Zeile "Seil") und belastet er den Haken
-// (ApplyFall)? Nur ein harter Sturz.
+// Zählt der Sturz für die Seil-Abnutzung (WearAfterUse mit der Zeile "Seil")? Nur ein harter Sturz.
+// Für den Haken gilt LoadsPiton.
 bool IsHardFall(FallSeverity severity);
+
+// Belastet der Sturz den Haken (PitonHoldsFall, dann ApplyFall)? Mittlere und harte Stürze (Entscheid nach Übergabe 5).
+bool LoadsPiton(FallSeverity severity);
 
 // Aufprall-Schaden, wenn das Seil NICHT fängt (Boden oder Vorsprung):
 // max(0, (freeFallM − 4) × 5). 10 m → 30, 24 m → 100. Nach oben nicht begrenzt (über 100 ist tödlich).

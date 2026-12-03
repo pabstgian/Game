@@ -341,7 +341,7 @@ Fertig wenn: Zwei Spieler teilen im Lager Ausrüstung auf, sehen, was sie in der
 #### 6.4 Notfallschirm, Fixseil und Steigklemme
 ```
 Schritt 6.4 – Notfallschirm, Fixseil, Steigklemme.
-Ziel: Notfallschirm öffnen (einmalig). Fixseil-Rollen (2–3 à 50 m) an der Wand verankern; mit der Steigklemme etwa dreimal so schnell wie beim Klettern hochsteigen, dabei verwundbar.
+Ziel: Notfallschirm öffnen (einmalig). Fixseil-Rollen (2–3 à 50 m) an der Wand verankern; mit der Steigklemme etwa fünfmal so schnell wie beim Klettern hochsteigen (2.5 m/s), dabei verwundbar.
 Fertig wenn: Ein Abgestürzter ist in unter 1 Minute zurück beim Team.
 Danach Meilenstein C: mit 2 bis 4 Freunden einen ganzen Abschnitt spielen und notieren, was nervt und was Spass macht.
 ```

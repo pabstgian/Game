@@ -78,6 +78,8 @@ namespace
                     "0 m, negativ und NaN: leicht");
         test::Check(c, IsHardFall(FallSeverity::Hard) && !IsHardFall(FallSeverity::Medium) && !IsHardFall(FallSeverity::Light),
                     "IsHardFall nur bei hart");
+        test::Check(c, LoadsPiton(FallSeverity::Hard) && LoadsPiton(FallSeverity::Medium) && !LoadsPiton(FallSeverity::Light),
+                    "LoadsPiton bei mittel und hart");
         // 4 m über dem Haken ohne Schlappseil ist genau die Grenze zu hart
         test::Check(c, ClassifyFall(FallDistance(4.0f, 0.0f)) == FallSeverity::Hard &&
                            ClassifyFall(FallDistance(3.9f, 0.0f)) == FallSeverity::Medium,
@@ -130,7 +132,7 @@ namespace
             Piton piton{3, false};
             float ropeWear = 0.0f;
             const FallSeverity s = ClassifyFall(FallDistance(5.0f, 0.0f));
-            if (IsHardFall(s))
+            if (IsHardFall(s) && LoadsPiton(s))
             {
                 const bool held = PitonHoldsFall(piton);
                 piton = ApplyFall(piton);
@@ -143,10 +145,22 @@ namespace
                 test::Check(c, false, "Harter Sturz: Haken hält (3 → 2), Seil-Abnutzung + 0.05", Name(s));
             }
         }
-        // Mittlerer Sturz: weder Haken noch Seil
+        // Mittlerer Sturz: belastet den Haken, das Seil nutzt sich nicht ab
         {
+            Piton piton{3, false};
             const FallSeverity s = ClassifyFall(FallDistance(3.0f, 0.5f));
-            test::Check(c, !IsHardFall(s), "Mittlerer Sturz: belastet weder Haken noch Seil", Name(s));
+            if (LoadsPiton(s))
+            {
+                piton = ApplyFall(piton);
+            }
+            test::Check(c, s == FallSeverity::Medium && piton.fallsLeft == 2 && !IsHardFall(s),
+                        "Mittlerer Sturz: Haken belastet (3 → 2), keine Seil-Abnutzung", Name(s));
+        }
+        // Leichter Sturz: weder Haken noch Seil
+        {
+            const FallSeverity s = ClassifyFall(FallDistance(0.5f, 0.5f));
+            test::Check(c, s == FallSeverity::Light && !LoadsPiton(s) && !IsHardFall(s),
+                        "Leichter Sturz: belastet weder Haken noch Seil", Name(s));
         }
     }
 }

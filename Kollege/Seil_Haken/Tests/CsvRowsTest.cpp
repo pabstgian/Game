@@ -16,7 +16,7 @@ namespace
     constexpr const char* kWeaponFile = "DT_Waffen.csv";
 
     // Erwartete Werte aus den Dateien (Stand der Übergabe)
-    constexpr std::size_t kStaminaRowCount = 15;   // 15 seit Übergabe 4 (Zeile Tee)
+    constexpr std::size_t kStaminaRowCount = 17;   // 17 seit den Korrekturen nach Übergabe 5 (Quergang, Enterhaken)
     constexpr std::size_t kWeaponRowCount = 7;
 
     // Liest alle Zeilen einer Datei. Leer, wenn die Datei fehlt.

@@ -83,9 +83,9 @@ namespace
 
         // Ausdauer und Schiessen
         test::Check(c, LineStaminaCost(30.0f, LineUse::Zipline) == 0.0f, "Rutsche: keine Ausdauer");
-        test::Check(c, test::Near(LineStaminaCost(30.0f, LineUse::Traverse), 120.0f), "Quergang 30 m: 120 Ausdauer (4 pro s)",
+        test::Check(c, test::Near(LineStaminaCost(30.0f, LineUse::Traverse), 60.0f), "Quergang 30 m: 60 Ausdauer (2 pro s)",
                     ToString(LineStaminaCost(30.0f, LineUse::Traverse)));
-        test::Check(c, test::Near(LineStaminaPerSecond(LineUse::Traverse), 4.0f), "Quergang: 4 Ausdauer pro Sekunde");
+        test::Check(c, test::Near(LineStaminaPerSecond(LineUse::Traverse), 2.0f), "Quergang: 2 Ausdauer pro Sekunde");
         test::Check(c, LineStaminaCost(30.0f, LineUse::Unusable) == 0.0f, "Nicht nutzbar: keine Ausdauer");
         test::Check(c, !CanShootOnLine(LineUse::Zipline), "Auf der Rutsche kann man nicht schiessen");
         test::Check(c, CanShootOnLine(LineUse::Traverse) == kCanShootOnTraverse, "Quergang: nach kCanShootOnTraverse");
@@ -124,6 +124,18 @@ namespace
         }
         test::Check(c, test::FindByName(items, "EnterhakenWerfer") != nullptr, "DT_Items.csv: Item EnterhakenWerfer vorhanden");
     }
+
+    void TestStaminaTable(test::Counter& c, const std::vector<StaminaRow>& stamina)
+    {
+        const StaminaRow* traverse = test::FindByName(stamina, "Quergang");
+        test::Check(c, traverse && test::Near(traverse->costPerSecond, kTraverseStaminaPerSec) && traverse->costOneTime == 0.0f,
+                    "DT_Ausdauer.csv: Quergang = kTraverseStaminaPerSec (2 pro s)");
+        const StaminaRow* grapple = test::FindByName(stamina, "Enterhaken");
+        test::Check(c, grapple && test::Near(grapple->costOneTime, kGrappleStaminaCost) && grapple->costPerSecond == 0.0f,
+                    "DT_Ausdauer.csv: Enterhaken = kGrappleStaminaCost (einmalig 5)");
+        test::Check(c, !CanShootOnLine(LineUse::Traverse) && !CanShootOnLine(LineUse::Zipline),
+                    "Auf der Leine kein Schiessen (Rutsche und Quergang)");
+    }
 }
 
 int main(int argc, char** argv)
@@ -149,5 +161,9 @@ int main(int argc, char** argv)
                 "DT_Waffen.csv und DT_Items.csv gelesen",
                 dir + ": " + std::to_string(weapons.size()) + " / " + std::to_string(items.size()) + " Zeilen");
     TestTables(counter, weapons, items);
+    int badStamina = 0;
+    const std::vector<StaminaRow> stamina = test::LoadStamina(dir, badStamina);
+    test::Check(counter, !stamina.empty() && badStamina == 0, "DT_Ausdauer.csv gelesen");
+    TestStaminaTable(counter, stamina);
     return test::Finish(counter, "LineLogic");
 }

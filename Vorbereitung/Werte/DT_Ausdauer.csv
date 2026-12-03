@@ -9,6 +9,8 @@ Einhand_Schiessen,Mit einer Hand halten und schiessen,10.0,0,Sehr hoch: laeuft s
 Festkrallen,Fallenden Kameraden halten / festkrallen,16.7,0,Extrem: haelt man etwa 6 Sekunden
 Haken_Einschlagen,Haken mit dem Hammer einschlagen,3.0,0,Waehrend der 1-2 Sekunden Einschlagen
 Steigklemme,Am Fixseil mit Steigklemme hochsteigen,1.0,0,Gering
+Quergang,An der Harpunen-Leine quer hangeln,2.0,0,Mittel: beide Haende an der Leine
+Enterhaken,Mit dem Enterhaken zu einem Vorsprung hochziehen lassen,0,5,Einmalig beim Zug
 Hochziehen_Kamerad,Haengenden Kameraden am Seil hochziehen,8.0,0,Hoch
 Erholung_Vorsprung,Auf einem Vorsprung stehen oder sitzen,-10.0,0,Negativ = Erholung
 Erholung_Karabiner,Am Karabiner eingehaengt (gesichert am Haken),-5.0,0,Halb so schnell wie auf festem Boden

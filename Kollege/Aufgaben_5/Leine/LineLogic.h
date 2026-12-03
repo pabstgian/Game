@@ -22,9 +22,9 @@ constexpr float kTraverseMaxSlopeDeg = 10.0f;    // −10° bis +10°: Quergang,
 constexpr float kZiplineSpeedMps = 6.0f;
 constexpr float kZiplineStaminaPerSec = 0.0f;
 constexpr float kTraverseSpeedMps = 1.0f;
-constexpr float kTraverseStaminaPerSec = 4.0f;
+constexpr float kTraverseStaminaPerSec = 2.0f;   // = Zeile Quergang in DT_Ausdauer.csv (ein Test prüft das)
 
-// Schiessen auf der Leine. Rutsche: Hände belegt (Übergabe). Quergang: Annahme, hangeln braucht beide Hände.
+// Schiessen auf der Leine. Rutsche: Hände belegt (Übergabe). Quergang: nein, hangeln braucht beide Hände (bestätigt).
 constexpr bool kCanShootOnZipline = false;
 constexpr bool kCanShootOnTraverse = false;
 
@@ -38,7 +38,7 @@ constexpr float kBoltRetrieveRangeM = 2.0f;
 // Enterhaken
 constexpr float kGrappleRangeM = 15.0f;
 constexpr float kGrappleSpeedMps = 4.0f;
-constexpr float kGrappleStaminaCost = 5.0f;   // einmalig
+constexpr float kGrappleStaminaCost = 5.0f;   // einmalig, = Zeile Enterhaken in DT_Ausdauer.csv (ein Test prüft das)
 
 static_assert(kZiplineSpeedMps > 0.0f && kTraverseSpeedMps > 0.0f && kGrappleSpeedMps > 0.0f,
               "Leine: Tempo muss positiv sein");
@@ -68,10 +68,10 @@ LineUse ClassifyLine(float slopeDegrees);
 // Nicht nutzbar: kLineNotUsable (−1). Negative Längen und NaN zählen als 0.
 float LineTravelTime(float lengthM, LineUse use);
 
-// Ausdauer pro Sekunde auf der Leine: Rutsche 0, Quergang 4, nicht nutzbar 0
+// Ausdauer pro Sekunde auf der Leine: Rutsche 0, Quergang 2, nicht nutzbar 0
 float LineStaminaPerSecond(LineUse use);
 
-// Ausdauer für die ganze Strecke: LineTravelTime × LineStaminaPerSecond (Quergang 30 m → 120). Nicht nutzbar: 0.
+// Ausdauer für die ganze Strecke: LineTravelTime × LineStaminaPerSecond (Quergang 30 m → 60). Nicht nutzbar: 0.
 float LineStaminaCost(float lengthM, LineUse use);
 
 // Kann man auf der Leine schiessen? Rutsche nein (Hände belegt), Quergang nach kCanShootOnTraverse.

@@ -17,7 +17,7 @@ Steigklemme,Steigklemme,0.3,0,1,,0,Am Gurt; schnell am Fixseil hochsteigen
 Fernglas,Fernglas,0.5,1,1,,0,Route planen und Gegner markieren
 Funkgeraet,Funkgeraet,0.4,1,1,,0,Funk mit dem Team ueber grosse Distanz
 Kamera,Kamera,0.4,1,1,,0,Eigene Fotos fuer den Abspann
-FixseilRolle,Fixseil-Rolle,3.0,1,1,,0,50 m Fixseil zum Verankern
+FixseilRolle,Fixseil-Rolle,3.0,1,1,FixseilLaenge,50,50 m Fixseil zum Verankern
 Notfallschirm,Notfallschirm,1.5,1,1,,0,Einmal verwendbar; bremst den Sturz
 Gleitschirm,Gleitschirm,3.5,1,1,,0,Selten; zu einer anderen Stelle der Wand gleiten
 EnterhakenWerfer,Enterhaken-Werfer,2.0,1,1,,0,Zieht einen zu entfernten Vorspruengen hoch
