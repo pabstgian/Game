@@ -1,0 +1,8 @@
+Name,Ort,Hoehe,Gegner,MaxAktiv,Intervall,BeuteFaktor
+N01_Untere_Wand,"Felsnische, untere Wand",2100,Sturzflieger,2,30,1
+N02_Hoehle_Gross,"Grosses Nest, Hoehle",2400,Felskrabbler,3,20,2
+N03_Hoehle_Seitengang,"Seitengang, Hoehle",2350,Seilnager,2,25,1
+N04_Wolken,"Ueberhang im Nebel, Wolkendecke",2650,Sturzflieger,3,20,1
+N05_Gletscher,"Serac-Spalte, Gletscherterrasse",2950,Felskrabbler,2,25,1
+N06_Beat,"Eishoehle mit Beat Imhof, obere Eiswand",3600,Sturzflieger,3,20,2
+N07_Sturmzone,"Felsturm, Sturmzone",3950,Seilnager,3,15,2

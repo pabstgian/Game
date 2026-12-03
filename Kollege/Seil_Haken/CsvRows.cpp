@@ -443,3 +443,25 @@ std::optional<CrateRow> ParseCrateRow(const std::vector<std::string>& header, co
     }
     return out;
 }
+
+std::optional<NestRow> ParseNestRow(const std::vector<std::string>& header, const std::string& line)
+{
+    namespace col = csv_columns;
+    const Row row(header, SplitCsvLine(line));
+    NestRow out{};
+
+    const bool ok = row.Valid() &&
+                    row.Text(col::kName, out.name) &&
+                    row.Text(col::kLocation, out.location) &&
+                    row.Number(col::kAltitude, out.altitude) &&
+                    row.Text(col::kSpawnEnemy, out.enemy) &&
+                    row.Number(col::kMaxActive, out.maxActive) &&
+                    row.Number(col::kSpawnInterval, out.intervalS) &&
+                    row.Number(col::kLootFactor, out.lootFactor);
+
+    if (!ok)
+    {
+        return std::nullopt;
+    }
+    return out;
+}

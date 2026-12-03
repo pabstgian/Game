@@ -155,6 +155,32 @@ namespace
         test::Check(c, test::Near(solo.health, 60.0f) && test::Near(solo.damage, 15.0f), "Normal, 1 Spieler: unverändert");
     }
 
+    void TestGnawerScaling(test::Counter& c, const EnemyRow& gnawer, const std::vector<DifficultyRow>& difficulties,
+                           const std::vector<PlayerCountRow>& players)
+    {
+        const DifficultyRow* expedition = test::FindDifficulty(difficulties, "Expedition");
+        const DifficultyRow* normal = test::FindDifficulty(difficulties, "Normal");
+        const DifficultyRow* easy = test::FindDifficulty(difficulties, "Einsteiger");
+        if (!expedition || !normal || !easy || players.size() < 4)
+        {
+            test::Check(c, false, "DT_Schwierigkeit.csv und DT_Spielerzahl.csv vollständig");
+            return;
+        }
+        test::Check(c, test::Near(GnawerRopeDamagePerSec(gnawer, *normal), 1.0f) &&
+                           test::Near(GnawerRopeDamagePerSec(gnawer, *expedition), 1.25f) &&
+                           test::Near(GnawerRopeDamagePerSec(gnawer, *easy), 0.8f),
+                    "Seil-Schaden pro s: Normal 1.0, Expedition 1.25, Einsteiger 0.8");
+        const EnemyRow two = ScaledEnemyRow(gnawer, *expedition, RowForPlayers(players, 2));
+        const EnemyRow four = ScaledEnemyRow(gnawer, *expedition, RowForPlayers(players, 4));
+        test::Check(c, test::Near(two.damage, 1.25f) && test::Near(four.damage, 1.25f),
+                    "ScaledEnemyRow Seilnager: Schaden nur mit Schwierigkeit, nicht mit Spielerzahl", ToString(four.damage));
+        test::Check(c, test::Near(four.health, 25.0f * 1.25f * 1.3f), "… Leben skaliert weiter mit beidem",
+                    ToString(four.health));
+        test::Check(c, RopeSnaps(RopeDamageAfter(8.0f, false, GnawerRopeDamagePerSec(gnawer, *expedition))) &&
+                           !RopeSnaps(RopeDamageAfter(7.9f, false, GnawerRopeDamagePerSec(gnawer, *expedition))),
+                    "Expedition: Seil reisst nach 8 s Nagen");
+    }
+
     // ---- Sturzflieger -------------------------------------------------------
 
     void TestDiver(test::Counter& c, const EnemyRow& row)
@@ -335,6 +361,74 @@ namespace
         }
     }
 
+    void TestCrawlerVeins(test::Counter& c, const EnemyRow& row)
+    {
+        const CrawlerState hidden{};
+        test::Check(c, row.perception == 8.0f, "Felskrabbler: Wahrnehmung 8 m (DT_Gegner.csv)");
+        test::Check(c, CrawlerVeinsVisible(hidden, 8.0f, row) && CrawlerVeinsVisible(hidden, 0.0f, row) &&
+                           !CrawlerVeinsVisible(hidden, 8.1f, row),
+                    "Violette Adern: bis 8 m sichtbar, ab 8.1 m nicht");
+        test::Check(c, !CrawlerVeinsVisible(hidden, kNone, row) && !CrawlerVeinsVisible(hidden, kNaN, row),
+                    "Kein Spieler oder NaN: nicht sichtbar");
+        CrawlerState dead{};
+        dead.phase = CrawlerPhase::Dead;
+        test::Check(c, !CrawlerVeinsVisible(dead, 2.0f, row), "Tot: keine Adern");
+    }
+
+    void TestNestTable(test::Counter& c, const std::vector<NestRow>& nests, const std::vector<EnemyRow>& enemies,
+                       const EnemyRow& nestEnemy)
+    {
+        bool valid = true;
+        std::string bad;
+        for (const NestRow& n : nests)
+        {
+            const bool ok = test::FindByName(enemies, n.enemy) != nullptr && n.enemy != "Nest" && n.maxActive >= 1 &&
+                            n.intervalS > 0.0f && n.lootFactor >= 1 && n.altitude >= 1200.0f && n.altitude <= 4350.0f;
+            if (!ok)
+            {
+                valid = false;
+                bad += n.name + " ";
+            }
+        }
+        test::Check(c, valid, "DT_Nester.csv: Gegner aus DT_Gegner.csv, MaxAktiv >= 1, Intervall > 0, Höhe am Berg", bad);
+
+        const NestRow* big = test::FindByName(nests, "N02_Hoehle_Gross");
+        const NestRow* storm = test::FindByName(nests, "N07_Sturmzone");
+        if (!big || !storm)
+        {
+            test::Check(c, false, "DT_Nester.csv: N02_Hoehle_Gross und N07_Sturmzone vorhanden");
+            return;
+        }
+        test::Check(c, big->enemy == "Felskrabbler" && big->maxActive == 3 && big->intervalS == 20.0f && big->lootFactor == 2,
+                    "N02_Hoehle_Gross: Felskrabbler, 3 aktiv, alle 20 s, Beute × 2");
+
+        // Sturmzone: alle 15 s statt 20 s
+        NestState s{};
+        s = Next(s, NestInputs{}, 14.9f, *storm);
+        const bool notYet = !s.spawnNow;
+        s = Next(s, NestInputs{}, 0.1f, *storm);
+        test::Check(c, notYet && s.spawnNow, "N07_Sturmzone: spawnt nach 15 s");
+        test::Check(c, !NestShouldSpawn(15.0f, storm->maxActive, false, *storm) &&
+                           NestShouldSpawn(15.0f, storm->maxActive - 1, false, *storm),
+                    "N07_Sturmzone: höchstens MaxAktiv gleichzeitig");
+        NestRow broken = *storm;
+        broken.intervalS = kNaN;
+        broken.maxActive = 0;
+        test::Check(c, !NestShouldSpawn(100.0f, 0, false, broken), "MaxAktiv 0: spawnt nie");
+        broken.maxActive = 3;
+        test::Check(c, !NestShouldSpawn(19.9f, 0, false, broken) && NestShouldSpawn(20.0f, 0, false, broken),
+                    "Intervall NaN: wie kNestSpawnIntervalS (20 s)");
+
+        // Beute: Nest in DT_Gegner.csv gibt 1 bis 3 Altmetall, grosses Nest doppelt
+        const std::vector<LootDrop> normalLoot = RollNestLoot(nestEnemy, *storm, 0.0f, 0.0f);
+        const std::vector<LootDrop> bigLoot = RollNestLoot(nestEnemy, *big, 0.99f, 0.0f);
+        const NestRow* small = test::FindByName(nests, "N01_Untere_Wand");
+        const std::vector<LootDrop> smallLoot = small ? RollNestLoot(nestEnemy, *small, 0.99f, 0.0f) : std::vector<LootDrop>{};
+        test::Check(c, normalLoot.size() == 1 && normalLoot[0].amount == 2 && bigLoot.size() == 1 && bigLoot[0].amount == 6 &&
+                           smallLoot.size() == 1 && smallLoot[0].amount == 3,
+                    "Nest-Beute mal BeuteFaktor: Sturmzone 1 × 2 = 2, Höhle 3 × 2 = 6, untere Wand 3 × 1 = 3");
+    }
+
     // ---- Seilnager ----------------------------------------------------------
 
     void TestGnawer(test::Counter& c, const EnemyRow& row)
@@ -348,6 +442,14 @@ namespace
         // Zusätzlich
         test::Check(c, !RopeSnaps(9.9f) && RopeSnaps(10.0f), "Seil reisst ab 10 Seil-Schaden");
         test::Check(c, RopeDamageAfter(-3.0f, false) == 0.0f && RopeDamageAfter(kNaN, false) == 0.0f, "Negativ und NaN: 0");
+        test::Check(c, RepairRopeDamage(7.0f, false) == 7.0f && RepairRopeDamage(7.0f, true) == 0.0f,
+                    "Seil-Schaden bleibt bis zur Reparatur im Lager");
+        test::Check(c, RepairRopeDamage(-2.0f, false) == 0.0f && RepairRopeDamage(kNaN, false) == 0.0f,
+                    "Reparatur: negativ und NaN: 0");
+        // Schaden über zwei Angriffe: 6 + 6 reisst, mit Reparatur dazwischen nicht
+        test::Check(c, RopeSnaps(RopeDamageAfter(6.0f, false) + RepairRopeDamage(RopeDamageAfter(6.0f, false), false)) &&
+                           !RopeSnaps(RopeDamageAfter(6.0f, false) + RepairRopeDamage(RopeDamageAfter(6.0f, false), true)),
+                    "Zwei Angriffe à 6 s: reisst ohne Reparatur, hält mit Reparatur im Lager");
         test::Check(c, test::Near(RopeDamageAfter(4.0f, false, 2.5f), 10.0f), "Mit anderem Schaden pro Sekunde (2.5): 4 s → 10");
 
         GnawerInputs atRope;
@@ -539,14 +641,25 @@ int main(int argc, char** argv)
 
     std::cout << "\n== Gegner: Skalierung (Schwierigkeit und Spielerzahl) ==\n";
     TestScaling(counter, *diver, difficulties, players);
+    TestGnawerScaling(counter, *gnawer, difficulties, players);
     std::cout << "\n== Gegner: Sturzflieger (9.2) ==\n";
     TestDiver(counter, *diver);
     std::cout << "\n== Gegner: Felskrabbler (9.3) ==\n";
     TestCrawler(counter, *crawler);
+    TestCrawlerVeins(counter, *crawler);
     std::cout << "\n== Gegner: Seilnager (9.4) ==\n";
     TestGnawer(counter, *gnawer);
     std::cout << "\n== Gegner: Nest (9.5) ==\n";
     TestNest(counter);
+    int badNests = 0;
+    const std::vector<NestRow> nests = test::LoadNests(dir, badNests);
+    test::Check(counter, !nests.empty() && badNests == 0, "DT_Nester.csv gelesen",
+                std::to_string(nests.size()) + " Nester, " + std::to_string(badNests) + " fehlerhaft");
+    const EnemyRow* nestEnemy = test::FindByName(enemies, "Nest");
+    if (nestEnemy)
+    {
+        TestNestTable(counter, nests, enemies, *nestEnemy);
+    }
     std::cout << "\n== Gegner: Beute ==\n";
     TestLoot(counter, enemies);
     return test::Finish(counter, "EnemyLogic");

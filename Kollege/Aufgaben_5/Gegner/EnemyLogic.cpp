@@ -50,8 +50,13 @@ EnemyRow ScaledEnemyRow(const EnemyRow& row, const DifficultyRow& d, const Playe
 {
     EnemyRow scaled = row;
     scaled.health = ScaledEnemyHealth(row.health, d, p);
-    scaled.damage = ScaledEnemyDamage(row.damage, d, p);
+    scaled.damage = row.name == kGnawerName ? GnawerRopeDamagePerSec(row, d) : ScaledEnemyDamage(row.damage, d, p);
     return scaled;
+}
+
+float GnawerRopeDamagePerSec(const EnemyRow& gnawerRow, const DifficultyRow& d)
+{
+    return NonNegative(gnawerRow.damage) * NonNegative(d.enemyDamage);
 }
 
 // ---- Sturzflieger ----------------------------------------------------------
@@ -147,6 +152,11 @@ CrawlerState Next(CrawlerState s, const CrawlerInputs& in, float dt, const Enemy
     return Enter(s, CrawlerPhase::Hidden); // unbekannter Wert
 }
 
+bool CrawlerVeinsVisible(const CrawlerState& s, float playerDistanceM, const EnemyRow& row)
+{
+    return s.phase != CrawlerPhase::Dead && playerDistanceM >= 0.0f && playerDistanceM <= row.perception;
+}
+
 // ---- Seilnager -------------------------------------------------------------
 
 GnawerState Next(GnawerState s, const GnawerInputs& in, float dt, const EnemyRow& row)
@@ -193,28 +203,57 @@ bool RopeSnaps(float totalRopeDamage)
     return totalRopeDamage + kTimerTolerance >= kRopeSnapDamage;
 }
 
+float RepairRopeDamage(float totalRopeDamage, bool inCamp)
+{
+    return inCamp ? 0.0f : NonNegative(totalRopeDamage);
+}
+
 // ---- Nest ------------------------------------------------------------------
+
+namespace
+{
+    bool ShouldSpawn(float since, int active, bool destroyed, float intervalS, int maxActive)
+    {
+        const float interval = intervalS > 0.0f ? intervalS : kNestSpawnIntervalS; // auch NaN
+        return !destroyed && TimeUp(since, interval) && active < maxActive;
+    }
+
+    NestState NextNest(NestState s, const NestInputs& in, float dt, float intervalS, int maxActive)
+    {
+        s.spawnNow = false;
+        if (s.destroyed || in.destroyed)
+        {
+            s.destroyed = true;
+            return s;
+        }
+        s.sinceLastSpawn += NonNegative(dt);
+        if (ShouldSpawn(s.sinceLastSpawn, in.activeSpawned, s.destroyed, intervalS, maxActive))
+        {
+            s.spawnNow = true;
+            s.sinceLastSpawn = 0.0f;
+        }
+        return s;
+    }
+}
 
 NestState Next(NestState s, const NestInputs& in, float dt)
 {
-    s.spawnNow = false;
-    if (s.destroyed || in.destroyed)
-    {
-        s.destroyed = true;
-        return s;
-    }
-    s.sinceLastSpawn += NonNegative(dt);
-    if (NestShouldSpawn(s.sinceLastSpawn, in.activeSpawned, s.destroyed))
-    {
-        s.spawnNow = true;
-        s.sinceLastSpawn = 0.0f;
-    }
-    return s;
+    return NextNest(s, in, dt, kNestSpawnIntervalS, kNestMaxActive);
+}
+
+NestState Next(NestState s, const NestInputs& in, float dt, const NestRow& nest)
+{
+    return NextNest(s, in, dt, nest.intervalS, nest.maxActive);
 }
 
 bool NestShouldSpawn(float secondsSinceLastSpawn, int activeSpawned, bool destroyed)
 {
-    return !destroyed && TimeUp(secondsSinceLastSpawn, kNestSpawnIntervalS) && activeSpawned < kNestMaxActive;
+    return ShouldSpawn(secondsSinceLastSpawn, activeSpawned, destroyed, kNestSpawnIntervalS, kNestMaxActive);
+}
+
+bool NestShouldSpawn(float secondsSinceLastSpawn, int activeSpawned, bool destroyed, const NestRow& nest)
+{
+    return ShouldSpawn(secondsSinceLastSpawn, activeSpawned, destroyed, nest.intervalS, nest.maxActive);
 }
 
 bool NestLootAvailable(const NestState& s)
@@ -248,6 +287,17 @@ std::vector<LootDrop> RollLoot(const EnemyRow& row, float random1, float random2
     if (!row.loot2.empty() && amount2 > 0)
     {
         drops.push_back(LootDrop{row.loot2, amount2});
+    }
+    return drops;
+}
+
+std::vector<LootDrop> RollNestLoot(const EnemyRow& nestEnemyRow, const NestRow& nest, float random1, float random2)
+{
+    std::vector<LootDrop> drops = RollLoot(nestEnemyRow, random1, random2);
+    const int factor = std::max(nest.lootFactor, 1);
+    for (LootDrop& drop : drops)
+    {
+        drop.amount *= factor;
     }
     return drops;
 }

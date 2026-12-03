@@ -40,13 +40,15 @@ constexpr float kCrawlerRevealTimeS = 0.5f;      // Annahme: kurz zeigen, Zeit z
 constexpr float kCrawlerAttackTimeS = 1.0f;      // Annahme: Stoss und Griff abbrechen
 constexpr float kCrawlerRetreatTimeS = 3.0f;     // zurück in den Spalt
 constexpr float kCrawlerPullOffTimeS = 1.0f;     // Annahme: von der Harpune abgezogen, dann tot
+// Violette Adern im Spalt sind innerhalb der Wahrnehmung (DT_Gegner.csv, 8 m) zu sehen (Entscheid nach Übergabe 5)
 
 // Seilnager und Seil
 constexpr float kRopeSnapDamage = 10.0f;          // so viel Seil-Schaden hält ein Seil (auch Fixseil und Leine)
 constexpr float kGnawerRopeDamagePerSec = 1.0f;   // = Schaden des Seilnagers in DT_Gegner.csv (ein Test prüft das)
 constexpr float kRopeProtectorFactor = 0.5f;      // = Wert von Seilschutz in DT_Items.csv (ein Test prüft das)
+constexpr const char* kGnawerName = "Seilnager";   // Zeile in DT_Gegner.csv
 
-// Nest
+// Nest (ohne Zeile aus DT_Nester.csv; mit Zeile gelten MaxAktiv und Intervall der Zeile)
 constexpr float kNestSpawnIntervalS = 20.0f;
 constexpr int kNestMaxActive = 3;
 
@@ -54,8 +56,13 @@ constexpr int kNestMaxActive = 3;
 
 // Kopie von row mit skaliertem Leben (ScaledEnemyHealth) und Schaden (ScaledEnemyDamage).
 // Sturzflieger auf Expedition mit 4 Spielern: 60 × 1.25 × 1.3 = 97.5 Leben.
-// Beim Seilnager wird damit auch der Seil-Schaden pro Sekunde skaliert.
+// Ausnahme Seilnager (Name kGnawerName): sein Schaden ist Seil-Schaden pro Sekunde und skaliert nur mit der
+// Schwierigkeit, nicht mit der Spielerzahl (GnawerRopeDamagePerSec, Entscheid nach Übergabe 5).
 EnemyRow ScaledEnemyRow(const EnemyRow& row, const DifficultyRow& d, const PlayerCountRow& p);
+
+// Seil-Schaden pro Sekunde des Seilnagers: Schaden aus DT_Gegner.csv × GegnerSchaden aus DT_Schwierigkeit.csv.
+// Normal 1.0 (Seil reisst nach 10 s), Expedition 1.25 (8 s), Einsteiger 0.8 (12.5 s). Negativ und NaN: 0.
+float GnawerRopeDamagePerSec(const EnemyRow& gnawerRow, const DifficultyRow& d);
 
 // ---- Sturzflieger ----------------------------------------------------------
 // Circling → Warning (Schrei, 1.5 s) → Diving → Grabbing (trägt 2 s, lässt dann los) → Circling.
@@ -104,6 +111,10 @@ struct CrawlerInputs {
 
 CrawlerState Next(CrawlerState s, const CrawlerInputs& in, float dt, const EnemyRow& row);
 
+// Sieht der Spieler die violetten Adern des Felskrabblers im Spalt? 0 <= playerDistanceM <= Wahrnehmung (8 m),
+// in jedem Zustand ausser Dead. Negativ (kein Spieler) und NaN: false.
+bool CrawlerVeinsVisible(const CrawlerState& s, float playerDistanceM, const EnemyRow& row);
+
 // ---- Seilnager -------------------------------------------------------------
 // Approaching → Gnawing (im Angriffsabstand zum Seil, 0.5 m) → Fleeing (bei Treffer, Messer oder Signalpistole,
 // in jedem Zustand). Fleeing bleibt Fleeing (das Spiel entfernt ihn). Ist das Seil nicht mehr im Angriffsabstand,
@@ -137,10 +148,17 @@ float RopeDamageAfter(float seconds, bool hasRopeProtector, float damagePerSecon
 // Reisst das Seil? Ab 10 Seil-Schaden.
 bool RopeSnaps(float totalRopeDamage);
 
+// Seil-Schaden bleibt am Seil, bis es im Lager repariert wird (Entscheid nach Übergabe 5). Er ist unabhängig
+// von der Seil-Abnutzung (DT_Abnutzung.csv): die Abnutzung kommt von Stürzen, der Seil-Schaden nur von Seilnagern.
+// Im Lager: 0, sonst unverändert. Negativ und NaN: 0.
+float RepairRopeDamage(float totalRopeDamage, bool inCamp);
+
 // ---- Nest ------------------------------------------------------------------
 // Spawnt alle 20 s einen Gegner, höchstens 3 gleichzeitig aktiv. Ist das Maximum erreicht, läuft der Timer weiter:
 // Sobald einer weg ist, spawnt das Nest sofort. Zerstört (Leben 0, das zählt das Spiel): kein Spawn mehr,
-// Beute freigegeben. Welche Gegner ein Nest spawnt, entscheidet das Spiel (pro Nest festgelegt).
+// Beute freigegeben. Pro Nest legt DT_Nester.csv fest, welcher Gegner kommt, wie viele höchstens aktiv sind,
+// wie oft gespawnt wird und wie viel Beute es gibt (Entscheid nach Übergabe 5). Die Funktionen ohne NestRow
+// nutzen kNestSpawnIntervalS und kNestMaxActive.
 
 struct NestState {
     float sinceLastSpawn = 0.0f;
@@ -155,8 +173,15 @@ struct NestInputs {
 
 NestState Next(NestState s, const NestInputs& in, float dt);
 
+// Wie oben mit den Werten des Nests aus DT_Nester.csv. Intervall <= 0 oder NaN zählt als kNestSpawnIntervalS,
+// MaxAktiv <= 0: spawnt nie.
+NestState Next(NestState s, const NestInputs& in, float dt, const NestRow& nest);
+
 // Soll das Nest jetzt spawnen? Nicht zerstört, mindestens 20 s seit dem letzten Spawn und weniger als 3 aktiv.
 bool NestShouldSpawn(float secondsSinceLastSpawn, int activeSpawned, bool destroyed);
+
+// Wie oben mit MaxAktiv und Intervall aus DT_Nester.csv
+bool NestShouldSpawn(float secondsSinceLastSpawn, int activeSpawned, bool destroyed, const NestRow& nest);
 
 // Ist die Beute des Nests freigegeben? Erst, wenn es zerstört ist.
 bool NestLootAvailable(const NestState& s);
@@ -174,3 +199,7 @@ int LootAmount(int min, int max, float random01);
 
 // Beute eines Gegners: Beute1 mit random1, Beute2 mit random2. Nur Einträge mit Namen und Menge > 0.
 std::vector<LootDrop> RollLoot(const EnemyRow& row, float random1, float random2);
+
+// Beute eines zerstörten Nests: RollLoot mit der Zeile Nest aus DT_Gegner.csv, jede Menge mal BeuteFaktor
+// aus DT_Nester.csv (grosse Nester 2). BeuteFaktor < 1 zählt als 1.
+std::vector<LootDrop> RollNestLoot(const EnemyRow& nestEnemyRow, const NestRow& nest, float random1, float random2);
