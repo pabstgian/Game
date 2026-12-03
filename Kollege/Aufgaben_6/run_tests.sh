@@ -1,0 +1,42 @@
+#!/usr/bin/env sh
+# Baut und startet alle Tests von Übergabe 6. Läuft unter Linux, macOS und Windows mit MSYS2/Git Bash.
+# Anderer Compiler: CXX=clang++ ./run_tests.sh
+# Vorbild: Kollege/Aufgaben_4/run_tests.sh. Dateien aus früheren Übergaben werden mitgebaut (nichts aus Aufgaben_5).
+cd "$(dirname "$0")" || exit 1
+
+CXX="${CXX:-g++}"
+CXXFLAGS="-std=c++17 -Wall -Wextra -pedantic"
+VALUES_DIR="../../Vorbereitung/Werte"
+TEXTS_DIR="../../Vorbereitung/Texte"
+CSV_ROWS="../Seil_Haken/CsvRows.cpp"
+PITON_LOGIC="../Seil_Haken/PitonLogic.cpp"
+WEAR_LOGIC="../Aufgaben_4/Abnutzung/WearLogic.cpp"
+CRAFTING_LOGIC="../Aufgaben_4/Herstellen/CraftingLogic.cpp"
+DIFFICULTY_LOGIC="../Aufgaben_3/Schwierigkeit/DifficultyLogic.cpp"
+UNREAL_STRINGS="../Aufgaben_3/Texte/UnrealStrings.cpp"
+mkdir -p build
+
+failed=0
+
+# $1 = Name der Test-Datei, $2 = Argument für den Test, Rest = Quelldateien
+run_test() {
+    name="$1"
+    arg="$2"
+    shift 2
+    echo "---- $name ----"
+    if $CXX $CXXFLAGS "$@" -o "build/$name"; then
+        "./build/$name" $arg || failed=1
+    else
+        echo "Kompilieren fehlgeschlagen: $name"
+        failed=1
+    fi
+}
+
+run_test daytime_test "" Tageszeit/DayTimeLogic.cpp Tageszeit/Tests/DayTimeLogicTest.cpp
+
+if [ "$failed" -eq 0 ]; then
+    echo "Alle Tests bestanden."
+else
+    echo "Es gibt Fehler (siehe oben)."
+fi
+exit "$failed"
