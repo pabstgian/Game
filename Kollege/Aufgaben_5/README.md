@@ -9,6 +9,9 @@ Teil A (Haken-Korrekturen) steckt in den bestehenden Dateien von `Kollege/Seil_H
 |---|---|---|
 | `Sturz/FallLogic.h` / `.cpp` | Fallhöhe mit Zwischensicherung, Sturz-Stärke, Aufprall-Schaden, Notfallschirm | 4.2, 6.4, 8.1 |
 | `Sturz/Tests/FallLogicTest.cpp` | Tests, zusammen mit `ApplyFall` (Haken) und der Seil-Abnutzung | |
+| `Fixseil_Respawn/FixedRopeLogic.h` / `.cpp` | Fixseil verankern, Länge, Steigklemme, „in unter 1 Minute zurück“ | 6.4 |
+| `Fixseil_Respawn/RespawnLogic.h` / `.cpp` | Respawn im letzten Lager, ganzes Team tot, Wartende steigen ein | 6.2 |
+| `Fixseil_Respawn/Tests/` | Tests, Fixseil mit `DT_Items.csv` und `DT_Ausdauer.csv` | |
 | `run_tests.sh` | Baut und startet alle Tests | |
 | `Rueckmeldung.md` | Rückmeldung an Gian: Commits, Tests, angepasste alte Tests, Annahmen, offene Fragen | |
 
@@ -19,6 +22,15 @@ Alle einstellbaren Werte stehen als `constexpr` oben in den Headern.
 (`WearAfterUse` mit der Zeile `Seil`). Hält das Seil nicht, gibt `ImpactDamage(freierFall, schirmOffen)` den
 Schaden. Ob der Schirm offen ist, entscheidet das Spiel: Schirm im Inventar, Spieler löst aus und
 `ParachuteCanOpen(freierFall)`.
+
+**Fixseil:** `CanAnchorFixedRope(gesichert, haken)` prüft nur. Den Haken zieht das Spiel ab
+(`kFixedRopeAnchorPitons`). Die Ausdauer am Fixseil gibt `AscenderStaminaCost` mit der Zeile `Steigklemme` aus
+`DT_Ausdauer.csv`.
+
+**Respawn:** Lager 0 = Start, 1 bis 4 = Lager I bis IV. Das Spiel merkt sich pro Spieler das höchste erreichte
+Lager. `RespawnCamp(TeamLastCamp(...))` sagt, wo ein Gestorbener auftaucht. Wartet er, fragt das Spiel bei
+jedem neuen Lager `WaitingPlayerCanJoin(wartetIn, TeamLastCamp(...))` und setzt ihn nach
+`WaitingPlayerJoinCamp(...)`.
 
 ## Tests starten
 
@@ -40,7 +52,11 @@ Windows mit Visual Studio (in der „Developer Command Prompt“, im Ordner `Kol
 mkdir build
 cl /std:c++17 /EHsc /W4 /utf-8 Sturz\FallLogic.cpp Sturz\Tests\FallLogicTest.cpp ..\Seil_Haken\PitonLogic.cpp ..\Aufgaben_4\Abnutzung\WearLogic.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\fall_test.exe /Fobuild\
 build\fall_test.exe ..\..\Vorbereitung\Werte
+cl /std:c++17 /EHsc /W4 /utf-8 Fixseil_Respawn\FixedRopeLogic.cpp Fixseil_Respawn\Tests\FixedRopeLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\fixed_rope_test.exe /Fobuild\
+build\fixed_rope_test.exe ..\..\Vorbereitung\Werte
+cl /std:c++17 /EHsc /W4 /utf-8 Fixseil_Respawn\RespawnLogic.cpp Fixseil_Respawn\Tests\RespawnLogicTest.cpp /Febuild\respawn_test.exe /Fobuild\
+build\respawn_test.exe
 ```
 
-Die Tests bekommen den Ordner mit den CSV-Dateien als Argument. Ohne Argument suchen sie
+Die Tests bekommen den Ordner mit den CSV-Dateien als Argument (`respawn_test` braucht keinen). Ohne Argument suchen sie
 `../../Vorbereitung/Werte`, also passend, wenn man sie aus `Kollege/Aufgaben_5` startet.
