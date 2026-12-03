@@ -3,6 +3,7 @@
 // Aufruf: weather_test <Ordner mit den CSV-Dateien>
 #include "../WeatherDirectorLogic.h"
 #include "../../../Aufgaben_3/Kaelte/ColdLogic.h"
+#include "../../../Aufgaben_6/Tageszeit/DayTimeLogic.h"
 #include "../../../Aufgaben_3/Tests/ValueTables.h"
 #include "../../../Seil_Haken/Tests/TestUtil.h"
 
@@ -114,6 +115,74 @@ namespace
     }
 }
 
+namespace
+{
+    void TestHazardFrequency(test::Counter& c)
+    {
+        constexpr float kNoon = 12.0f;
+        constexpr float kAfternoon = 15.0f;
+        constexpr float kMidnight = 0.0f;
+
+        // Steinschlag
+        test::Check(c, test::Near(HazardChancePerMinute(Hazard::Rockfall, 2000.0f, kNoon), 0.06f),
+                    "Steinschlag 2000 m, Mittag: 6 % pro Minute");
+        test::Check(c, test::Near(HazardChancePerMinute(Hazard::Rockfall, 2000.0f, kAfternoon), 0.09f),
+                    "Steinschlag 15 Uhr: × 1.5 = 9 %");
+        test::Check(c, test::Near(HazardChancePerMinute(Hazard::Rockfall, 2000.0f, kMidnight), 0.03f),
+                    "Steinschlag nachts: × 0.5 = 3 %");
+        test::Check(c, HazardChancePerMinute(Hazard::Rockfall, 3100.0f, kNoon) == 0.0f &&
+                           HazardChancePerMinute(Hazard::Rockfall, 3099.0f, kNoon) > 0.0f,
+                    "Steinschlag nur unter 3100 m");
+        test::Check(c, test::Near(HazardChancePerMinute(Hazard::Rockfall, 2000.0f, 13.0f), 0.09f) &&
+                           test::Near(HazardChancePerMinute(Hazard::Rockfall, 2000.0f, 18.0f), 0.06f),
+                    "Steinschlag: 13 Uhr gehört zur Spitze, 18 Uhr nicht mehr");
+
+        // Eisbruch
+        test::Check(c, test::Near(HazardChancePerMinute(Hazard::IceBreak, 3400.0f, 8.0f), 0.04f) &&
+                           test::Near(HazardChancePerMinute(Hazard::IceBreak, 3400.0f, 11.0f), 0.06f) &&
+                           test::Near(HazardChancePerMinute(Hazard::IceBreak, 3400.0f, 22.0f), 0.02f),
+                    "Eisbruch 3400 m: 8 Uhr 4 %, 11 Uhr 6 %, 22 Uhr 2 %");
+        test::Check(c, HazardChancePerMinute(Hazard::IceBreak, 3000.0f, kNoon) == 0.0f, "Eisbruch nicht unter 3100 m");
+
+        // Lawine
+        test::Check(c, test::Near(HazardChancePerMinute(Hazard::Avalanche, 2900.0f, kNoon), 0.02f) &&
+                           HazardChancePerMinute(Hazard::Avalanche, 2700.0f, kNoon) == 0.0f,
+                    "Lawine: 2 % ab 2800 m, darunter nicht");
+        test::Check(c, test::Near(HazardChancePerMinute(Hazard::Avalanche, 2900.0f, kNoon, 0.0f), 0.06f) &&
+                           test::Near(HazardChancePerMinute(Hazard::Avalanche, 2900.0f, kNoon, 1799.0f), 0.06f) &&
+                           test::Near(HazardChancePerMinute(Hazard::Avalanche, 2900.0f, kNoon, 1800.0f), 0.02f),
+                    "Lawine nach Sturm: × 3 für 30 min");
+        test::Check(c, test::Near(HazardChancePerMinute(Hazard::Avalanche, 2900.0f, kMidnight), 0.02f),
+                    "Lawine: Tageszeit egal");
+
+        // Uhrzeit und Randfälle
+        test::Check(c, test::Near(HazardChancePerMinute(Hazard::Rockfall, 2000.0f, 39.0f), 0.09f) &&
+                           test::Near(HazardChancePerMinute(Hazard::Rockfall, 2000.0f, -9.0f), 0.09f),
+                    "Uhrzeit wird auf 0..24 gebracht (39 und −9 = 15 Uhr)");
+        test::Check(c, test::Near(HazardChancePerMinute(Hazard::Rockfall, 2000.0f, kNaN), 0.06f) &&
+                           HazardChancePerMinute(Hazard::Rockfall, kNaN, kNoon) == 0.0f,
+                    "NaN-Uhrzeit: Faktor 1, NaN-Höhe: 0");
+        test::Check(c, kHazardNightStartH == kNightStartH && kHazardNightEndH == kDawnStartH,
+                    "Nacht wie in DayTimeLogic.h (20:30 bis 05:30)");
+        test::Check(c, test::Near(HazardChancePerMinute(Hazard::Rockfall, 2000.0f, 20.5f), 0.03f) &&
+                           test::Near(HazardChancePerMinute(Hazard::Rockfall, 2000.0f, 5.5f), 0.06f),
+                    "Nacht beginnt um 20:30 und endet um 05:30");
+
+        // Intervall und Würfeln
+        test::Check(c, test::Near(HazardChanceForInterval(Hazard::Rockfall, 2000.0f, kNoon, 60.0f), 0.06f),
+                    "60 s: genau die Chance pro Minute");
+        const float half = HazardChanceForInterval(Hazard::Rockfall, 2000.0f, kNoon, 30.0f);
+        test::Check(c, test::Near(1.0f - (1.0f - half) * (1.0f - half), 0.06f), "Zweimal 30 s = einmal 60 s");
+        test::Check(c, HazardChanceForInterval(Hazard::Rockfall, 2000.0f, kNoon, -5.0f) == 0.0f &&
+                           HazardChanceForInterval(Hazard::Rockfall, 2000.0f, kNoon, kNaN) == 0.0f,
+                    "Intervall negativ und NaN: 0");
+        test::Check(c, HazardStarts(Hazard::Rockfall, 2000.0f, kNoon, 0.05f) &&
+                           !HazardStarts(Hazard::Rockfall, 2000.0f, kNoon, 0.07f) &&
+                           !HazardStarts(Hazard::Rockfall, 2000.0f, kNoon, kNaN),
+                    "HazardStarts: 0.05 ja, 0.07 nein, NaN nein");
+    }
+}
+
 int main(int argc, char** argv)
 {
     const std::string dir = argc > 1 ? argv[1] : kDefaultValuesDir;
@@ -134,5 +203,7 @@ int main(int argc, char** argv)
     TestStorm(counter, *easy, *normal, *hard);
     std::cout << "\n== Wetter: Gefahren nie gehäuft (10.6) ==\n";
     TestHazards(counter);
+    std::cout << "\n== Wetter: Häufigkeit der Gefahren (10.1 bis 10.3) ==\n";
+    TestHazardFrequency(counter);
     return test::Finish(counter, "WeatherDirectorLogic");
 }

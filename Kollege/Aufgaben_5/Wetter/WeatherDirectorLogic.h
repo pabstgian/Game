@@ -5,8 +5,9 @@
 // neu zurückgegeben.
 //
 // Sturmdauer über ScaledStormDuration aus Kollege/Aufgaben_3/Schwierigkeit/DifficultyLogic.h (Faktor SturmDauer).
-// Nicht hier: Tageszeit (dafür gibt die Übergabe keine Zahlen) und wann genau eine Gefahr ausgelöst wird
-// (Steinschlag-Zonen usw. setzt Gian im Level). Diese Logik sagt nur, ob gerade eine kommen darf.
+// Häufigkeit der Gefahren nach Höhe, Tageszeit und Sturm: HazardChancePerMinute (Entscheid nach Übergabe 5).
+// Beben kommen nie zufällig, nur aus der Story oder vom Endgegner. Wo genau eine Gefahr niedergeht
+// (Steinschlag-Zonen usw.), setzt Gian im Level.
 #pragma once
 
 #include "../../Seil_Haken/CsvRows.h"
@@ -31,7 +32,33 @@ constexpr float kRespawnHazardProtectionS = 30.0f;  // kein Ereignis in den erst
 // Ein Rest der Pause unter 1 ms zählt als abgelaufen (Rundung, wenn viele kleine dt abgezogen werden)
 constexpr float kHazardTimerTolerance = 1e-3f;
 
+// Häufigkeit der Gefahren (Startwerte, Entscheid nach Übergabe 5). Chance pro Minute Echtzeit.
+constexpr float kRockfallChancePerMin = 0.06f;    // Steinschlag unter kIceZoneFromM
+constexpr float kIceBreakChancePerMin = 0.04f;    // Eisbruch ab kIceZoneFromM
+constexpr float kAvalancheChancePerMin = 0.02f;   // Lawine ab kAvalancheFromM
+constexpr float kIceZoneFromM = 3100.0f;          // Eiswand beginnt (Berg_Plan.md)
+constexpr float kAvalancheFromM = 2800.0f;        // Gletscherterrasse beginnt (Berg_Plan.md)
+
+// Tageszeit in Spielstunden (0 bis 24). Wärme am Tag löst Steine und Eis.
+constexpr float kRockfallPeakStartH = 13.0f;      // Steinschlag × kHazardPeakFactor von 13 bis 18 Uhr
+constexpr float kRockfallPeakEndH = 18.0f;
+constexpr float kIceBreakPeakStartH = 10.0f;      // Eisbruch × kHazardPeakFactor von 10 bis 17 Uhr
+constexpr float kIceBreakPeakEndH = 17.0f;
+constexpr float kHazardPeakFactor = 1.5f;
+constexpr float kHazardNightFactor = 0.5f;        // nachts Steinschlag und Eisbruch × 0.5
+constexpr float kHazardNightStartH = 20.5f;       // = kNightStartH aus Aufgaben_6/Tageszeit/DayTimeLogic.h (Test)
+constexpr float kHazardNightEndH = 5.5f;          // = kDawnStartH aus DayTimeLogic.h (Test)
+constexpr float kHazardHoursPerDay = 24.0f;
+
+// Lawine nach einem Sturm: × 3 für 30 min Echtzeit nach dem Ende des Sturms
+constexpr float kAvalancheAfterStormFactor = 3.0f;
+constexpr float kAvalancheAfterStormS = 1800.0f;
+constexpr float kNoStormYet = -1.0f;              // secondsSinceStormEnd negativ: noch kein Sturm vorbei
+
 static_assert(kStormFromAltitudeM < kStormFullAltitudeM, "Wetter: Sturm muss unter der vollen Höhe beginnen");
+static_assert(kRockfallPeakStartH < kRockfallPeakEndH && kIceBreakPeakStartH < kIceBreakPeakEndH &&
+                  kHazardNightEndH < kIceBreakPeakStartH && kRockfallPeakEndH < kHazardNightStartH,
+              "Wetter: Spitzenzeiten liegen am Tag");
 
 // ---- Sturm -----------------------------------------------------------------
 
@@ -74,3 +101,22 @@ HazardState HazardEnded(HazardState s);
 
 // Zeit vergeht: die Pause läuft ab. Negativ und NaN zählen als 0.
 HazardState HazardTick(HazardState s, float dt);
+
+// ---- Häufigkeit der Gefahren -----------------------------------------------
+// Das Spiel fragt pro Gefahr HazardStarts und startet sie nur, wenn auch CanStartHazard true ist.
+
+// Chance pro Minute, dass die Gefahr beginnt:
+// - Steinschlag: 0.06 unter 3100 m, darüber 0. × 1.5 von 13 bis 18 Uhr, × 0.5 nachts (20:30 bis 05:30).
+// - Eisbruch: 0.04 ab 3100 m, darunter 0. × 1.5 von 10 bis 17 Uhr, × 0.5 nachts.
+// - Lawine: 0.02 ab 2800 m, darunter 0. × 3, wenn ein Sturm vor weniger als 30 min zu Ende ging
+//   (0 <= secondsSinceStormEnd < 1800). Tageszeit egal.
+// hours wird auf 0..24 gebracht (25 = 1 Uhr), NaN zählt als Mittag ohne Faktor (1.0). NaN-Höhe: 0.
+float HazardChancePerMinute(Hazard h, float altitudeM, float hours, float secondsSinceStormEnd = kNoStormYet);
+
+// Chance für einen Abschnitt von intervalS Sekunden, gleiche Formel wie StormChanceForInterval. Negativ und NaN: 0.
+float HazardChanceForInterval(Hazard h, float altitudeM, float hours, float intervalS,
+                              float secondsSinceStormEnd = kNoStormYet);
+
+// Beginnt jetzt die Gefahr? random01 < HazardChanceForInterval(...). NaN: false.
+bool HazardStarts(Hazard h, float altitudeM, float hours, float random01, float intervalS = kSecondsPerMinute,
+                  float secondsSinceStormEnd = kNoStormYet);

@@ -14,6 +14,47 @@ namespace
     {
         return value > 0.0f ? value : 0.0f;
     }
+
+    // 1 − (1 − Chance pro Minute)^(Sekunden / 60)
+    float ChanceForInterval(float perMinute, float intervalS)
+    {
+        const float interval = NonNegative(intervalS);
+        if (interval <= 0.0f)
+        {
+            return 0.0f;
+        }
+        const double minutes = static_cast<double>(interval) / static_cast<double>(kSecondsPerMinute);
+        return static_cast<float>(1.0 - std::pow(1.0 - static_cast<double>(perMinute), minutes));
+    }
+
+    bool InWindow(float hours, float startH, float endH)
+    {
+        return hours >= startH && hours < endH;
+    }
+
+    bool IsNight(float hours)
+    {
+        return hours >= kHazardNightStartH || hours < kHazardNightEndH;
+    }
+
+    // Faktor nach Tageszeit: Spitze, Nacht oder 1.0. NaN: 1.0.
+    float DayTimeFactor(float hours, float peakStartH, float peakEndH)
+    {
+        if (!std::isfinite(hours))
+        {
+            return 1.0f;
+        }
+        float h = std::fmod(hours, kHazardHoursPerDay);
+        if (h < 0.0f)
+        {
+            h += kHazardHoursPerDay;
+        }
+        if (InWindow(h, peakStartH, peakEndH))
+        {
+            return kHazardPeakFactor;
+        }
+        return IsNight(h) ? kHazardNightFactor : 1.0f;
+    }
 }
 
 float StormChancePerMinute(float altitudeM, const DifficultyRow& d)
@@ -80,4 +121,43 @@ HazardState HazardTick(HazardState s, float dt)
     const float left = s.pauseLeft - NonNegative(dt);
     s.pauseLeft = left > kHazardTimerTolerance ? left : 0.0f;
     return s;
+}
+
+float HazardChancePerMinute(Hazard h, float altitudeM, float hours, float secondsSinceStormEnd)
+{
+    if (std::isnan(altitudeM))
+    {
+        return 0.0f;
+    }
+    switch (h)
+    {
+    case Hazard::Rockfall:
+        return altitudeM < kIceZoneFromM
+                   ? kRockfallChancePerMin * DayTimeFactor(hours, kRockfallPeakStartH, kRockfallPeakEndH)
+                   : 0.0f;
+    case Hazard::IceBreak:
+        return altitudeM >= kIceZoneFromM
+                   ? kIceBreakChancePerMin * DayTimeFactor(hours, kIceBreakPeakStartH, kIceBreakPeakEndH)
+                   : 0.0f;
+    case Hazard::Avalanche:
+    {
+        if (altitudeM < kAvalancheFromM)
+        {
+            return 0.0f;
+        }
+        const bool afterStorm = secondsSinceStormEnd >= 0.0f && secondsSinceStormEnd < kAvalancheAfterStormS;
+        return kAvalancheChancePerMin * (afterStorm ? kAvalancheAfterStormFactor : 1.0f);
+    }
+    }
+    return 0.0f; // unbekannter Wert
+}
+
+float HazardChanceForInterval(Hazard h, float altitudeM, float hours, float intervalS, float secondsSinceStormEnd)
+{
+    return ChanceForInterval(HazardChancePerMinute(h, altitudeM, hours, secondsSinceStormEnd), intervalS);
+}
+
+bool HazardStarts(Hazard h, float altitudeM, float hours, float random01, float intervalS, float secondsSinceStormEnd)
+{
+    return random01 < HazardChanceForInterval(h, altitudeM, hours, intervalS, secondsSinceStormEnd); // NaN: false
 }
