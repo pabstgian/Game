@@ -7,32 +7,30 @@
 
 namespace
 {
-    // Wind entlang der Flugrichtung: NaN und ±unendlich zählen als kein Wind
+    // Wind entlang der Flugrichtung: nur NaN zählt als kein Wind. ±unendlich läuft durch die Formel
+    // max(12 + Wind, 0) und gibt 0 bzw. +unendlich.
     float UsableWind(float windAlongMps)
     {
-        return std::isfinite(windAlongMps) ? windAlongMps : 0.0f;
+        return std::isnan(windAlongMps) ? 0.0f : windAlongMps;
     }
 
-    // Abnutzung auf 0..1 begrenzen. NaN zählt als kaputt (wie GliderBroken).
+    // Abnutzung auf 0..1 begrenzen. NaN zählt als neu (0), wie ClampWear in WearLogic.cpp.
     float ClampGliderWear(float wear)
     {
-        if (std::isnan(wear))
-        {
-            return kBrokenWear;
-        }
-        return std::min(std::max(wear, kNewWear), kBrokenWear);
+        return wear > kNewWear ? std::min(wear, kBrokenWear) : kNewWear;
     }
 }
 
 bool CanOpenGlider(float freeFallM, float clearanceBelowM, bool packed, float wear)
 {
-    // Vergleiche mit NaN sind false: NaN bei Fall oder Luft öffnet nie, NaN-Abnutzung zählt als kaputt
+    // Vergleiche mit NaN sind false: NaN bei Fall oder Luft öffnet nie. NaN-Abnutzung zählt als neu (GliderBroken).
     return freeFallM >= kGliderMinFreeFallM && clearanceBelowM >= kGliderMinClearanceM && packed && !GliderBroken(wear);
 }
 
 float GlideTime(float heightM)
 {
-    if (!std::isfinite(heightM) || heightM <= 0.0f)
+    // NaN, 0, negativ und −unendlich: 0. +unendlich / 2 bleibt +unendlich (kein Boden: der Flug endet nie).
+    if (!(heightM > 0.0f))
     {
         return 0.0f;
     }
@@ -41,13 +39,21 @@ float GlideTime(float heightM)
 
 float GlideForwardSpeed(float windAlongMps)
 {
+    // 12 + Wind ist nie NaN (Wind nicht NaN, 12 endlich): −unendlich → 0, +unendlich → +unendlich
     return std::max(kGliderForwardSpeedMps + UsableWind(windAlongMps), kGliderMinForwardSpeedMps);
 }
 
 float GlideDistance(float heightM, float windAlongMps)
 {
-    // Beide Faktoren sind endlich und nie negativ: kein NaN, auch nicht bei 0 × riesig
-    return GlideForwardSpeed(windAlongMps) * GlideTime(heightM);
+    // Beide Faktoren sind nie negativ und nie NaN, können aber +unendlich sein. 0 × unendlich wäre NaN:
+    // darum gibt Tempo 0 (auch bei unendlicher Zeit) oder Zeit 0 (auch bei unendlichem Tempo) immer 0 m.
+    const float speed = GlideForwardSpeed(windAlongMps);
+    const float time = GlideTime(heightM);
+    if (speed == 0.0f || time == 0.0f)
+    {
+        return 0.0f;
+    }
+    return speed * time;
 }
 
 float WallImpactDamage()
@@ -62,7 +68,7 @@ float WallImpactWear()
 
 bool GliderBroken(float wear)
 {
-    return !(wear < kBrokenWear); // NaN: true
+    return wear >= kBrokenWear; // NaN: false, zählt als neu (wie WearLogic.h)
 }
 
 GliderLanding LandGlider(GliderSurface surface, float wear)

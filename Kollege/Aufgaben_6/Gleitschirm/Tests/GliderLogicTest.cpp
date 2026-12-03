@@ -8,9 +8,12 @@
 #include "../../../Seil_Haken/Tests/TestUtil.h"
 
 #include <cmath>
+#include <cstddef>
 #include <limits>
 #include <sstream>
 #include <string>
+#include <type_traits>
+#include <utility>
 #include <vector>
 
 namespace
@@ -20,6 +23,16 @@ namespace
     const float kNaN = std::numeric_limits<float>::quiet_NaN();
     const float kInf = std::numeric_limits<float>::infinity();
     const float kFloatMax = std::numeric_limits<float>::max();
+
+    // true, wenn LandGlider auch ohne Abnutzung aufgerufen werden kann (Standardwert vorhanden)
+    template <typename Surface, typename = void>
+    struct LandsWithoutWear : std::false_type
+    {
+    };
+    template <typename Surface>
+    struct LandsWithoutWear<Surface, std::void_t<decltype(LandGlider(std::declval<Surface>()))>> : std::true_type
+    {
+    };
 
     std::string ToString(float f)
     {
@@ -75,8 +88,11 @@ namespace
                     "Standardwerte: zusammengelegt und neu");
 
         // NaN und unendlich
-        test::Check(c, !CanOpenGlider(kNaN, 30.0f) && !CanOpenGlider(8.0f, kNaN) && !CanOpenGlider(8.0f, 30.0f, true, kNaN),
-                    "NaN bei Fall, Luft oder Abnutzung: nicht öffnen");
+        test::Check(c, !CanOpenGlider(kNaN, 30.0f) && !CanOpenGlider(8.0f, kNaN) && !CanOpenGlider(kNaN, kNaN, true, kNaN),
+                    "NaN bei Fall oder Luft: nicht öffnen");
+        test::Check(c, CanOpenGlider(8.0f, 30.0f, true, kNaN) && !CanOpenGlider(8.0f, 15.0f, true, kNaN) &&
+                           !CanOpenGlider(8.0f, 30.0f, false, kNaN),
+                    "NaN-Abnutzung zählt als neu (wie WearLogic.h): öffnen, sonst gelten Luft und zusammengelegt");
         test::Check(c, CanOpenGlider(kInf, kInf) && !CanOpenGlider(-kInf, 30.0f) && !CanOpenGlider(8.0f, -kInf),
                     "+unendlich bei Fall und Luft (kein Boden gefunden): öffnen, −unendlich: nicht");
     }
@@ -88,8 +104,11 @@ namespace
                     "20 m (Mindest-Luft): 10 s, 1 m: 0.5 s", ToString(GlideTime(20.0f)));
         test::Check(c, GlideTime(0.0f) == 0.0f && GlideTime(-0.0f) == 0.0f && GlideTime(-50.0f) == 0.0f,
                     "0 m und negative Höhe: 0 s");
-        test::Check(c, GlideTime(kNaN) == 0.0f && GlideTime(kInf) == 0.0f && GlideTime(-kInf) == 0.0f,
-                    "Höhe NaN und ±unendlich: 0 s");
+        test::Check(c, GlideTime(kNaN) == 0.0f && GlideTime(-kInf) == 0.0f && GlideTime(-kFloatMax) == 0.0f,
+                    "Höhe NaN, −unendlich, −grösster float: 0 s");
+        test::Check(c, GlideTime(kInf) == kInf && GlideTime(kFloatMax) == kFloatMax / 2.0f && std::isfinite(GlideTime(kFloatMax)),
+                    "Höhe +unendlich (kein Boden gefunden): +unendlich, der Flug endet nie; grösster float: endlich, halb so gross",
+                    ToString(GlideTime(kInf)) + " / " + ToString(GlideTime(kFloatMax)));
     }
 
     void TestForwardSpeed(test::Counter& c)
@@ -100,10 +119,22 @@ namespace
         test::Check(c, GlideForwardSpeed(-12.0f) == 0.0f && GlideForwardSpeed(-15.0f) == 0.0f &&
                            test::Near(GlideForwardSpeed(-11.9f), 0.1f),
                     "Gegenwind 12 und 15: 0 m/s (nie rückwärts), 11.9: 0.1 m/s", ToString(GlideForwardSpeed(-11.9f)));
-        test::Check(c, GlideForwardSpeed(kNaN) == 12.0f && GlideForwardSpeed(kInf) == 12.0f &&
-                           GlideForwardSpeed(-kInf) == 12.0f && std::isfinite(GlideForwardSpeed(kFloatMax)) &&
-                           GlideForwardSpeed(-kFloatMax) == 0.0f,
-                    "Wind NaN und ±unendlich: wie kein Wind (12 m/s); grösster float: endlich, als Gegenwind 0");
+        test::Check(c, GlideForwardSpeed(kNaN) == 12.0f, "Wind NaN: wie kein Wind, 12 m/s", ToString(GlideForwardSpeed(kNaN)));
+        test::Check(c, GlideForwardSpeed(-kInf) == 0.0f && GlideForwardSpeed(-kFloatMax) == 0.0f,
+                    "Gegenwind unendlich und grösster float: 0 m/s (Formel max(12 + Wind, 0))",
+                    ToString(GlideForwardSpeed(-kInf)) + " / " + ToString(GlideForwardSpeed(-kFloatMax)));
+        test::Check(c, GlideForwardSpeed(kInf) == kInf && std::isfinite(GlideForwardSpeed(kFloatMax)) &&
+                           GlideForwardSpeed(kFloatMax) > 0.0f,
+                    "Rückenwind unendlich: +unendlich (das Spiel begrenzt den Wind), grösster float: endlich",
+                    ToString(GlideForwardSpeed(kInf)) + " / " + ToString(GlideForwardSpeed(kFloatMax)));
+        const std::vector<float> rising = {-kInf, -kFloatMax, -1000.0f, -12.0f, -11.9f, -3.0f, 0.0f, 3.0f, 1000.0f, kFloatMax, kInf};
+        bool speedMonotonic = true;
+        for (std::size_t i = 1; i < rising.size(); ++i)
+        {
+            const float speed = GlideForwardSpeed(rising[i]);
+            speedMonotonic = speedMonotonic && speed >= GlideForwardSpeed(rising[i - 1]) && speed >= 0.0f && !std::isnan(speed);
+        }
+        test::Check(c, speedMonotonic, "Mehr Rückenwind: nie weniger Tempo, nie negativ, nie NaN (von −unendlich bis +unendlich)");
     }
 
     void TestGlideDistance(test::Counter& c)
@@ -126,11 +157,23 @@ namespace
                     "Ohne Wind: Strecke = Gleitzahl × Höhe (20 m Mindest-Luft → 120 m, 4000 m → 24 km)",
                     ToString(GlideDistance(4000.0f, 0.0f)));
         test::Check(c, GlideDistance(0.0f, 3.0f) == 0.0f && GlideDistance(-10.0f, 3.0f) == 0.0f &&
-                           GlideDistance(kNaN, 3.0f) == 0.0f && GlideDistance(kInf, 3.0f) == 0.0f,
-                    "Höhe 0, negativ, NaN, unendlich: 0 m, auch mit Rückenwind");
-        test::Check(c, test::Near(GlideDistance(120.0f, kNaN), 720.0f) && test::Near(GlideDistance(120.0f, kInf), 720.0f) &&
-                           test::Near(GlideDistance(120.0f, -kInf), 720.0f),
-                    "Wind NaN und ±unendlich: wie kein Wind, 720 m");
+                           GlideDistance(kNaN, 3.0f) == 0.0f && GlideDistance(-kInf, 3.0f) == 0.0f,
+                    "Höhe 0, negativ, NaN, −unendlich: 0 m, auch mit Rückenwind");
+        test::Check(c, test::Near(GlideDistance(120.0f, kNaN), 720.0f), "Wind NaN: wie kein Wind, 720 m",
+                    ToString(GlideDistance(120.0f, kNaN)));
+        test::Check(c, GlideDistance(120.0f, -kInf) == 0.0f && GlideDistance(120.0f, kInf) == kInf,
+                    "120 m, Gegenwind unendlich: 0 m; Rückenwind unendlich: +unendlich",
+                    ToString(GlideDistance(120.0f, -kInf)) + " / " + ToString(GlideDistance(120.0f, kInf)));
+        test::Check(c, GlideDistance(kInf, 0.0f) == kInf && GlideDistance(kInf, 3.0f) == kInf && GlideDistance(kInf, kNaN) == kInf,
+                    "Höhe +unendlich (kein Boden) mit Vorwärts-Tempo: +unendlich, das Spiel begrenzt die Vorschau",
+                    ToString(GlideDistance(kInf, 0.0f)));
+        test::Check(c, GlideDistance(kInf, -12.0f) == 0.0f && GlideDistance(kInf, -15.0f) == 0.0f &&
+                           GlideDistance(kInf, -kInf) == 0.0f,
+                    "Höhe +unendlich mit Tempo 0 (Gegenwind ab 12 oder unendlich): 0 m, nicht NaN",
+                    ToString(GlideDistance(kInf, -12.0f)));
+        test::Check(c, GlideDistance(0.0f, kInf) == 0.0f && GlideDistance(-10.0f, kInf) == 0.0f &&
+                           GlideDistance(kNaN, kInf) == 0.0f,
+                    "Zeit 0 (Höhe 0, negativ, NaN) mit Rückenwind unendlich: 0 m, nicht NaN", ToString(GlideDistance(0.0f, kInf)));
 
         // Nie negativ, nie NaN; mehr Rückenwind und mehr Höhe nie kürzer
         const std::vector<float> heights = {-kInf, -5.0f, 0.0f, 0.5f, 20.0f, 120.0f, 4000.0f, kFloatMax, kInf, kNaN};
@@ -160,6 +203,27 @@ namespace
                         GlideDistance(height + 10.0f, 3.0f) >= GlideDistance(height, 3.0f);
         }
         test::Check(c, monotonic, "Mehr Rückenwind oder mehr Höhe: nie kürzer (Wind −20 bis 20, Höhe 10 bis 810 m)");
+        // heights und winds oben sind aufsteigend sortiert, NaN steht jeweils am Ende
+        bool extremeMonotonic = true;
+        std::string notMonotonic;
+        for (std::size_t i = 0; i + 1 < heights.size(); ++i)
+        {
+            for (std::size_t j = 0; j + 1 < winds.size(); ++j)
+            {
+                if (std::isnan(heights[i + 1]) || std::isnan(winds[j + 1]))
+                {
+                    continue; // NaN ist weder mehr noch weniger
+                }
+                const float d = GlideDistance(heights[i], winds[j]);
+                if (GlideDistance(heights[i + 1], winds[j]) < d || GlideDistance(heights[i], winds[j + 1]) < d)
+                {
+                    extremeMonotonic = false;
+                    notMonotonic = "h=" + ToString(heights[i]) + " w=" + ToString(winds[j]);
+                }
+            }
+        }
+        test::Check(c, extremeMonotonic, "Mehr Höhe oder mehr Rückenwind: nie kürzer, auch bei ±unendlich und grösstem float",
+                    notMonotonic);
     }
 
     void TestLanding(test::Counter& c)
@@ -167,9 +231,15 @@ namespace
         const GliderLanding ledge = LandGlider(GliderSurface::Ledge, 0.3f);
         test::Check(c, ledge.landed && ledge.damage == 0.0f && test::Near(ledge.wear, 0.3f),
                     "Vorsprung: gelandet, kein Schaden, Abnutzung bleibt 0.3", Describe(ledge));
-        const GliderLanding ground = LandGlider(GliderSurface::Ground);
+        const GliderLanding ground = LandGlider(GliderSurface::Ground, kNewWear);
         test::Check(c, ground.landed && ground.damage == 0.0f && ground.wear == kNewWear && !GliderBroken(ground.wear),
                     "Boden: gelandet, kein Schaden, Schirm neu", Describe(ground));
+        const GliderLanding worn = LandGlider(GliderSurface::Ledge, 0.6f);
+        test::Check(c, worn.landed && worn.wear == 0.6f && LandGlider(GliderSurface::Ground, 0.6f).wear == 0.6f,
+                    "Abgenutzter Schirm (0.6) bleibt nach der Landung auf Vorsprung und Boden 0.6, wird nie still neu",
+                    Describe(worn));
+        test::Check(c, !LandsWithoutWear<GliderSurface>::value,
+                    "LandGlider braucht die Abnutzung (kein Standardwert, Aufruf ohne kompiliert nicht)");
         const GliderLanding wall = LandGlider(GliderSurface::Wall, 0.3f);
         test::Check(c, !wall.landed && wall.damage == 20.0f && wall.wear == 1.0f && GliderBroken(wall.wear),
                     "Wand: nicht gelandet, 20 Schaden, Abnutzung 1.0, Schirm kaputt", Describe(wall));
@@ -177,12 +247,26 @@ namespace
         test::Check(c, !unknown.landed && unknown.damage == WallImpactDamage() && unknown.wear == WallImpactWear(),
                     "Unbekannte Fläche: wie Wand", Describe(unknown));
         test::Check(c, LandGlider(GliderSurface::Ledge, 1.5f).wear == 1.0f && LandGlider(GliderSurface::Ground, -0.5f).wear == 0.0f &&
-                           LandGlider(GliderSurface::Ledge, kNaN).wear == 1.0f && LandGlider(GliderSurface::Wall, kNaN).wear == 1.0f,
-                    "Abnutzung nach der Landung auf 0..1 begrenzt (1.5 → 1, −0.5 → 0, NaN → 1)");
-        test::Check(c, !GliderBroken(0.0f) && !GliderBroken(0.99f) && !GliderBroken(-1.0f) && !GliderBroken(-kInf),
-                    "Nicht kaputt: Abnutzung 0, 0.99, negativ, −unendlich");
-        test::Check(c, GliderBroken(1.0f) && GliderBroken(1.5f) && GliderBroken(kInf) && GliderBroken(kNaN),
-                    "Kaputt: Abnutzung genau 1.0, mehr, +unendlich, NaN");
+                           LandGlider(GliderSurface::Ledge, kInf).wear == 1.0f && LandGlider(GliderSurface::Ground, -kInf).wear == 0.0f,
+                    "Abnutzung nach der Landung auf 0..1 begrenzt (1.5 und +unendlich → 1, −0.5 und −unendlich → 0)");
+        test::Check(c, LandGlider(GliderSurface::Ledge, kNaN).wear == kNewWear && LandGlider(GliderSurface::Ground, kNaN).wear == kNewWear &&
+                           LandGlider(GliderSurface::Wall, kNaN).wear == 1.0f,
+                    "NaN-Abnutzung: nach der Landung 0 = neu (wie WearLogic.h), nach einem Wand-Treffer trotzdem 1 (kaputt)");
+        test::Check(c, !GliderBroken(0.0f) && !GliderBroken(0.99f) && !GliderBroken(-1.0f) && !GliderBroken(-kInf) &&
+                           !GliderBroken(kNaN),
+                    "Nicht kaputt: Abnutzung 0, 0.99, negativ, −unendlich, NaN (zählt als neu, wie WearLogic.h)");
+        test::Check(c, GliderBroken(1.0f) && GliderBroken(1.5f) && GliderBroken(kInf),
+                    "Kaputt: Abnutzung genau 1.0, mehr, +unendlich");
+        const std::vector<float> wears = {-kInf, -0.5f, 0.0f, 0.3f, 0.99f, 1.0f, 1.5f, kInf, kNaN};
+        bool sameAfterLanding = true;
+        for (float w : wears)
+        {
+            sameAfterLanding = sameAfterLanding && GliderBroken(LandGlider(GliderSurface::Ledge, w).wear) == GliderBroken(w) &&
+                               CanOpenGlider(8.0f, 30.0f, true, LandGlider(GliderSurface::Ground, w).wear) ==
+                                   CanOpenGlider(8.0f, 30.0f, true, w);
+        }
+        test::Check(c, sameAfterLanding,
+                    "Landung auf Vorsprung oder Boden ändert nie, ob der Schirm kaputt ist (auch bei NaN und ±unendlich)");
     }
 
     void TestRepack(test::Counter& c)
