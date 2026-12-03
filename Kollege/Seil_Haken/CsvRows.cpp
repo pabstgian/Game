@@ -1,0 +1,220 @@
+// CsvRows.cpp
+// Umsetzung: CSV-Zeile in Struct wandeln (Aufgabe C). Beschreibung siehe CsvRows.h.
+#include "CsvRows.h"
+
+#include <algorithm>
+#include <cctype>
+#include <locale>
+#include <sstream>
+#include <utility>
+
+namespace
+{
+    constexpr char kSeparator = ',';
+    constexpr char kQuote = '"';
+    constexpr const char* kUtf8Bom = "\xEF\xBB\xBF";
+    constexpr const char* kWhitespace = " \t";
+
+    std::string Trim(const std::string& text)
+    {
+        const std::size_t first = text.find_first_not_of(kWhitespace);
+        if (first == std::string::npos)
+        {
+            return "";
+        }
+        const std::size_t last = text.find_last_not_of(kWhitespace);
+        return text.substr(first, last - first + 1);
+    }
+
+    std::string ToLower(std::string text)
+    {
+        std::transform(text.begin(), text.end(), text.begin(),
+                       [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+        return text;
+    }
+
+    // Liest eine Zahl vollständig. Immer mit Punkt, unabhängig von der Spracheinstellung.
+    template <typename T>
+    bool ParseNumber(const std::string& text, T& out)
+    {
+        const std::string trimmed = Trim(text);
+        if (trimmed.empty())
+        {
+            return false;
+        }
+        std::istringstream stream(trimmed);
+        stream.imbue(std::locale::classic());
+        T value{};
+        stream >> value;
+        if (stream.fail() || stream.peek() != std::char_traits<char>::eof())
+        {
+            return false; // nicht lesbar oder Rest übrig (z.B. "1.5" als Ganzzahl, "12abc")
+        }
+        out = value;
+        return true;
+    }
+
+    bool ParseBool(const std::string& text, bool& out)
+    {
+        const std::string value = ToLower(Trim(text));
+        if (value == "true" || value == "1")
+        {
+            out = true;
+            return true;
+        }
+        if (value == "false" || value == "0")
+        {
+            out = false;
+            return true;
+        }
+        return false;
+    }
+
+    // Felder einer Zeile, zusammen mit dem Header, nach Spaltenname abfragbar
+    class Row
+    {
+    public:
+        Row(const std::vector<std::string>& header, std::vector<std::string> fields)
+            : header_(header), fields_(std::move(fields))
+        {
+        }
+
+        bool Valid() const { return !header_.empty() && header_.size() == fields_.size(); }
+
+        bool Text(const char* column, std::string& out) const
+        {
+            const auto it = std::find(header_.begin(), header_.end(), column);
+            if (it == header_.end())
+            {
+                return false;
+            }
+            out = fields_[static_cast<std::size_t>(it - header_.begin())];
+            return true;
+        }
+
+        template <typename T>
+        bool Number(const char* column, T& out) const
+        {
+            std::string text;
+            return Text(column, text) && ParseNumber(text, out);
+        }
+
+        bool Flag(const char* column, bool& out) const
+        {
+            std::string text;
+            return Text(column, text) && ParseBool(text, out);
+        }
+
+    private:
+        const std::vector<std::string>& header_;
+        std::vector<std::string> fields_;
+    };
+}
+
+std::vector<std::string> SplitCsvLine(const std::string& line)
+{
+    std::string text = line;
+    if (!text.empty() && text.back() == '\r')
+    {
+        text.pop_back();
+    }
+    if (text.rfind(kUtf8Bom, 0) == 0)
+    {
+        text.erase(0, std::char_traits<char>::length(kUtf8Bom));
+    }
+
+    std::vector<std::string> fields;
+    std::string current;
+    bool inQuotes = false;
+
+    for (std::size_t i = 0; i < text.size(); ++i)
+    {
+        const char ch = text[i];
+        if (inQuotes)
+        {
+            if (ch == kQuote && i + 1 < text.size() && text[i + 1] == kQuote)
+            {
+                current += kQuote; // "" innerhalb von Anführungszeichen
+                ++i;
+            }
+            else if (ch == kQuote)
+            {
+                inQuotes = false;
+            }
+            else
+            {
+                current += ch;
+            }
+        }
+        else if (ch == kQuote)
+        {
+            inQuotes = true;
+        }
+        else if (ch == kSeparator)
+        {
+            fields.push_back(current);
+            current.clear();
+        }
+        else
+        {
+            current += ch;
+        }
+    }
+
+    if (!text.empty())
+    {
+        fields.push_back(current);
+    }
+    return fields;
+}
+
+std::optional<StaminaRow> ParseStaminaRow(const std::vector<std::string>& header, const std::string& line)
+{
+    namespace col = csv_columns;
+    const Row row(header, SplitCsvLine(line));
+    StaminaRow out{};
+
+    const bool ok = row.Valid() &&
+                    row.Text(col::kName, out.name) &&
+                    row.Text(col::kAction, out.action) &&
+                    row.Number(col::kCostPerSecond, out.costPerSecond) &&
+                    row.Number(col::kCostOneTime, out.costOneTime) &&
+                    row.Text(col::kDescription, out.description);
+
+    if (!ok)
+    {
+        return std::nullopt;
+    }
+    return out;
+}
+
+std::optional<WeaponRow> ParseWeaponRow(const std::vector<std::string>& header, const std::string& line)
+{
+    namespace col = csv_columns;
+    const Row row(header, SplitCsvLine(line));
+    WeaponRow out{};
+
+    const bool ok = row.Valid() &&
+                    row.Text(col::kName, out.name) &&
+                    row.Text(col::kDisplayName, out.displayName) &&
+                    row.Text(col::kType, out.type) &&
+                    row.Number(col::kHands, out.hands) &&
+                    row.Number(col::kDamage, out.damage) &&
+                    row.Number(col::kMagazine, out.magazine) &&
+                    row.Number(col::kRoundsPerMinute, out.roundsPerMinute) &&
+                    row.Number(col::kReloadTime, out.reloadTime) &&
+                    row.Flag(col::kReloadOnlyWhenSecured, out.reloadOnlyWhenSecured) &&
+                    row.Flag(col::kUsableOnlyWhenSecured, out.usableOnlyWhenSecured) &&
+                    row.Number(col::kRecoil, out.recoil) &&
+                    row.Number(col::kStaminaPerShot, out.staminaPerShot) &&
+                    row.Number(col::kWeight, out.weight) &&
+                    row.Number(col::kInventorySlots, out.inventorySlots) &&
+                    row.Number(col::kRange, out.range) &&
+                    row.Text(col::kDescription, out.description);
+
+    if (!ok)
+    {
+        return std::nullopt;
+    }
+    return out;
+}

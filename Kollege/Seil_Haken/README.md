@@ -7,8 +7,10 @@ Aufgabe und Regeln: `Vorbereitung/Uebergabe_Kollege_Phase3_4.md`.
 |---|---|---|
 | `RopeLogic.h` / `.cpp` | Abstandsregel (Korrektur) und Festkrallen | 3.2, 3.3 |
 | `PitonLogic.h` / `.cpp` | Haken: Vorrat, Haltbarkeit, Warnung, Ausschlagen | 4.1, 4.4 |
+| `CsvRows.h` / `.cpp` | CSV-Zeile aus `Vorbereitung/Werte/` in Struct wandeln (optional) | Werte |
 | `Tests/RopeLogicTest.cpp` | Tests zum Seil | |
 | `Tests/PitonLogicTest.cpp` | Tests zu den Haken | |
+| `Tests/CsvRowsTest.cpp` | Tests zum Einlesen, liest die echten CSV-Dateien | |
 | `Tests/TestUtil.h` | Kleine Test-Hilfe (zählt bestanden/fehlgeschlagen) | |
 | `run_tests.sh` | Baut und startet alle Tests | |
 
@@ -43,9 +45,13 @@ cl /std:c++17 /EHsc /W4 /utf-8 RopeLogic.cpp Tests\RopeLogicTest.cpp /Febuild\ro
 build\rope_test.exe
 cl /std:c++17 /EHsc /W4 /utf-8 PitonLogic.cpp Tests\PitonLogicTest.cpp /Febuild\piton_test.exe /Fobuild\
 build\piton_test.exe
+cl /std:c++17 /EHsc /W4 /utf-8 CsvRows.cpp Tests\CsvRowsTest.cpp /Febuild\csv_test.exe /Fobuild\
+build\csv_test.exe ..\..\Vorbereitung\Werte
 ```
 
 Jeder Test gibt `[OK]` oder `[FEHLER]` pro Fall aus und endet mit Exit-Code 0, wenn alles bestanden ist.
+Der CSV-Test bekommt den Ordner mit den CSV-Dateien als Argument. Ohne Argument sucht er
+`../../Vorbereitung/Werte`, also passend, wenn man ihn aus `Kollege/Seil_Haken` startet.
 Die Build-Ausgaben landen in `build/` (wird von Git ignoriert).
 
 ## Hinweise für die Anbindung in Unreal
