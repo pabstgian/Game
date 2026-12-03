@@ -30,9 +30,9 @@ namespace
     }
 
     // Kosten pro Sekunde negativ oder NaN zählen als 0
-    float SafeCostPerSecond(float costPerSecond)
+    float SafeCostPerSec(float costPerSec)
     {
-        return costPerSecond > 0.0f ? costPerSecond : 0.0f;
+        return costPerSec > kAvalancheMinClingCostPerSec ? costPerSec : kAvalancheMinClingCostPerSec;
     }
 
     // Reicht die Ausdauer, um sich durch die ganze Lawine festzukrallen?
@@ -44,13 +44,21 @@ namespace
 
 // ---- Steinschlag -----------------------------------------------------------
 
-float RockfallDamage(bool hasHelmet, bool inCover)
+float RockfallDamage(bool hasHelmet, bool inCover, float protectionFactor)
 {
     if (inCover)
     {
         return kRockfallCoverDamage;
     }
-    return hasHelmet ? kRockfallDamage * kRockfallProtectionFactor : kRockfallDamage;
+    if (!hasHelmet)
+    {
+        return kRockfallDamage;
+    }
+    // NaN zählt als Standardfaktor, sonst auf 0..1 begrenzt (auch ±unendlich)
+    const float factor = std::isnan(protectionFactor)
+                             ? kRockfallProtectionFactor
+                             : std::clamp(protectionFactor, kRockfallMinProtectionFactor, kRockfallMaxProtectionFactor);
+    return kRockfallDamage * factor;
 }
 
 bool RockfallHits(bool inCover, float random01)
@@ -62,11 +70,12 @@ bool RockfallHits(bool inCover, float random01)
 
 float BrittleHoldChance(const DifficultyRow& d)
 {
-    if (!(d.brittleRock > 0.0f)) // negativ oder NaN
+    const float chance = kBrittleHoldBaseChance * d.brittleRock;
+    if (!(chance > kHazardNoChance)) // Faktor 0, negativ oder NaN
     {
         return kHazardNoChance;
     }
-    return std::min(kBrittleHoldBaseChance * d.brittleRock, kHazardSureChance); // unendlich: 1
+    return std::min(chance, kHazardSureChance); // unendlich: 1
 }
 
 bool BrittleHoldBreaks(const DifficultyRow& d, float random01)
@@ -88,7 +97,7 @@ bool IceScrewHolds(bool iceBreaking, float random01)
 
 // ---- Lawine ----------------------------------------------------------------
 
-AvalancheResult Avalanche(bool secured, bool clinging, float stamina, float& staminaAfter, float clingCostPerSecond)
+AvalancheResult Avalanche(bool secured, bool clinging, float stamina, float& staminaAfter, float clingCostPerSec)
 {
     const float safeStamina = SafeStamina(stamina);
     staminaAfter = safeStamina;
@@ -101,7 +110,7 @@ AvalancheResult Avalanche(bool secured, bool clinging, float stamina, float& sta
         return AvalancheResult::Swept;
     }
 
-    const float cost = AvalancheClingCost(clingCostPerSecond);
+    const float cost = AvalancheClingCost(clingCostPerSec);
     if (ClingLasts(safeStamina, cost))
     {
         // Nie unter 0 (Toleranz), und unendlich minus endlich bleibt unendlich
@@ -112,26 +121,26 @@ AvalancheResult Avalanche(bool secured, bool clinging, float stamina, float& sta
     return AvalancheResult::Swept;
 }
 
-float AvalancheClingCost(float clingCostPerSecond)
+float AvalancheClingCost(float clingCostPerSec)
 {
-    return SafeCostPerSecond(clingCostPerSecond) * kAvalancheDurationS;
+    return SafeCostPerSec(clingCostPerSec) * kAvalancheDurationS;
 }
 
-float AvalancheClingSeconds(float stamina, float clingCostPerSecond)
+float AvalancheClingSeconds(float stamina, float clingCostPerSec)
 {
     const float safeStamina = SafeStamina(stamina);
-    const float costPerSecond = SafeCostPerSecond(clingCostPerSecond);
-    const float totalCost = AvalancheClingCost(costPerSecond);
+    const float costPerSec = SafeCostPerSec(clingCostPerSec);
+    const float totalCost = AvalancheClingCost(costPerSec);
     if (ClingLasts(safeStamina, totalCost))
     {
         return kAvalancheDurationS;
     }
     if (!std::isfinite(totalCost))
     {
-        return 0.0f; // unendliche Kosten: sofort loslassen, wie in Avalanche (auch kein inf / inf)
+        return kAvalancheNoClingS; // unendliche Kosten: sofort loslassen, wie in Avalanche (auch kein inf / inf)
     }
-    // Hier sind Ausdauer und Kosten endlich und costPerSecond > 0 (sonst wären die Kosten 0 und es würde reichen)
-    return std::min(safeStamina / costPerSecond, kAvalancheDurationS);
+    // Hier sind Ausdauer und Kosten endlich und costPerSec > 0 (sonst wären die Kosten 0 und es würde reichen)
+    return std::min(safeStamina / costPerSec, kAvalancheDurationS);
 }
 
 Piton AvalanchePiton(const Piton& p)

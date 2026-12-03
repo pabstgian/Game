@@ -76,6 +76,17 @@ namespace
 
         // Zusätzlich
         test::Check(c, RockfallDamage(true, true) == 0.0f, "In Deckung mit Schutz: auch 0");
+        test::Check(c, RockfallDamage(true, false, 0.25f) == 5.0f && RockfallDamage(true, false, 2.0f) == 20.0f &&
+                           RockfallDamage(true, false, -1.0f) == 0.0f && RockfallDamage(true, false, kInf) == 20.0f &&
+                           RockfallDamage(true, false, -kInf) == 0.0f && RockfallDamage(true, false, kNaN) == 10.0f,
+                    "Schutz-Faktor übergeben: 0.25 → 5, 2 und unendlich auf 1 begrenzt → 20, −1 und −unendlich auf 0 → 0, "
+                    "NaN zählt als 0.5 → 10",
+                    ToString(RockfallDamage(true, false, 0.25f)) + " / " + ToString(RockfallDamage(true, false, 2.0f)) +
+                        " / " + ToString(RockfallDamage(true, false, -1.0f)) + " / " +
+                        ToString(RockfallDamage(true, false, kNaN)));
+        test::Check(c, RockfallDamage(false, false, 0.25f) == 20.0f && RockfallDamage(true, true, 0.25f) == 0.0f &&
+                           RockfallDamage(false, true, kNaN) == 0.0f,
+                    "Schutz-Faktor ohne Steinschlagschutz oder in Deckung egal: 20 bzw. 0");
         test::Check(c, !RockfallHits(true, 0.0f) && !RockfallHits(true, -1.0f) && !RockfallHits(true, kNaN),
                     "In Deckung trifft er nie (auch Zufall 0 oder negativ)");
         test::Check(c, RockfallHits(false, 0.0f) && RockfallHits(false, 0.5999f),
@@ -139,7 +150,9 @@ namespace
         }
         test::Check(c, !BrittleHoldBreaks(WithBrittleRock(0.0f), -0.5f) && !BrittleHoldBreaks(WithBrittleRock(1.0f), kNaN),
                     "Chance 0 bricht nie (auch Zufall negativ), Zufall NaN bricht nicht");
-        test::Check(c, BrittleHoldBreaks(WithBrittleRock(kInf), 1.0f), "Chance 1 bricht immer, auch bei Zufall 1.0");
+        test::Check(c, BrittleHoldBreaks(WithBrittleRock(kInf), 1.0f) && BrittleHoldBreaks(WithBrittleRock(34.0f), 1.0f) &&
+                           BrittleHoldBreaks(WithBrittleRock(34.0f), kNaN) && BrittleHoldBreaks(WithBrittleRock(kInf), kNaN),
+                    "Chance 1 (Faktor 34 oder unendlich) bricht immer, auch bei Zufall 1.0 oder NaN");
     }
 
     void TestIce(test::Counter& c)
@@ -214,6 +227,25 @@ namespace
         r = Avalanche(false, true, 66.81f, after);
         test::Check(c, r == AvalancheResult::Holds && test::Near(after, 0.01f), "66.81 Ausdauer: hält, danach 0.01",
                     Describe(r, after));
+
+        // Toleranz: Ausdauer, die als 66.8 gemeint ist, als float aber knapp unter den Kosten 16.7f × 4 = 66.800003
+        // liegt. Ohne kHazardStaminaTolerance würden beide mitgerissen (darum zuerst prüfen, dass sie darunter liegen).
+        float summed = 0.0f; // 668-mal 0.1 aufsummiert (z.B. Erholung in kleinen Schritten): 66.79955
+        for (int i = 0; i < 668; ++i)
+        {
+            summed += 0.1f;
+        }
+        const float oneStepBelow = std::nextafter(AvalancheClingCost(), 0.0f); // nächster float darunter: 66.799995
+        r = Avalanche(false, true, summed, after);
+        const bool summedHolds = summed < AvalancheClingCost() && r == AvalancheResult::Holds && after == 0.0f;
+        r = Avalanche(false, true, oneStepBelow, after);
+        test::Check(c, summedHolds && oneStepBelow < AvalancheClingCost() && r == AvalancheResult::Holds && after == 0.0f,
+                    "Knapp unter den Kosten gerechnete 66.8 (668 × 0.1 aufsummiert, ein float-Schritt darunter): "
+                    "hält dank Toleranz, danach 0",
+                    ToString(summed) + " → " + Describe(r, after));
+        r = Avalanche(false, true, AvalancheClingCost() - 0.002f, after);
+        test::Check(c, r == AvalancheResult::Swept && after == 0.0f,
+                    "0.002 unter den Kosten: mitgerissen (Toleranz nur 0.001)", Describe(r, after));
 
         // Ungültige Ausdauer
         bool allSwept = true;
@@ -316,11 +348,17 @@ namespace
         test::Check(c, !secured && r == AvalancheResult::Swept && AvalancheFallDistanceM(r) == 15.0f,
                     "Dritte Lawine am gerissenen Haken: mitgerissen, 15 m Sturz", Name(r));
 
-        // Brüchiger Fels: Haken hält nur 1 Sturz
-        const Piton brittle = NewPiton(0.9f, true);
-        const Piton brittleAfter = AvalanchePiton(brittle);
-        test::Check(c, PitonHoldsFall(brittle) && brittle.fallsLeft == 1 && PitonBroke(brittleAfter),
-                    "Haken in brüchigem Fels: hält die Lawine, ist danach weg");
+        // Brüchiger Fels: der Haken hält nur 1 Sturz. Er sichert die Lawine noch, danach ist er weg.
+        Piton brittle = NewPiton(0.9f, true);
+        const int brittleFallsBefore = brittle.fallsLeft;
+        secured = PitonHoldsFall(brittle);
+        r = Avalanche(secured, false, 40.0f, after);
+        brittle = AvalanchePiton(brittle);
+        test::Check(c, brittleFallsBefore == 1 && secured && r == AvalancheResult::Holds && after == 40.0f &&
+                           brittle.fallsLeft == 0 && PitonBroke(brittle),
+                    "Lawine am Haken in brüchigem Fels (hält 1 Sturz): gesichert hält, Haken 1 → 0 (danach weg)",
+                    std::string(Name(r)) + ", fallsLeft " + std::to_string(brittleFallsBefore) + " → " +
+                        std::to_string(brittle.fallsLeft));
     }
 
     void TestQuake(test::Counter& c)
@@ -364,10 +402,13 @@ namespace
         test::Check(c, protection && protection->value == kRockfallProtectionFactor && protection->effect == "SteinschlagSchaden",
                     "DT_Items.csv: Steinschlagschutz, Wirkung SteinschlagSchaden, Wert = kRockfallProtectionFactor (0.5)",
                     protection ? ToString(protection->value) + " " + protection->effect : "Zeile fehlt");
+        test::Check(c, protection && test::Near(RockfallDamage(true, false, protection->value), 10.0f),
+                    "Steinschlag mit Schutz und Faktor aus DT_Items.csv: 10",
+                    protection ? ToString(RockfallDamage(true, false, protection->value)) : "Zeile fehlt");
 
         const StaminaRow* cling = test::FindByName(stamina, "Festkrallen");
-        test::Check(c, cling && cling->costPerSecond == kClingStaminaPerSecond && kClingCostPerSec == kClingStaminaPerSecond,
-                    "DT_Ausdauer.csv: Festkrallen = kClingStaminaPerSecond (16.7) = kClingCostPerSec (RopeLogic.h)",
+        test::Check(c, cling && cling->costPerSecond == kClingCostPerSec,
+                    "DT_Ausdauer.csv: Festkrallen = kClingCostPerSec (16.7, RopeLogic.h, Standard der Lawine)",
                     cling ? ToString(cling->costPerSecond) : "Zeile fehlt");
 
         // Lawine auf Expedition und Einsteiger, falls die Schwierigkeit hier gilt (offene Frage)
