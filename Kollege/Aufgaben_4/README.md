@@ -16,6 +16,7 @@ Die Korrekturen aus Aufgabe A stecken in den bestehenden Dateien von `Kollege/Au
 | `Weitergeben/Tests/TransferLogicTest.cpp` | Tests zum Weitergeben, zusammen mit `Roll` | |
 | `Tests/Tables.h` | Test-Hilfe: liest die neuen Werte-Tabellen | |
 | `run_tests.sh` | Baut und startet alle Tests | |
+| `Rueckmeldung.md` | Rückmeldung an Gian: Commits, Tests, angepasste alte Tests, Annahmen, offene Fragen | |
 
 Neue Werte-Tabellen: `Vorbereitung/Werte/DT_Abnutzung.csv` und `DT_Rezepte.csv`. Die Structs und Parser
 (`WearRow`, `ParseWearRow`, `RecipeRow`, `ParseRecipeRow`)
