@@ -12,6 +12,9 @@ Teil A (Haken-Korrekturen) steckt in den bestehenden Dateien von `Kollege/Seil_H
 | `Fixseil_Respawn/FixedRopeLogic.h` / `.cpp` | Fixseil verankern, Länge, Steigklemme, „in unter 1 Minute zurück“ | 6.4 |
 | `Fixseil_Respawn/RespawnLogic.h` / `.cpp` | Respawn im letzten Lager, ganzes Team tot, Wartende steigen ein | 6.2 |
 | `Fixseil_Respawn/Tests/` | Tests, Fixseil mit `DT_Items.csv` und `DT_Ausdauer.csv` | |
+| `Leine/LineLogic.h` / `.cpp` | Harpunen-Leine (spannen, halten, Rutsche, Quergang, Bolzen) und Enterhaken | 8.6, 8.7 |
+| `Leine/Tests/LineLogicTest.cpp` | Tests, Reichweite der Harpune aus `DT_Waffen.csv` | |
+| `Tests/Tables.h` | Test-Hilfe: liest weitere Werte-Tabellen (baut auf `Aufgaben_4/Tests/Tables.h` auf) | |
 | `run_tests.sh` | Baut und startet alle Tests | |
 | `Rueckmeldung.md` | Rückmeldung an Gian: Commits, Tests, angepasste alte Tests, Annahmen, offene Fragen | |
 
@@ -31,6 +34,10 @@ Schaden. Ob der Schirm offen ist, entscheidet das Spiel: Schirm im Inventar, Spi
 Lager. `RespawnCamp(TeamLastCamp(...))` sagt, wo ein Gestorbener auftaucht. Wartet er, fragt das Spiel bei
 jedem neuen Lager `WaitingPlayerCanJoin(wartetIn, TeamLastCamp(...))` und setzt ihn nach
 `WaitingPlayerJoinCamp(...)`.
+
+**Leine:** Gefälle positiv = abwärts, vom Startpunkt aus gesehen. Dieselbe Leine ist also in die eine Richtung eine
+Rutsche und in die andere nicht nutzbar. `LineTravelTime` gibt bei nicht nutzbar `kLineNotUsable` (−1).
+Ob man auf der Leine schiessen kann, sagt `CanShootOnLine`.
 
 ## Tests starten
 
@@ -56,6 +63,8 @@ cl /std:c++17 /EHsc /W4 /utf-8 Fixseil_Respawn\FixedRopeLogic.cpp Fixseil_Respaw
 build\fixed_rope_test.exe ..\..\Vorbereitung\Werte
 cl /std:c++17 /EHsc /W4 /utf-8 Fixseil_Respawn\RespawnLogic.cpp Fixseil_Respawn\Tests\RespawnLogicTest.cpp /Febuild\respawn_test.exe /Fobuild\
 build\respawn_test.exe
+cl /std:c++17 /EHsc /W4 /utf-8 Leine\LineLogic.cpp Leine\Tests\LineLogicTest.cpp ..\Seil_Haken\CsvRows.cpp /Febuild\line_test.exe /Fobuild\
+build\line_test.exe ..\..\Vorbereitung\Werte
 ```
 
 Die Tests bekommen den Ordner mit den CSV-Dateien als Argument (`respawn_test` braucht keinen). Ohne Argument suchen sie

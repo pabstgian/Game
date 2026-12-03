@@ -31,6 +31,7 @@ run_test() {
 run_test fall_test "$VALUES_DIR" Sturz/FallLogic.cpp Sturz/Tests/FallLogicTest.cpp "$PITON_LOGIC" "$WEAR_LOGIC" "$CSV_ROWS"
 run_test fixed_rope_test "$VALUES_DIR" Fixseil_Respawn/FixedRopeLogic.cpp Fixseil_Respawn/Tests/FixedRopeLogicTest.cpp "$CSV_ROWS"
 run_test respawn_test "" Fixseil_Respawn/RespawnLogic.cpp Fixseil_Respawn/Tests/RespawnLogicTest.cpp
+run_test line_test "$VALUES_DIR" Leine/LineLogic.cpp Leine/Tests/LineLogicTest.cpp "$CSV_ROWS"
 
 if [ "$failed" -eq 0 ]; then
     echo "Alle Tests bestanden."
