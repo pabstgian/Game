@@ -63,6 +63,13 @@ namespace csv_columns
     // DT_Spielerzahl.csv
     constexpr const char* kPlayers = "Spieler";
     constexpr const char* kEnemyCount = "GegnerAnzahl";
+
+    // DT_Abnutzung.csv (Name wie oben)
+    constexpr const char* kWearPerUse = "AbnutzungProGebrauch";
+    constexpr const char* kUse = "Gebrauch";
+    constexpr const char* kEffectFrom = "WirkungAb";
+    constexpr const char* kEffectMax = "WirkungMax";
+    constexpr const char* kBrokenFindStart = "KaputterFundStart";
 }
 
 // ---- Structs ---------------------------------------------------------------
@@ -122,6 +129,16 @@ struct PlayerCountRow {
     float enemyCount;            // GegnerAnzahl
 };
 
+// Eine Zeile aus DT_Abnutzung.csv. Abnutzung geht von 0 (neu) bis 1 (kaputt).
+struct WearRow {
+    std::string name;            // Name: Steigeisen, Messer, Seil, Waffe
+    float wearPerUse;            // AbnutzungProGebrauch
+    std::string use;             // Gebrauch, z.B. "pro Tritt auf Eis" (nur zum Lesen)
+    float effectFrom;            // WirkungAb: ab dieser Abnutzung wirkt sie sich aus
+    float effectMax;             // WirkungMax: Wirkung bei Abnutzung 1.0 (Bedeutung je Gegenstand)
+    float brokenFindStart;       // KaputterFundStart: Abnutzung eines kaputten Funds
+};
+
 // ---- Schnittstelle ---------------------------------------------------------
 
 // Zerlegt eine CSV-Zeile in Felder. Trenner ist das Komma.
@@ -149,3 +166,6 @@ std::optional<DifficultyRow> ParseDifficultyRow(const std::vector<std::string>& 
 
 // Wandelt eine Datenzeile von DT_Spielerzahl.csv in einen PlayerCountRow. Regeln wie bei ParseStaminaRow.
 std::optional<PlayerCountRow> ParsePlayerCountRow(const std::vector<std::string>& header, const std::string& line);
+
+// Wandelt eine Datenzeile von DT_Abnutzung.csv in einen WearRow. Regeln wie bei ParseStaminaRow.
+std::optional<WearRow> ParseWearRow(const std::vector<std::string>& header, const std::string& line);

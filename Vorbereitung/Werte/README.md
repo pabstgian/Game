@@ -8,6 +8,7 @@ Diese CSV-Dateien sind **Startwerte zum Feintunen**, keine fertigen Zahlen. Sie 
 | `DT_Waffen.csv` | 5.1, 5.2 und Phase 8 | Alle Waffen mit erfundenen Namen und Werten |
 | `DT_Schwierigkeit.csv` | 9.1, 15.2 | Faktoren pro Stufe (Einsteiger, Normal, Expedition), 1.0 = wie Normal. Lärm: `LaermBohrhakenSchuesse` (alle Stufen), `LaermHammerStimme` (nur Expedition) |
 | `DT_Spielerzahl.csv` | 9.1 | Faktoren für Gegner bei 1 bis 4 Spielern, 1 Spieler zählt wie 2 |
+| `DT_Abnutzung.csv` | 8.12 | Abnutzung pro Gebrauch, ab wann sie wirkt, Wirkung bei 1.0, Startwert kaputter Funde (Steigeisen, Messer, Seil, Waffe) |
 
 ## Für die lokale Claude-Session
 

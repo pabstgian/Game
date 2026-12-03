@@ -302,3 +302,24 @@ std::optional<PlayerCountRow> ParsePlayerCountRow(const std::vector<std::string>
     }
     return out;
 }
+
+std::optional<WearRow> ParseWearRow(const std::vector<std::string>& header, const std::string& line)
+{
+    namespace col = csv_columns;
+    const Row row(header, SplitCsvLine(line));
+    WearRow out{};
+
+    const bool ok = row.Valid() &&
+                    row.Text(col::kName, out.name) &&
+                    row.Number(col::kWearPerUse, out.wearPerUse) &&
+                    row.Text(col::kUse, out.use) &&
+                    row.Number(col::kEffectFrom, out.effectFrom) &&
+                    row.Number(col::kEffectMax, out.effectMax) &&
+                    row.Number(col::kBrokenFindStart, out.brokenFindStart);
+
+    if (!ok)
+    {
+        return std::nullopt;
+    }
+    return out;
+}
