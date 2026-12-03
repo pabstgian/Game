@@ -34,6 +34,26 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: API-Check (Mini-Anfragen mit dem Schlüssel, kosten fast nichts)
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          echo "Schlüssel-Länge: ${#ANTHROPIC_API_KEY} Zeichen, Anfang: ${ANTHROPIC_API_KEY:0:10}"
+          for model in claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5; do
+            ver=2023-06-01; mt=16
+            curl -s -N https://api.anthropic.com/v1/messages \
+              -H "x-api-key: $ANTHROPIC_API_KEY" \
+              -H "anthropic-version: $ver" \
+              -H "content-type: application/json" \
+              -d "{\"model\":\"$model\",\"max_tokens\":$mt,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"Sag nur: ok\"}]}" > resp.txt
+            if grep -q '"type":"error"\|"type": "error"' resp.txt; then
+              echo "model=$model: FEHLER $(grep -o '"message":"[^"]*"' resp.txt | head -1)"
+            else
+              echo "model=$model: ok"
+            fi
+          done
+
       - name: Run Claude Code
         id: claude
         uses: anthropics/claude-code-action@v1
