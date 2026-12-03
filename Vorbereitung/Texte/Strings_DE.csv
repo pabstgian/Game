@@ -83,3 +83,15 @@ FALSCHER_FUNK_04,"Kapp das Seil, sonst reisst er uns alle runter!",,Team,aufgere
 FALSCHER_FUNK_05,"Ich bin unten, komm runter zu mir!",,Team,aufgeregt,Gipfel,"er imitiert einen Mitspieler über Funk; Aufnahme des Mitspielers mit leicht falschem Klang, etwa etwas zu langsam oder mit einem Hauch der zweiten Stimme darunter","6. Gipfel und Endkampf, Falsche Funkstimmen"
 FLUCHT_01,Es gibt noch andere Berge.,,Stimme,fremd,Gipfel,"die Sturzflieger heben ihn hoch, Elias' Gesicht schaut zum Team zurück, er sagt nichts; dann die Stimme","6. Gipfel und Endkampf, Flucht und Epilog"
 ABSPANN_01,… hier Basis Nord … hört mich jemand? … wir empfangen ein Signal vom … es singt …,,Basis Nord,Gänsehaut,,"Abspann-Ende über Funk, Rauschen davor; fremde, junge Stimme, nicht Elias; Rauschen nach „Signal vom“","6. Gipfel und Endkampf, Flucht und Epilog"
+GERAEUSCH_ATMEN,Atmen,,Geräusch,,Zufall,"Funk: nur Atmen, kein Wort; kurzer Fetzen","3. Funksprüche, zufällig (unten)"
+GERAEUSCH_LACHEN,Leises Lachen,,Geräusch,,Zufall,"Funk: beginnt als Elias und wird mitten drin tiefer; man weiss nicht, wessen Lachen es ist","3. Funksprüche, zufällig (Mitte)"
+GERAEUSCH_SINGEN_FUNK_INTRO,Leises Singen,,Geräusch,fremd,,"im Intro unter dem Rauschen im Funk, mehrere Stimmen, kaum hörbar, bevor der Funk tot ist",2. Intro (Filmszene)
+GERAEUSCH_SINGEN_FUNK_H5,Singen,,Geräusch,fremd,5,"über Funk, dieselbe Melodie wie nachts am Grat; Elias' Satz kippt in dieses Singen","3. Funksprüche, Höhe 5"
+GERAEUSCH_SINGEN_GRAT,Fernes Singen vom Grat,,Geräusch,fremd,Zufall,"nur nachts, ganz fern, nie erklärt; dieselbe Melodie wie im Funk",0. Die Stimmungskurve (Singen am Grat)
+SICHT_ZETTEL_VERMISST,ELIAS AMREIN – vermisst seit 14. Juli,,Sichtbar,,,"Zettel an der Wand im Funkraum, daneben das Teamfoto; im Intro zu sehen",2. Intro (Filmszene)
+SICHT_KRAGEN_IMHOF,B. Imhof,,Sichtbar,,,in den Kragen der zerfetzten Bergsteigerjacke aus den 80ern eingenäht; Beat Imhof in der kleinen Höhle der oberen Eiswand,4b. Wo man die Expedition findet
+SICHT_WEGWEISER_START,Station – 1250 m,,Sichtbar,,Start,"gelber Schweizer Wegweiser, verwittert, schief; Höhe ist ein Vorschlag","Berg_Plan.md, Höhe sichtbar machen"
+SICHT_WEGWEISER_LAGER1,Lager I – Untere Wand – 2100 m,,Sichtbar,,Lager,"gelber Schweizer Wegweiser, verwittert, schief, mit Schnee; Höhe ist ein Vorschlag","Berg_Plan.md, Höhe sichtbar machen"
+SICHT_WEGWEISER_LAGER2,Lager II – Gletscherterrasse – 2950 m,,Sichtbar,,Lager,"gelber Schweizer Wegweiser, verwittert, schief, mit Schnee","Berg_Plan.md, Höhe sichtbar machen"
+SICHT_WEGWEISER_LAGER3,Lager III – Eiswand – 3650 m,,Sichtbar,,Lager,"gelber Schweizer Wegweiser, vereist; Höhe ist ein Vorschlag","Berg_Plan.md, Höhe sichtbar machen"
+SICHT_WEGWEISER_LAGER4,Lager IV – Sturmzone – 4100 m,,Sichtbar,,Lager,"gelber Schweizer Wegweiser, stark vereist, halb im Schnee; Höhe ist ein Vorschlag","Berg_Plan.md, Höhe sichtbar machen"

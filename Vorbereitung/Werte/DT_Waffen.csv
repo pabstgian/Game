@@ -1,8 +1,8 @@
 Name,Anzeigename,Typ,Haende,Schaden,Magazin,SchussProMinute,Nachladezeit,NachladenNurGesichert,NurGesichertBenutzbar,Rueckstoss,AusdauerProSchuss,Gewicht,Inventarplaetze,Reichweite,Beschreibung
 Pistole,Dohle P17,Pistole,1,20,17,300,1.8,false,false,0.2,1,0.9,1,40,Schnell und leicht. Geht haengend und laesst sich an der Wand nachladen.
 Revolver,Steinbock 6,Revolver,1,55,6,120,3.5,true,false,0.8,6,1.3,1,50,Sehr hoher Schaden. Rueckstoss reisst die Hand hoch und kostet viel Ausdauer.
-Sturmgewehr,Foehn A7,Sturmgewehr,2,18,30,600,2.6,false,true,0.35,0.3,3.8,2,120,Dauerfeuer gegen Schwaerme und Nester. Schwer.
-Scharfschuetzengewehr,Gratwaechter,Scharfschuetzengewehr,2,120,5,40,3.5,false,true,1.0,0,6.5,2,400,Grosse Reichweite. Atem anhalten kostet Ausdauer (siehe README). Rueckstoss schwingt ins Seil.
+Sturmgewehr,Foehn A7,Sturmgewehr,2,18,30,600,2.6,true,true,0.35,0.3,3.8,1,120,Dauerfeuer gegen Schwaerme und Nester. Schwer.
+Scharfschuetzengewehr,Gratwaechter,Scharfschuetzengewehr,2,120,5,40,3.5,true,true,1.0,0,6.5,1,400,Grosse Reichweite. Atem anhalten kostet Ausdauer (siehe README). Rueckstoss schwingt ins Seil.
 Harpune,Seilfalke H2,Harpune,1,35,1,30,2.5,false,false,0.4,3,2.2,1,30,Waffe und Werkzeug: Leine spannen bis 30 m. Bolzen knapp.
 Signalpistole,Leuchtfeuer,Signalpistole,1,5,1,30,2.0,false,false,0.3,1,0.8,1,80,Verscheucht Flieger und erhellt Hoehlen.
 Messer,Bergmesser,Messer,1,25,0,90,0,false,false,0,2,0.3,0,1.5,Immer dabei. Braucht keinen Inventarplatz. Nahkampf und Seil kappen.

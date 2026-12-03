@@ -75,6 +75,23 @@ namespace
         test::Check(c, CanReload(*revolver, true), "Revolver, gesichert: CanReload = true");
         test::Check(c, CanReload(*pistol, false), "Pistole, ungesichert: CanReload = true");
 
+        // Zweihändige Waffen laden nur gesichert nach (Entscheidung von Gian)
+        test::Check(c, !CanReload(*rifle, false), "Sturmgewehr, ungesichert: CanReload = false");
+        test::Check(c, CanReload(*rifle, true), "Sturmgewehr, gesichert: CanReload = true");
+        test::Check(c, !CanReload(*sniper, false), "Scharfschützengewehr, ungesichert: CanReload = false");
+        test::Check(c, CanReload(*sniper, true), "Scharfschützengewehr, gesichert: CanReload = true");
+
+        // Jede Waffe ausser dem Messer belegt genau einen Inventarplatz (Entscheidung von Gian)
+        bool allOneSlot = true;
+        for (const WeaponRow& weapon : weapons)
+        {
+            if (weapon.name != "Messer" && weapon.inventorySlots != 1)
+            {
+                allOneSlot = false;
+            }
+        }
+        test::Check(c, allOneSlot, "Jede Waffe ausser dem Messer belegt genau 1 Inventarplatz");
+
         // Nachladen an der Wand dauert 1.5-mal so lang (Entscheidung von Gian)
         test::Check(c, test::Near(ReloadTime(*pistol, true), pistol->reloadTime),
                     "Pistole, gesichert: Nachladezeit wie in der CSV", ToString(ReloadTime(*pistol, true)));
