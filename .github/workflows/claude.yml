@@ -40,17 +40,17 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           echo "Schlüssel-Länge: ${#ANTHROPIC_API_KEY} Zeichen, Anfang: ${ANTHROPIC_API_KEY:0:10}"
-          for combo in 2023-06-01:16 2023-06-01:128000 2026-10-21:16 2026-10-21:128000; do
-            ver=${combo%%:*}; mt=${combo##*:}
+          for model in claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5; do
+            ver=2023-06-01; mt=16
             curl -s -N https://api.anthropic.com/v1/messages \
               -H "x-api-key: $ANTHROPIC_API_KEY" \
               -H "anthropic-version: $ver" \
               -H "content-type: application/json" \
-              -d "{\"model\":\"claude-opus-5-5\",\"max_tokens\":$mt,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"Sag nur: ok\"}]}" > resp.txt
+              -d "{\"model\":\"$model\",\"max_tokens\":$mt,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"Sag nur: ok\"}]}" > resp.txt
             if grep -q '"type":"error"\|"type": "error"' resp.txt; then
-              echo "version=$ver max_tokens=$mt: FEHLER $(grep -o '"message":"[^"]*"' resp.txt | head -1)"
+              echo "model=$model: FEHLER $(grep -o '"message":"[^"]*"' resp.txt | head -1)"
             else
-              echo "version=$ver max_tokens=$mt: ok"
+              echo "model=$model: ok"
             fi
           done
 
